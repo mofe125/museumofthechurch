@@ -5,6 +5,7 @@ import { Callout, SectionHeading, Timeline } from "@/components/site/Section";
 import { GallerySlider } from "@/components/site/GallerySlider";
 import { BUILDING_SLIDES } from "@/lib/gallery-slides";
 import { MILESTONES } from "@/lib/milestones";
+import { NEIGHBOURING_STATES } from "@/lib/site";
 import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
 import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
 
@@ -43,9 +44,10 @@ function Vision() {
           Two thousand years of faith, <em className="text-accent">under one roof.</em>
         </h1>
         <p className="mt-6 max-w-2xl text-[0.95rem] leading-7 text-muted-foreground">
-          The Museum of the Church is a proposed cultural and spiritual landmark for Abuja. It will tell the
-          story of Jesus Christ and of the Church He built, from Jerusalem to the ends of the earth, and
-          to Nigeria today.
+          Nigeria has millions of believers and no central museum of their faith. The landmarks we could
+          touch lie in remote places most families will never reach. The Museum of the Church brings the
+          story of Jesus and of the Church He built — from Jerusalem to Nigeria — into one building in the
+          centre of the country, where it can be seen, felt and handled.
         </p>
       </section>
 
@@ -70,6 +72,25 @@ function Vision() {
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{p.d}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="border-t bg-background py-20 md:py-28">
+        <div className="mx-auto max-w-4xl px-5">
+          <SectionHeading
+            eyebrow="Why Abuja"
+            title="Near the North, reachable by everyone"
+            intro="Abuja is closer to the Northern regions than any other major city, so the museum can make the reality of God tangible to people in those areas rather than only to those who can travel abroad. It sits in the Federal Capital Territory, ringed by four states."
+          />
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {NEIGHBOURING_STATES.map((s) => (
+              <li key={s.name} className="flex items-center gap-3 rounded-xl border bg-card px-5 py-4">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <span className="text-sm font-semibold text-foreground">{s.name}</span>
+                <span className="text-sm text-muted-foreground">to the {s.direction}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

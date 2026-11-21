@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Callout, SectionHeading, Timeline } from "@/components/site/Section";
 import { GallerySlider } from "@/components/site/GallerySlider";
 import { MILESTONES } from "@/lib/milestones";
-import { SUPPORT_OPTIONS } from "@/lib/site";
+import { NEIGHBOURING_STATES, SUPPORT_OPTIONS } from "@/lib/site";
 import { SLIDES } from "@/lib/gallery-slides";
 import nightFacade from "@/assets/museum_night_facade.jpg.asset.json";
 import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
