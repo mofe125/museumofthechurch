@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site facts (contact email, support options) live in `src/lib/site.ts`; pages read from there so one edit updates every page.
+- Pictures are served via Lovable Assets pointers in `src/assets/*.asset.json`, not committed binaries, to keep the repo light.
+- The support form opens a pre-filled email (no backend) until the team decides how to collect pledges.

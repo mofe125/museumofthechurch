@@ -1,0 +1,107 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
+import history from "@/assets/church_history_gallery.jpg.asset.json";
+import faith from "@/assets/story_of_faith_gallery.jpg.asset.json";
+
+export const Route = createFileRoute("/galleries")({
+  head: () => ({
+    meta: [
+      { title: "Galleries — The Museum of the Church, Abuja" },
+      {
+        name: "description",
+        content:
+          "Explore the planned galleries: The Life of Jesus, Church History from the early Church to today, and The Story of Faith.",
+      },
+      { property: "og:title", content: "Galleries — The Museum of the Church" },
+      { property: "og:description", content: "The Life of Jesus, Church History and The Story of Faith: the planned galleries." },
+      { property: "og:type", content: "article" },
+      { property: "og:url", content: "/galleries" },
+    ],
+    links: [{ rel: "canonical", href: "/galleries" }],
+  }),
+  component: Galleries,
+});
+
+const GALLERIES = [
+  {
+    n: "Gallery I",
+    title: "The Life of Jesus",
+    img: atrium.url,
+    alt: "Concept sketch of the atrium with The Life of Jesus and Church History gallery entrances",
+    text: "Opening off the central atrium, this gallery follows Jesus from His birth in Bethlehem through His ministry, His death and His resurrection. Sculpture, painting and scripture lead visitors step by step through the Gospel story.",
+    themes: ["The Nativity", "Ministry and miracles", "The Passion", "The Resurrection"],
+  },
+  {
+    n: "Gallery II",
+    title: "Church History",
+    img: history.url,
+    alt: "Concept sketch of the Church History gallery with display cases and large paintings",
+    text: "\u201CThe story of the Church is the story of God\u2019s faithfulness through every generation.\u201D Display cases of historic Bibles and documents trace the Church through the centuries, including the arrival and growth of the Church in Nigeria.",
+    themes: ["The Early Church", "The Reformation", "The Modern Church", "Global Impact"],
+  },
+  {
+    n: "Gallery III",
+    title: "The Story of Faith",
+    img: faith.url,
+    alt: "Concept sketch of The Story of Faith gallery with a cross, an open Bible and artefacts in glass cases",
+    text: "A quiet, reflective room at the heart of the museum. \u201CFrom the Upper Room to the Cross, and beyond.\u201D An open Bible, a crown of thorns and objects from the ancient world stand beneath a single cross, ending with the message that Hope Lives.",
+    themes: ["The Upper Room", "The Cross", "The empty tomb", "Hope lives"],
+  },
+];
+
+function Galleries() {
+  return (
+    <>
+      <section className="mx-auto max-w-6xl px-5 pb-6 pt-16 md:pt-24">
+        <p className="eyebrow text-accent">Inside the museum</p>
+        <h1 className="display mt-4 max-w-3xl text-5xl text-foreground md:text-7xl">The galleries</h1>
+        <p className="mt-6 max-w-2xl text-[0.95rem] leading-7 text-muted-foreground">
+          Three permanent galleries, each a chapter in one story. These concept sketches show how the spaces
+          are imagined today.
+        </p>
+      </section>
+
+      <div className="mx-auto max-w-6xl space-y-20 px-5 py-16 md:space-y-28 md:py-20">
+        {GALLERIES.map((g, i) => (
+          <article key={g.title} className="grid gap-8 md:grid-cols-2 md:items-center md:gap-14">
+            <img
+              src={g.img}
+              alt={g.alt}
+              className={`w-full rounded-2xl border shadow-soft ${i % 2 ? "md:order-2" : ""}`}
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+            <div>
+              <p className="eyebrow text-accent">{g.n}</p>
+              <h2 className="display mt-3 text-4xl text-foreground md:text-5xl">{g.title}</h2>
+              <p className="mt-5 text-[0.95rem] leading-7 text-muted-foreground">{g.text}</p>
+              <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 border-t pt-5">
+                {g.themes.map((t) => (
+                  <li key={t} className="flex items-center gap-2 text-sm text-foreground">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <section className="bg-navy py-20 text-navy-foreground">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center">
+          <div>
+            <p className="eyebrow text-accent">Name a gallery</p>
+            <h2 className="display mt-3 max-w-xl text-4xl">Sponsor a gallery or exhibit and be part of its story.</h2>
+          </div>
+          <Button asChild variant="accent" size="xl">
+            <Link to="/support" hash="sponsorship">
+              Explore sponsorship <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+      </section>
+    </>
+  );
+}

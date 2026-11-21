@@ -1,0 +1,103 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Callout, SectionHeading, Timeline } from "@/components/site/Section";
+import { MILESTONES } from "@/lib/milestones";
+import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
+import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
+
+export const Route = createFileRoute("/vision")({
+  head: () => ({
+    meta: [
+      { title: "The Vision — The Museum of the Church, Abuja" },
+      {
+        name: "description",
+        content:
+          "Why we are building The Museum of the Church in Abuja, what it will hold and how the building is designed to welcome every visitor.",
+      },
+      { property: "og:title", content: "The Vision — The Museum of the Church" },
+      { property: "og:description", content: "Why Abuja needs a museum of the Church, and what it will become." },
+      { property: "og:type", content: "article" },
+      { property: "og:url", content: "/vision" },
+    ],
+    links: [{ rel: "canonical", href: "/vision" }],
+  }),
+  component: Vision,
+});
+
+const PILLARS = [
+  { n: "01", t: "A place of memory", d: "Safeguard Bibles, manuscripts, vestments, photographs and oral histories of the Church, including the story of faith in Nigeria and across Africa." },
+  { n: "02", t: "A place of learning", d: "Guided tours, school programmes and a research library that help young people understand where the Church came from." },
+  { n: "03", t: "A place of unity", d: "A shared home where churches of every tradition can tell their story side by side." },
+  { n: "04", t: "A place of encounter", d: "Quiet rooms and reflective spaces where visitors can pause, pray and consider the hope of the Gospel." },
+];
+
+function Vision() {
+  return (
+    <>
+      <section className="mx-auto max-w-6xl px-5 pb-12 pt-16 md:pt-24">
+        <p className="eyebrow text-accent">The Vision</p>
+        <h1 className="display mt-4 max-w-4xl text-5xl text-foreground md:text-7xl">
+          Two thousand years of faith, <em className="text-accent">under one roof.</em>
+        </h1>
+        <p className="mt-6 max-w-2xl text-[0.95rem] leading-7 text-muted-foreground">
+          The Museum of the Church is a proposed cultural and spiritual landmark for Abuja. It will tell the
+          story of Jesus Christ and of the Church He built, from Jerusalem to the ends of the earth, and
+          to Nigeria today.
+        </p>
+      </section>
+
+      <figure className="mx-auto max-w-6xl px-5">
+        <img src={facadeSketch.url} alt="Concept sketch of the museum's stone façade and tall glass entrance" className="w-full rounded-2xl border shadow-soft" />
+        <figcaption className="mt-3 text-xs text-muted-foreground">
+          The façade: pale stone, tall vertical fins and a glass entrance with a cross of light at its centre.
+        </figcaption>
+      </figure>
+
+      <section className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+        <SectionHeading eyebrow="What it will be" title="Four purposes, one house" />
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {PILLARS.map((p) => (
+            <div key={p.n} className="rounded-2xl border bg-card p-7">
+              <span className="text-sm font-bold text-accent">{p.n}</span>
+              <h3 className="mt-3 text-lg font-semibold text-foreground">{p.t}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{p.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-cream py-20 md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1.1fr_1fr] md:items-center">
+          <img src={atrium.url} alt="Concept sketch of the museum's central atrium with galleries on either side" className="w-full rounded-2xl border shadow-soft" loading="lazy" />
+          <div>
+            <SectionHeading
+              eyebrow="The building"
+              title="A great atrium of light"
+              intro="Visitors enter a tall, light-filled atrium crowned by a cross set into the glass. From here, galleries open on every side: The Life of Jesus on one hand, Church History on the other, with balconies above for reflection and smaller exhibitions."
+            />
+            <Button asChild variant="default" size="xl" className="mt-8">
+              <Link to="/galleries">
+                Walk through the galleries <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-5 py-20 md:py-28">
+        <SectionHeading eyebrow="The road ahead" title="How we get there" />
+        <div className="mt-10">
+          <Timeline items={MILESTONES} />
+        </div>
+        <p className="mt-4 text-xs text-muted-foreground">Proposed timeline. Dates to be confirmed by the organising team.</p>
+        <div className="mt-10">
+          <Callout label="Where we are now">
+            We are in Phase 1, sharing the vision and building a community of founding supporters.{" "}
+            <Link to="/support" className="font-semibold text-foreground underline underline-offset-4">Join them</Link>.
+          </Callout>
+        </div>
+      </section>
+    </>
+  );
+}
