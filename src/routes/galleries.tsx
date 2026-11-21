@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SectionHeading } from "@/components/site/Section";
+import { GallerySlider } from "@/components/site/GallerySlider";
+import { EXPERIENCE_SLIDES, GALLERY_SLIDES } from "@/lib/gallery-slides";
 import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
 import history from "@/assets/church_history_gallery.jpg.asset.json";
 import faith from "@/assets/story_of_faith_gallery.jpg.asset.json";
@@ -58,8 +61,9 @@ function Galleries() {
         <p className="eyebrow text-accent">Inside the museum</p>
         <h1 className="display mt-4 max-w-3xl text-5xl text-foreground md:text-7xl">The galleries</h1>
         <p className="mt-6 max-w-2xl text-[0.95rem] leading-7 text-muted-foreground">
-          Three permanent galleries, each a chapter in one story. These concept sketches show how the spaces
-          are imagined today.
+          Three permanent galleries, each a chapter in one story, with a prayer wall, an AR mirror, an
+          immersive theatre and a black-box theatre alongside them. These sketches and renders show how the
+          spaces are imagined today.
         </p>
       </section>
 
@@ -88,6 +92,26 @@ function Galleries() {
           </article>
         ))}
       </div>
+
+      <section className="bg-cream py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionHeading
+            eyebrow="More of the galleries"
+            title="The same story, in daylight and in low light"
+            intro="The galleries are being drawn in two moods: a bright hall for learning, and a quieter room for reflection. Slide between them."
+          />
+          <GallerySlider slides={GALLERY_SLIDES} label="gallery" className="mt-10" />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+        <SectionHeading
+          eyebrow="Places to experience"
+          title="Beyond the display cases"
+          intro="Four spaces where visitors take part rather than only look: a prayer wall of light, an AR mirror, an immersive theatre and a 300-seat black-box theatre."
+        />
+        <GallerySlider slides={EXPERIENCE_SLIDES} label="experience" className="mt-10" />
+      </section>
 
       <section className="bg-cream py-20 text-foreground">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center">

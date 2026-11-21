@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Callout, SectionHeading, Timeline } from "@/components/site/Section";
+import { GallerySlider } from "@/components/site/GallerySlider";
+import { BUILDING_SLIDES } from "@/lib/gallery-slides";
 import { MILESTONES } from "@/lib/milestones";
 import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
 import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
@@ -53,6 +55,10 @@ function Vision() {
           The façade: pale stone, tall vertical fins and a glass entrance with a cross of light at its centre.
         </figcaption>
       </figure>
+
+      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <GallerySlider slides={BUILDING_SLIDES} label="building" />
+      </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20 md:py-28">
         <SectionHeading eyebrow="What it will be" title="Four purposes, one house" />

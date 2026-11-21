@@ -2,13 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Callout, SectionHeading, Timeline } from "@/components/site/Section";
+import { GallerySlider } from "@/components/site/GallerySlider";
 import { MILESTONES } from "@/lib/milestones";
 import { SUPPORT_OPTIONS } from "@/lib/site";
+import { SLIDES } from "@/lib/gallery-slides";
 import nightFacade from "@/assets/museum_night_facade.jpg.asset.json";
 import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
-import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
-import history from "@/assets/church_history_gallery.jpg.asset.json";
-import faith from "@/assets/story_of_faith_gallery.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,12 +30,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-
-const PREVIEW = [
-  { img: atrium.url, title: "The Life of Jesus", text: "From Bethlehem to the empty tomb, told through art, scripture and sculpture." },
-  { img: history.url, title: "Church History", text: "The early Church, the Reformation, the modern Church and its global impact." },
-  { img: faith.url, title: "The Story of Faith", text: "From the Upper Room to the Cross, and beyond. Hope lives." },
-];
 
 function Home() {
   return (
@@ -104,28 +97,20 @@ function Home() {
         </figure>
       </section>
 
-      {/* Galleries preview */}
+      {/* Picture slider: every sketch and render in one place */}
       <section className="bg-cream py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading eyebrow="Inside the museum" title="Three journeys through faith" />
-            <Link to="/galleries" className="inline-flex items-center gap-2 text-sm font-semibold text-accent">
+            <SectionHeading
+              eyebrow="Inside the museum"
+              title="See it for yourself"
+              intro="Fifteen sketches and renders of the museum as it is being designed. Use the arrows, the dots, or swipe through them."
+            />
+            <Link to="/galleries" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-accent">
               See all galleries <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {PREVIEW.map((g) => (
-              <Link key={g.title} to="/galleries" className="group overflow-hidden rounded-2xl border bg-card shadow-soft">
-                <div className="overflow-hidden">
-                  <img src={g.img} alt={`${g.title} gallery concept sketch`} className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
-                </div>
-                <div className="p-6">
-                  <h3 className="display text-2xl text-foreground">{g.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{g.text}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <GallerySlider slides={SLIDES} className="mt-10" />
         </div>
       </section>
 
