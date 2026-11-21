@@ -14,6 +14,11 @@ import arMirror from "@/assets/ar_mirror.jpg.asset.json";
 import immersiveGallery from "@/assets/immersive_gallery.jpg.asset.json";
 import immersiveTheatre from "@/assets/immersive_theatre.jpg.asset.json";
 import blackBoxTheatre from "@/assets/black_box_theatre.jpg.asset.json";
+import churchHistoryNight from "@/assets/church_history_night.jpg.asset.json";
+import blackBoxTheatreRender from "@/assets/black_box_theatre_render.jpg.asset.json";
+import immersiveTheatreRender from "@/assets/immersive_theatre_render.jpg.asset.json";
+import burningBush from "@/assets/burning_bush.jpg.asset.json";
+import grandPianoAlcove from "@/assets/grand_piano_alcove.jpg.asset.json";
 
 export type Slide = {
   img: string;
@@ -81,6 +86,14 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of the Church History gallery at low light with benches and illuminated display cases",
   },
   {
+    img: churchHistoryNight.url,
+    group: "Galleries",
+    title: "Church History, after dark",
+    caption:
+      "The same gallery in low light: vitrines of open books and manuscripts, walls of portraits and documents, and the early Church on the far wall.",
+    alt: "Coloured render of the Church History gallery at night with glass cases of open books and illuminated wall panels",
+  },
+  {
     img: faith.url,
     group: "Galleries",
     title: "The Story of Faith",
@@ -135,6 +148,38 @@ export const SLIDES: Slide[] = [
     caption:
       "A circular theatre with tiered seating and a full panorama, so the story is performed around the visitor rather than in front of them.",
     alt: "Pencil sketch of a circular immersive theatre with tiered seating and a panorama of a biblical landscape",
+  },
+  {
+    img: immersiveTheatreRender.url,
+    group: "Experiences",
+    title: "The immersive theatre, performed",
+    caption:
+      "The panorama brought to life: Christ reaching out to a follower, performed around the visitor on a 360-degree screen.",
+    alt: "Coloured render of a circular immersive theatre with an audience watching a panorama of Jesus reaching to a kneeling figure",
+  },
+  {
+    img: blackBoxTheatreRender.url,
+    group: "Experiences",
+    title: "The Black Box Theatre, on stage",
+    caption:
+      "Stone blocks, pillars and draped cloth under warm lights — ready for a passion play, a gospel concert or a school performance.",
+    alt: "Coloured render of the black box theatre with tiered seating and a lit stage set of stone blocks and pillars",
+  },
+  {
+    img: burningBush.url,
+    group: "Experiences",
+    title: "The Burning Bush",
+    caption:
+      "A room of its own: a burning bush of light among rocks, with the words of Exodus 3:5 — 'the place where you are standing is holy ground.'",
+    alt: "Coloured render of an immersive gallery with a glowing burning bush sculpture in a curved alcove",
+  },
+  {
+    img: grandPianoAlcove.url,
+    group: "Experiences",
+    title: "The Grand Piano Alcove",
+    caption:
+      "A black grand piano on a lit dais, with vitrines of sheet music beside it. Music, like faith, has the power to draw the soul closer to God.",
+    alt: "Coloured render of a gallery alcove with a black grand piano on a glowing circular dais and a lit painting behind it",
   },
   {
     img: blackBoxTheatre.url,

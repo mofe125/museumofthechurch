@@ -51,8 +51,9 @@ function Home() {
             A home for the story of the Church, in the heart of Nigeria.
           </h1>
           <p className="animate-rise mt-5 max-w-xl text-[0.95rem] leading-7 text-navy-muted" style={{ animationDelay: "240ms" }}>
-            We are raising support to build a museum where every visitor can walk through the life of
-            Jesus and two thousand years of faith, from the first believers to the Church in Africa today.
+            Nigeria is full of believers, yet the things our faith can be held in the hand are far away.
+            We are raising support to build a museum where what we have seen, what we have felt and what we
+            have handled can be brought near — in the centre of the country, open to every Nigerian.
           </p>
           <div className="animate-rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "360ms" }}>
             <Button asChild variant="accent" size="xl">
@@ -72,14 +73,14 @@ function Home() {
         <div>
           <SectionHeading
             eyebrow="Why this museum"
-            title={<>The story is ours. <em className="text-accent">It deserves a home.</em></>}
-            intro="Abuja sits at the centre of a nation where faith shapes daily life. Yet there is no single place where families, students and pilgrims can see, touch and learn the story of the Church together."
+            title={<>Nigeria has no central museum <em className="text-accent">of its own faith.</em></>}
+            intro="Millions of Nigerians believe, but our faith has no central home of art and artefacts. The landmarks we could touch — the first mission stations, the caves, the battlefields of the Gospel — sit in remote places most families will never reach. The Museum of the Church is built to close that distance."
           />
           <ul className="mt-8 space-y-4">
             {[
-              ["Remember", "Preserve Bibles, artefacts, records and testimonies before they are lost."],
-              ["Learn", "Give schools and churches a place to teach history with care and accuracy."],
-              ["Inspire", "Invite every visitor to encounter the hope at the heart of the Christian story."],
+              ["The gap", "No national museum anywhere in Nigeria recounts the Christian experience in art, artefact and story."],
+              ["The distance", "The physical landmarks of our faith lie far from the towns where most believers actually live."],
+              ["The bridge", "One building in the centre of the country where the story can be seen, felt and handled."],
             ].map(([t, d]) => (
               <li key={t} className="flex gap-4 border-b pb-4">
                 <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" />
@@ -97,6 +98,36 @@ function Home() {
         </figure>
       </section>
 
+      {/* Why Abuja */}
+      <section className="border-t bg-cream py-20 md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1.1fr_1fr] md:items-center">
+          <div>
+            <SectionHeading
+              eyebrow="Why Abuja"
+              title="Close to the North, open to everyone"
+              intro="Abuja sits at the centre of the country and is nearer to the Northern regions than any other major city. Here the story of the faith can be made tangible — seen, felt and handled — by the people who live in those areas, not only by those who can travel abroad."
+            />
+            <p className="mt-6 text-sm text-muted-foreground">
+              The Federal Capital Territory is surrounded by four states:
+            </p>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {NEIGHBOURING_STATES.map((s) => (
+                <li key={s.name} className="flex items-center gap-2 text-sm text-foreground">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                  {s.name} <span className="text-muted-foreground">({s.direction})</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <figure className="overflow-hidden rounded-2xl border shadow-soft">
+            <img src={nightFacade.url} alt="Rendering of the museum at dusk with visitors approaching the lit entrance" className="w-full" loading="lazy" />
+            <figcaption className="bg-card px-5 py-3 text-xs text-muted-foreground">
+              A national museum in the centre of the country
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
       {/* Picture slider: every sketch and render in one place */}
       <section className="bg-cream py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5">
@@ -104,7 +135,7 @@ function Home() {
             <SectionHeading
               eyebrow="Inside the museum"
               title="See it for yourself"
-              intro="Fifteen sketches and renders of the museum as it is being designed. Use the arrows, the dots, or swipe through them."
+              intro="Twenty sketches and renders of the museum as it is being designed. Use the arrows, the dots, or swipe through them."
             />
             <Link to="/galleries" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-accent">
               See all galleries <ArrowRight className="h-4 w-4" />

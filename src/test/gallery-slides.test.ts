@@ -8,8 +8,8 @@ import {
 
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(15);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(15);
+    expect(SLIDES).toHaveLength(20);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(20);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -23,8 +23,8 @@ describe("gallery slider pictures", () => {
 
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(3);
-    expect(GALLERY_SLIDES).toHaveLength(6);
-    expect(EXPERIENCE_SLIDES).toHaveLength(6);
+    expect(GALLERY_SLIDES).toHaveLength(7);
+    expect(EXPERIENCE_SLIDES).toHaveLength(10);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
     );

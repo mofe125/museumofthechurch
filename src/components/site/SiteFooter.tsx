@@ -8,6 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-4">
           <Logo tone="light" className="h-20" />
+          <p className="font-display text-sm italic text-navy-muted md:text-base">{SITE.tagline}</p>
           <p className="eyebrow text-navy-muted">
             A proposed museum <span className="mx-2 text-gold">•</span> Abuja, Nigeria
           </p>

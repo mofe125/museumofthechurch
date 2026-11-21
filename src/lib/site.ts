@@ -3,7 +3,16 @@ export const SITE = {
   name: "The Museum of the Church",
   city: "Abuja, Nigeria",
   email: "info@museumofthechurch.org",
+  tagline: "What we have seen, what we have felt, what we have handled",
 } as const;
+
+// States that border the FCT, with the direction they lie from Abuja.
+export const NEIGHBOURING_STATES = [
+  { name: "Kaduna", direction: "north" },
+  { name: "Niger", direction: "west" },
+  { name: "Kogi", direction: "south-west" },
+  { name: "Nasarawa", direction: "south-east" },
+] as const;
 
 export type SupportOption = {
   id: "donation" | "sponsorship" | "partnership";
