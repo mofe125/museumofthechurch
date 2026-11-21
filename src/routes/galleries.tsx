@@ -89,7 +89,7 @@ function Galleries() {
         ))}
       </div>
 
-      <section className="bg-navy py-20 text-navy-foreground">
+      <section className="bg-cream py-20 text-foreground">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center">
           <div>
             <p className="eyebrow text-accent">Name a gallery</p>

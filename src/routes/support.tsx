@@ -52,9 +52,9 @@ function Support() {
   return (
     <>
       <section className="relative overflow-hidden bg-navy text-navy-foreground">
-        <img src={nightFacade.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-15" />
+        <img src={nightFacade.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-10" />
         <div className="relative mx-auto max-w-6xl px-5 py-20 md:py-28">
-          <p className="eyebrow text-accent">Support the vision</p>
+          <p className="eyebrow text-gold">Support the vision</p>
           <h1 className="display mt-4 max-w-3xl text-5xl md:text-7xl">Be among the first to build it.</h1>
           <p className="mt-6 max-w-xl text-[0.95rem] leading-7 text-navy-muted">
             The Museum of the Church will be built by many hands. Choose how you would like to stand with us,

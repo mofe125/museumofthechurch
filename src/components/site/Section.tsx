@@ -40,7 +40,7 @@ export function Timeline({ items }: { items: Milestone[] }) {
       {items.map((m) =>
         m.highlight ? (
           <li key={m.title} className="grid gap-2 rounded-2xl bg-navy px-6 py-6 text-navy-foreground md:grid-cols-[9rem_1fr] md:gap-6">
-            <span className="text-lg font-bold text-accent">{m.when}</span>
+            <span className="text-lg font-bold text-gold">{m.when}</span>
             <div>
               <h3 className="text-lg font-semibold">{m.title}</h3>
               <p className="mt-1 text-sm leading-6 text-navy-muted">{m.text}</p>

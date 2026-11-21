@@ -53,7 +53,7 @@ function Home() {
           <div className="hero-fade pointer-events-none absolute inset-0" />
         </div>
         <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 text-navy-foreground md:pb-24 md:pt-14">
-          <p className="eyebrow animate-rise text-accent">A proposed museum · Abuja, Nigeria</p>
+          <p className="eyebrow animate-rise text-gold">A proposed museum · Abuja, Nigeria</p>
           <h1 className="display animate-rise mt-4 max-w-3xl text-4xl md:text-6xl" style={{ animationDelay: "120ms" }}>
             A home for the story of the Church, in the heart of Nigeria.
           </h1>
