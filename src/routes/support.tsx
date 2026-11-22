@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Callout } from "@/components/site/Section";
 import { SITE, SUPPORT_OPTIONS, supportMailto, type SupportOption } from "@/lib/site";
-import nightFacade from "@/assets/museum_night_facade.jpg.asset.json";
+import nightFacade from "@/assets/museum_night_facade_clean.jpg.asset.json";
 
 export const Route = createFileRoute("/support")({
   head: () => ({
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/support")({
       {
         name: "description",
         content:
-          "Give, sponsor or partner with us to build The Museum of the Church in Abuja. Donations, corporate sponsorship and church partnerships.",
+          "Help give Nigeria its first central museum of the faith. Donate, sponsor or partner with us to build The Museum of the Church in Abuja.",
       },
       { property: "og:title", content: "Support the Vision — The Museum of the Church" },
       { property: "og:description", content: "Donations, corporate sponsorship and church partnerships to build the museum in Abuja." },
@@ -57,8 +57,9 @@ function Support() {
           <p className="eyebrow text-gold">Support the vision</p>
           <h1 className="display mt-4 max-w-3xl text-5xl md:text-7xl">Be among the first to build it.</h1>
           <p className="mt-6 max-w-xl text-[0.95rem] leading-7 text-navy-muted">
-            The Museum of the Church will be built by many hands. Choose how you would like to stand with us,
-            and our team will be in touch.
+            Nigeria has no central museum of its faith. Help us build one in Abuja, where every Nigerian —
+            and the North especially — can see, feel and handle the story of the Church. Choose how you would
+            like to stand with us, and our team will be in touch.
           </p>
         </div>
       </section>

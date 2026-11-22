@@ -1,5 +1,5 @@
 // Every picture shown in the sliders. Add a slide here and it appears site-wide.
-import nightFacade from "@/assets/museum_night_facade.jpg.asset.json";
+import nightFacade from "@/assets/museum_night_facade_clean.jpg.asset.json";
 import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
 import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
 import historySketch from "@/assets/church_history_gallery.jpg.asset.json";

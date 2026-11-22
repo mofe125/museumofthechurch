@@ -5,7 +5,7 @@ import { Callout, SectionHeading, Timeline } from "@/components/site/Section";
 import { GallerySlider } from "@/components/site/GallerySlider";
 import { BUILDING_SLIDES } from "@/lib/gallery-slides";
 import { MILESTONES } from "@/lib/milestones";
-import { NEIGHBOURING_STATES } from "@/lib/site";
+import { neighbouringStatesSentence } from "@/lib/site";
 import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
 import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
 
@@ -16,10 +16,10 @@ export const Route = createFileRoute("/vision")({
       {
         name: "description",
         content:
-          "Why we are building The Museum of the Church in Abuja, what it will hold and how the building is designed to welcome every visitor.",
+          "Nigeria has no central museum of its faith, and its landmarks are far from most believers. Why we are building The Museum of the Church in Abuja, and what it will hold.",
       },
       { property: "og:title", content: "The Vision — The Museum of the Church" },
-      { property: "og:description", content: "Why Abuja needs a museum of the Church, and what it will become." },
+      { property: "og:description", content: "Why Nigeria needs a central museum of its faith, and why it belongs in Abuja." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/vision" },
     ],
@@ -80,17 +80,14 @@ function Vision() {
           <SectionHeading
             eyebrow="Why Abuja"
             title="Near the North, reachable by everyone"
-            intro="Abuja is closer to the Northern regions than any other major city, so the museum can make the reality of God tangible to people in those areas rather than only to those who can travel abroad. It sits in the Federal Capital Territory, ringed by four states."
+            intro="Abuja is closer to the Northern regions than any other major city, so the museum can make the reality of God tangible to the people who live in those areas, not only to those who can travel far."
           />
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {NEIGHBOURING_STATES.map((s) => (
-              <li key={s.name} className="flex items-center gap-3 rounded-xl border bg-card px-5 py-4">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                <span className="text-sm font-semibold text-foreground">{s.name}</span>
-                <span className="text-sm text-muted-foreground">to the {s.direction}</span>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-8 text-[0.95rem] leading-7 text-muted-foreground" data-states-paragraph>
+            The Federal Capital Territory is bordered by {neighbouringStatesSentence()}. Through these
+            states, Abuja gives access to the North, where many states are largely Islamic. Here, people from
+            those states can come and see the truth of God&rsquo;s word for themselves, in a museum that sits
+            at the heart of their own country.
+          </p>
         </div>
       </section>
 

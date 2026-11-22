@@ -15,8 +15,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
-        <Logo withTagline className="h-11 md:h-14" />
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-6 px-5">
         <nav className="hidden items-center gap-8 md:flex">
           {NAV.map((n) => (
             <Link
@@ -34,13 +33,15 @@ export function SiteHeader() {
           </Button>
         </nav>
         <button
-          className="flex h-10 w-10 items-center justify-center rounded-full border md:hidden"
+          className="order-first flex h-10 w-10 items-center justify-center rounded-full border md:hidden"
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
+        {/* Small logo in the top right corner */}
+        <Logo withTagline align="end" className="h-10 md:h-12" />
       </div>
       {open && (
         <nav className="border-t bg-background px-5 pb-6 pt-2 md:hidden">

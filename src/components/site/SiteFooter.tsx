@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
-import { Logo } from "./Logo";
+import { Logo, Tagline } from "./Logo";
 
 export function SiteFooter() {
   return (
@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-4">
           <Logo tone="light" className="h-20" />
-          <p className="font-display text-sm italic text-navy-muted md:text-base">{SITE.tagline}</p>
+          <Tagline tone="light" className="text-lg md:text-xl" />
           <p className="eyebrow text-navy-muted">
             A proposed museum <span className="mx-2 text-gold">•</span> Abuja, Nigeria
           </p>

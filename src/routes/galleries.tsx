@@ -15,7 +15,7 @@ export const Route = createFileRoute("/galleries")({
       {
         name: "description",
         content:
-          "Explore the planned galleries: The Life of Jesus, Church History from the early Church to today, and The Story of Faith.",
+          "The planned galleries of Nigeria's first central museum of its faith: The Life of Jesus, Church History and The Story of Faith, in Abuja.",
       },
       { property: "og:title", content: "Galleries — The Museum of the Church" },
       { property: "og:description", content: "The Life of Jesus, Church History and The Story of Faith: the planned galleries." },
@@ -61,9 +61,10 @@ function Galleries() {
         <p className="eyebrow text-accent">Inside the museum</p>
         <h1 className="display mt-4 max-w-3xl text-5xl text-foreground md:text-7xl">The galleries</h1>
         <p className="mt-6 max-w-2xl text-[0.95rem] leading-7 text-muted-foreground">
-          Three permanent galleries, each a chapter in one story, with a prayer wall, an AR mirror, an
-          immersive theatre and a black-box theatre alongside them. These sketches and renders show how the
-          spaces are imagined today.
+          The landmarks of our faith lie far from most Nigerians. These galleries bring them near: three
+          permanent galleries, each a chapter in one story, with a prayer wall, an AR mirror, an immersive
+          theatre and a black-box theatre alongside them — places to see, feel and handle what the Church has
+          carried for two thousand years.
         </p>
       </section>
 

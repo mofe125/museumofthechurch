@@ -4,10 +4,19 @@ import { Button } from "@/components/ui/button";
 import { Callout, SectionHeading, Timeline } from "@/components/site/Section";
 import { GallerySlider } from "@/components/site/GallerySlider";
 import { MILESTONES } from "@/lib/milestones";
-import { NEIGHBOURING_STATES, SUPPORT_OPTIONS } from "@/lib/site";
+import { SUPPORT_OPTIONS, neighbouringStatesSentence } from "@/lib/site";
 import { SLIDES } from "@/lib/gallery-slides";
-import nightFacade from "@/assets/museum_night_facade.jpg.asset.json";
+import nightFacade from "@/assets/museum_night_facade_clean.jpg.asset.json";
 import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
+import lifeOfChrist from "@/assets/life_of_christ_hall.jpg.asset.json";
+import immersiveGallery from "@/assets/immersive_gallery.jpg.asset.json";
+import prayerWallSketch from "@/assets/prayer_wall_sketch.jpg.asset.json";
+
+const MORE_SKETCHES = [
+  { img: lifeOfChrist.url, caption: "The Life of Christ hall", alt: "Pencil sketch of the Life of Christ hall with a large Crucifixion painting and display cases" },
+  { img: immersiveGallery.url, caption: "The immersive gallery", alt: "Pencil sketch of the immersive gallery with a glowing cross in an arched alcove and touch-screen kiosks" },
+  { img: prayerWallSketch.url, caption: "The Prayer Wall", alt: "Pencil sketch of the Prayer Wall, a large mosaic cross of light with visitors at kiosks" },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,7 +25,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "See the vision for The Museum of the Church in Abuja: galleries on the life of Jesus and two thousand years of Church history. Help us build it.",
+          "Nigeria has no central museum of its faith. The Museum of the Church in Abuja brings the story of Jesus and the Church near, where it can be seen, felt and handled.",
       },
       { property: "og:title", content: "The Museum of the Church — Abuja" },
       {
@@ -92,10 +101,20 @@ function Home() {
             ))}
           </ul>
         </div>
-        <figure className="overflow-hidden rounded-2xl border shadow-soft">
-          <img src={facadeSketch.url} alt="Pencil sketch of the museum's front entrance" className="w-full" loading="lazy" />
-          <figcaption className="bg-card px-5 py-3 text-xs text-muted-foreground">Concept sketch · main entrance</figcaption>
-        </figure>
+        <div className="space-y-3">
+          <figure className="overflow-hidden rounded-2xl border shadow-soft">
+            <img src={facadeSketch.url} alt="Pencil sketch of the museum's front entrance" className="w-full" loading="lazy" />
+            <figcaption className="bg-card px-5 py-3 text-xs text-muted-foreground">Concept sketch · main entrance</figcaption>
+          </figure>
+          <div className="grid grid-cols-3 gap-3" data-more-sketches>
+            {MORE_SKETCHES.map((m) => (
+              <figure key={m.caption} className="overflow-hidden rounded-xl border bg-card shadow-soft">
+                <img src={m.img} alt={m.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+                <figcaption className="px-3 py-2 text-[0.7rem] leading-4 text-muted-foreground">{m.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Why Abuja */}
@@ -105,19 +124,14 @@ function Home() {
             <SectionHeading
               eyebrow="Why Abuja"
               title="Close to the North, open to everyone"
-              intro="Abuja sits at the centre of the country and is nearer to the Northern regions than any other major city. Here the story of the faith can be made tangible — seen, felt and handled — by the people who live in those areas, not only by those who can travel abroad."
+              intro="Abuja sits at the centre of the country and is nearer to the Northern regions than any other major city. A museum here can make God tangible — seen, felt and handled — for the people who live in those areas."
             />
-            <p className="mt-6 text-sm text-muted-foreground">
-              The Federal Capital Territory is surrounded by four states:
+            <p className="mt-6 text-[0.95rem] leading-7 text-muted-foreground" data-states-paragraph>
+              The Federal Capital Territory is bordered by {neighbouringStatesSentence()}. Through these
+              states, Abuja is the doorway to the North, where many states are largely Islamic. Families from
+              there will be within reach of a place where they can encounter the truth of God&rsquo;s word for
+              themselves — in their own country, close to home, without needing to travel far away.
             </p>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {NEIGHBOURING_STATES.map((s) => (
-                <li key={s.name} className="flex items-center gap-2 text-sm text-foreground">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  {s.name} <span className="text-muted-foreground">({s.direction})</span>
-                </li>
-              ))}
-            </ul>
           </div>
           <figure className="overflow-hidden rounded-2xl border shadow-soft">
             <img src={nightFacade.url} alt="Rendering of the museum at dusk with visitors approaching the lit entrance" className="w-full" loading="lazy" />

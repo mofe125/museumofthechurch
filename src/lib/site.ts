@@ -14,6 +14,12 @@ export const NEIGHBOURING_STATES = [
   { name: "Nasarawa", direction: "south-east" },
 ] as const;
 
+/** "Kaduna to the north, Niger to the west, Kogi to the south-west and Nasarawa to the south-east" */
+export function neighbouringStatesSentence() {
+  const parts = NEIGHBOURING_STATES.map((s) => `${s.name} to the ${s.direction}`);
+  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+}
+
 export type SupportOption = {
   id: "donation" | "sponsorship" | "partnership";
   label: string;
