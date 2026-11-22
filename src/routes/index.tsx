@@ -106,11 +106,11 @@ function Home() {
             <img src={facadeSketch.url} alt="Pencil sketch of the museum's front entrance" className="w-full" loading="lazy" />
             <figcaption className="bg-card px-5 py-3 text-xs text-muted-foreground">Concept sketch · main entrance</figcaption>
           </figure>
-          <div className="grid grid-cols-3 gap-3" data-more-sketches>
+          <div className="space-y-3" data-more-sketches>
             {MORE_SKETCHES.map((m) => (
-              <figure key={m.caption} className="overflow-hidden rounded-xl border bg-card shadow-soft">
-                <img src={m.img} alt={m.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
-                <figcaption className="px-3 py-2 text-[0.7rem] leading-4 text-muted-foreground">{m.caption}</figcaption>
+              <figure key={m.caption} className="overflow-hidden rounded-2xl border bg-card shadow-soft">
+                <img src={m.img} alt={m.alt} className="w-full" loading="lazy" />
+                <figcaption className="bg-card px-5 py-3 text-xs text-muted-foreground">{m.caption}</figcaption>
               </figure>
             ))}
           </div>

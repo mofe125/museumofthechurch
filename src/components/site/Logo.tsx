@@ -27,7 +27,7 @@ export function Logo({
         width={560}
         height={379}
       />
-      {withTagline && <Tagline tone={tone} className="max-w-[13rem] text-[0.72rem] md:max-w-none md:text-[0.85rem]" />}
+      {withTagline && <Tagline tone={tone} className="whitespace-nowrap text-[0.6rem] md:text-[0.85rem]" />}
     </Link>
   );
 }

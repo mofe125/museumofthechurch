@@ -13,5 +13,7 @@
 - [x] One logo only on Home: remove the big logo from the front picture; smaller logo at the top right of the top bar
 - [x] Neighbouring states as a paragraph, plus how Abuja opens a way for the largely Muslim North to meet God's word
 - [x] Slogan in the same font as the "Nigeria has no central museum" heading
+- [x] Three extra sketches at the same size as the concept sketch (stacked full width)
+- [x] Slogan reduced so it sits on one line on phone and desktop
 - [x] Finish copy on Galleries and Support intros and page descriptions
 - [ ] Real contact email — waiting on the user (using info@museumofthechurch.org for now)

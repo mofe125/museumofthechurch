@@ -15,7 +15,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-6 px-5">
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-3 px-5">
         <nav className="hidden items-center gap-8 md:flex">
           {NAV.map((n) => (
             <Link
