@@ -10,11 +10,11 @@ export const SITE = {
 export const NEIGHBOURING_STATES = [
   { name: "Kaduna", direction: "north" },
   { name: "Niger", direction: "west" },
-  { name: "Kogi", direction: "south-west" },
-  { name: "Nasarawa", direction: "south-east" },
+  { name: "Kogi", direction: "southwest" },
+  { name: "Nasarawa", direction: "southeast" },
 ] as const;
 
-/** "Kaduna to the north, Niger to the west, Kogi to the south-west and Nasarawa to the south-east" */
+/** "Kaduna to the north, Niger to the west, Kogi to the southwest and Nasarawa to the southeast" */
 export function neighbouringStatesSentence() {
   const parts = NEIGHBOURING_STATES.map((s) => `${s.name} to the ${s.direction}`);
   return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
@@ -35,7 +35,7 @@ export const SUPPORT_OPTIONS: SupportOption[] = [
     title: "Donations",
     summary:
       "Individual gifts of every size help fund the design, land and first galleries of the museum.",
-    points: ["One-time or monthly gifts", "Gifts in honour of a loved one", "Founding donor recognition"],
+    points: ["Single or monthly gifts", "Gifts in honour of a loved one", "Founding donor recognition"],
   },
   {
     id: "sponsorship",
@@ -70,7 +70,7 @@ export const COST_INCLUDES = [
   "Building",
   "Art commissioning",
   "Installations",
-  "Post-building costs",
+  "Post building costs",
 ] as const;
 
 export type MuseumSite = { city: string; country: string; costUsd: number; note: string };
@@ -86,7 +86,7 @@ export const MUSEUMS: MuseumSite[] = [
     city: "Dubai",
     country: "United Arab Emirates",
     costUsd: COST_PER_MUSEUM_USD,
-    note: "The second museum, in an Islamic-inclined land at the crossroads of the world.",
+    note: "The second museum, in an Islamic inclined land at the crossroads of the world.",
   },
 ];
 
@@ -99,7 +99,7 @@ export function formatUsdMillions(usd: number) {
 
 export const WHY_DUBAI = [
   {
-    t: "An Islamic-inclined land",
+    t: "An Islamic inclined land",
     d: "Like Northern Nigeria, the region around Dubai is largely Muslim. A museum there lets people who may never step into a church meet the story of Jesus in a quiet, respectful place.",
   },
   {

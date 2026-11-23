@@ -1,4 +1,4 @@
-// Every picture shown in the sliders. Add a slide here and it appears site-wide.
+// Every picture on the site, with its caption. Sketches and renders are split below.
 import nightFacade from "@/assets/museum_night_facade_clean.jpg.asset.json";
 import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
 import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
@@ -34,7 +34,7 @@ export const SLIDES: Slide[] = [
     group: "The building",
     title: "The museum at dusk",
     caption:
-      "Pale stone, tall fins and a glass entrance lit from within — the first thing visitors see as evening falls over Abuja.",
+      "Pale stone, tall fins and a glass entrance lit from within: the first thing visitors see as evening falls over Abuja.",
     alt: "Concept rendering of The Museum of the Church at dusk with visitors walking toward the lit entrance",
   },
   {
@@ -50,7 +50,7 @@ export const SLIDES: Slide[] = [
     group: "The building",
     title: "The central atrium",
     caption:
-      "Visitors enter a tall, light-filled hall. Galleries open on every side, with balconies above for reflection.",
+      "Visitors enter a tall, hall filled with light. Galleries open on every side, with balconies above for reflection.",
     alt: "Pencil sketch of the museum atrium with gallery entrances on either side",
   },
   {
@@ -75,7 +75,7 @@ export const SLIDES: Slide[] = [
     title: "Church History, in daylight",
     caption:
       "A bright hall of manuscripts, portraits and stained glass, telling the story in four chapters: the early Church, the Reformation, the modern Church and global impact.",
-    alt: "Coloured render of the Church History gallery with display cases, portraits and a stained-glass panel",
+    alt: "Coloured render of the Church History gallery with display cases, portraits and a stained glass panel",
   },
   {
     img: historyReflection.url,
@@ -114,7 +114,7 @@ export const SLIDES: Slide[] = [
     group: "Experiences",
     title: "The Prayer Wall, concept sketch",
     caption:
-      "A twelve-metre mosaic of light: a prayer submitted at a kiosk or on a phone becomes a single particle in a living artwork.",
+      "A mosaic of light twelve metres wide: a prayer submitted at a kiosk or on a phone becomes a single particle in a living artwork.",
     alt: "Pencil sketch of the Prayer Wall installation with a large illuminated cross of light particles",
   },
   {
@@ -122,15 +122,15 @@ export const SLIDES: Slide[] = [
     group: "Experiences",
     title: "The Prayer Wall",
     caption:
-      "The same wall as a finished render. Prayers are shown without names and cleared from public display every twenty-four hours.",
-    alt: "Coloured render of the Prayer Wall, a twelve-metre digital mosaic of an illuminated cross",
+      "The same wall as a finished render. Prayers are shown without names and cleared from public display every 24 hours.",
+    alt: "Coloured render of the Prayer Wall, a digital mosaic of an illuminated cross, twelve metres wide",
   },
   {
     img: arMirror.url,
     group: "Experiences",
     title: "The AR Mirror",
     caption:
-      "An interactive mirror that places visitors among the twelve disciples — Jesus shows us not only who we are, but who we can become.",
+      "An interactive mirror that places visitors among the twelve disciples. Jesus shows us not only who we are, but who we can become.",
     alt: "Coloured render of the AR Mirror installation with an arched illuminated mirror and a wooden table of books",
   },
   {
@@ -154,7 +154,7 @@ export const SLIDES: Slide[] = [
     group: "Experiences",
     title: "The immersive theatre, performed",
     caption:
-      "The panorama brought to life: Christ reaching out to a follower, performed around the visitor on a 360-degree screen.",
+      "The panorama brought to life: Christ reaching out to a follower, performed around the visitor on a screen that wraps all the way around.",
     alt: "Coloured render of a circular immersive theatre with an audience watching a panorama of Jesus reaching to a kneeling figure",
   },
   {
@@ -162,7 +162,7 @@ export const SLIDES: Slide[] = [
     group: "Experiences",
     title: "The Black Box Theatre, on stage",
     caption:
-      "Stone blocks, pillars and draped cloth under warm lights — ready for a passion play, a gospel concert or a school performance.",
+      "Stone blocks, pillars and draped cloth under warm lights, ready for a passion play, a gospel concert or a school performance.",
     alt: "Coloured render of the black box theatre with tiered seating and a lit stage set of stone blocks and pillars",
   },
   {
@@ -170,7 +170,7 @@ export const SLIDES: Slide[] = [
     group: "Experiences",
     title: "The Burning Bush",
     caption:
-      "A room of its own: a burning bush of light among rocks, with the words of Exodus 3:5 — 'the place where you are standing is holy ground.'",
+      "A room of its own: a burning bush of light among rocks, with the words of Exodus 3:5: 'the place where you are standing is holy ground.'",
     alt: "Coloured render of an immersive gallery with a glowing burning bush sculpture in a curved alcove",
   },
   {
@@ -186,7 +186,7 @@ export const SLIDES: Slide[] = [
     group: "Experiences",
     title: "The Black Box Theatre",
     caption:
-      "A 300-seat theatre beside the galleries for passion plays, gospel concerts, choir festivals and school performances.",
+      "A theatre of 300 seats beside the galleries for passion plays, gospel concerts, choir festivals and school performances.",
     alt: "Pencil sketch of a black box theatre auditorium with tiered seating and stage columns",
   },
 ];
@@ -194,3 +194,19 @@ export const SLIDES: Slide[] = [
 export const GALLERY_SLIDES = SLIDES.filter((s) => s.group === "Galleries");
 export const EXPERIENCE_SLIDES = SLIDES.filter((s) => s.group === "Experiences");
 export const BUILDING_SLIDES = SLIDES.filter((s) => s.group === "The building");
+
+/** The pencil sketches. They are shown in the zig-zag on Home, not in the Home slider. */
+const SKETCH_IMGS = new Set<string>([
+  facadeSketch.url,
+  atrium.url,
+  lifeOfChrist.url,
+  historySketch.url,
+  faith.url,
+  immersiveGallery.url,
+  prayerWallSketch.url,
+  immersiveTheatre.url,
+  blackBoxTheatre.url,
+]);
+export const SKETCH_SLIDES = SLIDES.filter((s) => SKETCH_IMGS.has(s.img));
+/** Coloured renders only: what the Home slider shows. */
+export const RENDER_SLIDES = SLIDES.filter((s) => !SKETCH_IMGS.has(s.img));

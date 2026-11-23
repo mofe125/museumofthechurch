@@ -12,13 +12,13 @@ import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
 export const Route = createFileRoute("/vision")({
   head: () => ({
     meta: [
-      { title: "The Vision — The Museum of the Church, Abuja" },
+      { title: "The Vision | The Museum of the Church, Abuja" },
       {
         name: "description",
         content:
           "Nigeria has no central museum of its faith, and its landmarks are far from most believers. Why we are building The Museum of the Church in Abuja, and what it will hold.",
       },
-      { property: "og:title", content: "The Vision — The Museum of the Church" },
+      { property: "og:title", content: "The Vision | The Museum of the Church" },
       { property: "og:description", content: "Why Nigeria needs a central museum of its faith, and why it belongs in Abuja." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/vision" },
@@ -46,7 +46,7 @@ function Vision() {
         <p className="mt-6 max-w-2xl text-[0.95rem] leading-7 text-muted-foreground">
           Nigeria has millions of believers and no central museum of their faith. The landmarks we could
           touch lie in remote places most families will never reach. The Museum of the Church brings the
-          story of Jesus and of the Church He built — from Jerusalem to Nigeria — into one building in the
+          story of Jesus and of the Church He built, from Jerusalem to Nigeria, into one building in the
           centre of the country, where it can be seen, felt and handled.
         </p>
       </section>
@@ -98,7 +98,7 @@ function Vision() {
             <SectionHeading
               eyebrow="The building"
               title="A great atrium of light"
-              intro="Visitors enter a tall, light-filled atrium crowned by a cross set into the glass. From here, galleries open on every side: The Life of Jesus on one hand, Church History on the other, with balconies above for reflection and smaller exhibitions."
+              intro="Visitors enter a tall, light filled atrium crowned by a cross set into the glass. From here, galleries open on every side: The Life of Jesus on one hand, Church History on the other, with balconies above for reflection and smaller exhibitions."
             />
             <Button asChild variant="default" size="xl" className="mt-8">
               <Link to="/galleries">

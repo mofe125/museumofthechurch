@@ -3,6 +3,8 @@ import {
   BUILDING_SLIDES,
   EXPERIENCE_SLIDES,
   GALLERY_SLIDES,
+  RENDER_SLIDES,
+  SKETCH_SLIDES,
   SLIDES,
 } from "@/lib/gallery-slides";
 
@@ -28,5 +30,11 @@ describe("gallery slider pictures", () => {
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
     );
+  });
+
+  it("keeps all nine pencil sketches out of the Home slider", () => {
+    expect(SKETCH_SLIDES).toHaveLength(9);
+    expect(RENDER_SLIDES).toHaveLength(11);
+    for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });

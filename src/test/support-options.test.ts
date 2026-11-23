@@ -14,7 +14,7 @@ describe("support options", () => {
 describe("neighbouring states", () => {
   it("names the four states around Abuja with their directions", () => {
     expect(neighbouringStatesSentence()).toBe(
-      "Kaduna to the north, Niger to the west, Kogi to the south-west and Nasarawa to the south-east",
+      "Kaduna to the north, Niger to the west, Kogi to the southwest and Nasarawa to the southeast",
     );
   });
 });
@@ -34,7 +34,7 @@ describe("museum budgets", () => {
   it("covers land, building, art commissioning, installations and post-building costs", async () => {
     const { COST_INCLUDES } = await import("@/lib/site");
     expect([...COST_INCLUDES].sort()).toEqual(
-      ["Art commissioning", "Building", "Installations", "Land", "Post-building costs"],
+      ["Art commissioning", "Building", "Installations", "Land", "Post building costs"],
     );
   });
 });

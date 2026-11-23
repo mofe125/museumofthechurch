@@ -21,13 +21,13 @@ import nightFacade from "@/assets/museum_night_facade_clean.jpg.asset.json";
 export const Route = createFileRoute("/support")({
   head: () => ({
     meta: [
-      { title: "Support the Vision — The Museum of the Church, Abuja" },
+      { title: "Support the Vision | The Museum of the Church, Abuja" },
       {
         name: "description",
         content:
           "Help give Nigeria its first central museum of the faith. Donate, sponsor or partner with us to build The Museum of the Church in Abuja.",
       },
-      { property: "og:title", content: "Support the Vision — The Museum of the Church" },
+      { property: "og:title", content: "Support the Vision | The Museum of the Church" },
       { property: "og:description", content: "Donations, corporate sponsorship and church partnerships to build the museum in Abuja." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/support" },
@@ -54,7 +54,7 @@ function Support() {
       "",
       String(f.get("message") || ""),
     ].join("\n");
-    window.location.href = supportMailto(`Support: ${option?.title} — ${f.get("name")}`, body);
+    window.location.href = supportMailto(`Support: ${option?.title}, from ${f.get("name")}`, body);
     setSent(true);
   }
 
@@ -66,8 +66,8 @@ function Support() {
           <p className="eyebrow text-gold">Support the vision</p>
           <h1 className="display mt-4 max-w-3xl text-5xl md:text-7xl">Be among the first to build it.</h1>
           <p className="mt-6 max-w-xl text-[0.95rem] leading-7 text-navy-muted">
-            Nigeria has no central museum of its faith. Help us build one in Abuja, where every Nigerian —
-            and the North especially — can see, feel and handle the story of the Church. Choose how you would
+            Nigeria has no central museum of its faith. Help us build one in Abuja, where every Nigerian,
+            and the North especially, can see, feel and handle the story of the Church. Choose how you would
             like to stand with us, and our team will be in touch.
           </p>
         </div>

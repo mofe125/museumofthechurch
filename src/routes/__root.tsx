@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "The Museum of the Church — Abuja" },
+      { title: "The Museum of the Church | Abuja" },
       { name: "description", content: "A proposed museum in Abuja telling the story of Jesus and the Church." },
       { property: "og:site_name", content: "The Museum of the Church" },
       { property: "og:type", content: "website" },

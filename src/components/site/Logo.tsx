@@ -18,7 +18,7 @@ export function Logo({
     <Link
       to="/"
       className={`inline-flex shrink-0 flex-col gap-0.5 ${align === "end" ? "items-end text-right" : "items-start"}`}
-      aria-label={`The Museum of the Church — ${SITE.tagline}`}
+      aria-label={`The Museum of the Church: ${SITE.tagline}`}
     >
       <img
         src={tone === "light" ? logoLight.url : logoDark.url}

@@ -13,51 +13,19 @@ import {
   formatUsdMillions,
   neighbouringStatesSentence,
 } from "@/lib/site";
-import { SLIDES } from "@/lib/gallery-slides";
+import { RENDER_SLIDES, SKETCH_SLIDES } from "@/lib/gallery-slides";
 import nightFacade from "@/assets/museum_night_facade_clean.jpg.asset.json";
-import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
-import lifeOfChrist from "@/assets/life_of_christ_hall.jpg.asset.json";
-import immersiveGallery from "@/assets/immersive_gallery.jpg.asset.json";
-import prayerWallSketch from "@/assets/prayer_wall_sketch.jpg.asset.json";
-
-/* Laid out like the user's sample: sketches zig-zag down the page, each with a numbered note */
-const SKETCHES = [
-  {
-    img: facadeSketch.url,
-    title: "The main entrance",
-    text: "Pale stone, tall fins and a glass doorway with a cross of light at its heart. The first thing every visitor sees.",
-    alt: "Pencil sketch of the museum's front entrance",
-  },
-  {
-    img: lifeOfChrist.url,
-    title: "The Life of Christ hall",
-    text: "From the manger to the empty tomb, told in great paintings and cases of objects you can stand beside.",
-    alt: "Pencil sketch of the Life of Christ hall with a large Crucifixion painting and display cases",
-  },
-  {
-    img: immersiveGallery.url,
-    title: "The immersive gallery",
-    text: "A glowing cross in an arched alcove, with touch screens that let visitors handle the story for themselves.",
-    alt: "Pencil sketch of the immersive gallery with a glowing cross in an arched alcove and touch-screen kiosks",
-  },
-  {
-    img: prayerWallSketch.url,
-    title: "The Prayer Wall",
-    text: "A great mosaic cross made of light, where visitors can leave a prayer and see others' prayers shine.",
-    alt: "Pencil sketch of the Prayer Wall, a large mosaic cross of light with visitors at kiosks",
-  },
-];
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Museum of the Church — A proposed museum in Abuja" },
+      { title: "The Museum of the Church | A proposed museum in Abuja" },
       {
         name: "description",
         content:
           "Nigeria has no central museum of its faith. The Museum of the Church will be built in Abuja and then Dubai, $40 million each, so the story of Jesus can be seen, felt and handled.",
       },
-      { property: "og:title", content: "The Museum of the Church — Abuja" },
+      { property: "og:title", content: "The Museum of the Church | Abuja" },
       {
         property: "og:description",
         content: "Two proposed museums, in Abuja and Dubai, telling the story of Jesus and the Church. Help us build them.",
@@ -94,7 +62,7 @@ function Home() {
           <p className="animate-rise mt-5 max-w-xl text-[0.95rem] leading-7 text-navy-muted" style={{ animationDelay: "240ms" }}>
             Nigeria is full of believers, yet the things our faith can be held in the hand are far away.
             We are raising support to build a museum where what we have seen, what we have felt and what we
-            have handled can be brought near — in the centre of the country, open to every Nigerian.
+            have handled can be brought near, in the centre of the country, open to every Nigerian.
           </p>
           <div className="animate-rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "360ms" }}>
             <Button asChild variant="accent" size="xl">
@@ -115,7 +83,7 @@ function Home() {
           <SectionHeading
             eyebrow="Why this museum"
             title={<>Nigeria has no central museum <em className="text-accent">of its own faith.</em></>}
-            intro="Millions of Nigerians believe, but our faith has no central home of art and artefacts. The landmarks we could touch — the first mission stations, the caves, the battlefields of the Gospel — sit in remote places most families will never reach. The Museum of the Church is built to close that distance."
+            intro="Millions of Nigerians believe, but our faith has no central home of art and artefacts. The landmarks we could touch (the first mission stations, the caves, the battlefields of the Gospel) sit in remote places most families will never reach. The Museum of the Church is built to close that distance."
           />
           <ul className="mt-8 space-y-4">
             {[
@@ -134,7 +102,7 @@ function Home() {
           </ul>
         </div>
         <div data-why-slider>
-          <GallerySlider slides={SLIDES} stacked />
+          <GallerySlider slides={RENDER_SLIDES} stacked />
           <Link to="/galleries" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent">
             See all galleries <ArrowRight className="h-4 w-4" />
           </Link>
@@ -148,13 +116,13 @@ function Home() {
             <SectionHeading
               eyebrow="Why Abuja"
               title="Close to the North, open to everyone"
-              intro="Abuja sits at the centre of the country and is nearer to the Northern regions than any other major city. A museum here can make God tangible — seen, felt and handled — for the people who live in those areas."
+              intro="Abuja sits at the centre of the country and is nearer to the Northern regions than any other major city. A museum here can make God tangible, seen, felt and handled, for the people who live in those areas."
             />
             <p className="mt-6 text-[0.95rem] leading-7 text-muted-foreground" data-states-paragraph>
               The Federal Capital Territory is bordered by {neighbouringStatesSentence()}. Through these
               states, Abuja is the doorway to the North, where many states are largely Islamic. Families from
               there will be within reach of a place where they can encounter the truth of God&rsquo;s word for
-              themselves — in their own country, close to home, without needing to travel far away.
+              themselves, in their own country, close to home, without needing to travel far away.
             </p>
           </div>
           <figure className="overflow-hidden rounded-2xl border shadow-soft">
@@ -166,7 +134,7 @@ function Home() {
         </div>
       </section>
 
-      {/* Sketches: zig-zag with numbered notes, like the user's sample */}
+      {/* Every pencil sketch, zig-zagging with numbered notes like the user's sample */}
       <section className="bg-background py-20 md:py-28" data-sketches>
         <div className="mx-auto max-w-6xl px-5">
           <SectionHeading
@@ -176,7 +144,7 @@ function Home() {
             align="center"
           />
           <div className="mt-14 space-y-14 md:mt-20 md:space-y-6">
-            {SKETCHES.map((k, i) => {
+            {SKETCH_SLIDES.map((k, i) => {
               const flip = i % 2 === 1;
               return (
                 <div key={k.title} className="grid items-center gap-6 md:grid-cols-[1.5fr_1fr] md:gap-12">
@@ -189,7 +157,7 @@ function Home() {
                   <div className={`mx-auto max-w-xs text-center ${flip ? "md:order-1" : ""}`}>
                     <span className="display text-4xl text-accent">{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="mt-3 text-base font-semibold text-foreground">{k.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{k.text}</p>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{k.caption}</p>
                   </div>
                 </div>
               );
@@ -235,7 +203,7 @@ function Home() {
               <p className="eyebrow text-gold">Why Dubai</p>
               <h2 className="display mt-4 text-4xl md:text-5xl">A second doorway, in the heart of the Gulf</h2>
               <p className="mt-5 text-[0.95rem] leading-7 text-navy-muted">
-                Dubai, like the North of Nigeria, sits in an Islamic-inclined region. A museum there carries the
+                Dubai, like the North of Nigeria, sits in an Islamic inclined region. A museum there carries the
                 same mission further: to let people see, feel and handle the story of Jesus close to where they live.
               </p>
             </div>

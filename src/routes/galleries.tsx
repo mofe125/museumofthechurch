@@ -11,13 +11,13 @@ import faith from "@/assets/story_of_faith_gallery.jpg.asset.json";
 export const Route = createFileRoute("/galleries")({
   head: () => ({
     meta: [
-      { title: "Galleries — The Museum of the Church, Abuja" },
+      { title: "Galleries | The Museum of the Church, Abuja" },
       {
         name: "description",
         content:
           "The planned galleries of Nigeria's first central museum of its faith: The Life of Jesus, Church History and The Story of Faith, in Abuja.",
       },
-      { property: "og:title", content: "Galleries — The Museum of the Church" },
+      { property: "og:title", content: "Galleries | The Museum of the Church" },
       { property: "og:description", content: "The Life of Jesus, Church History and The Story of Faith: the planned galleries." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/galleries" },
@@ -63,7 +63,7 @@ function Galleries() {
         <p className="mt-6 max-w-2xl text-[0.95rem] leading-7 text-muted-foreground">
           The landmarks of our faith lie far from most Nigerians. These galleries bring them near: three
           permanent galleries, each a chapter in one story, with a prayer wall, an AR mirror, an immersive
-          theatre and a black-box theatre alongside them — places to see, feel and handle what the Church has
+          theatre and a black box theatre alongside them: places to see, feel and handle what the Church has
           carried for two thousand years.
         </p>
       </section>
@@ -109,7 +109,7 @@ function Galleries() {
         <SectionHeading
           eyebrow="Places to experience"
           title="Beyond the display cases"
-          intro="Four spaces where visitors take part rather than only look: a prayer wall of light, an AR mirror, an immersive theatre and a 300-seat black-box theatre."
+          intro="Four spaces where visitors take part rather than only look: a prayer wall of light, an AR mirror, an immersive theatre and a black box theatre with 300 seats."
         />
         <GallerySlider slides={EXPERIENCE_SLIDES} label="experience" className="mt-10" />
       </section>
