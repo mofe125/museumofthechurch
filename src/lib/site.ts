@@ -1,8 +1,8 @@
-// Shared site facts. Update the contact email here once confirmed.
+// Shared site facts: one edit here updates every page.
 export const SITE = {
   name: "The Museum of the Church",
   city: "Abuja, Nigeria",
-  email: "info@museumofthechurch.org",
+  email: "info@museumofthechurch.com",
   tagline: "What we have seen, what we have felt, what we have handled",
 } as const;
 
@@ -58,3 +58,64 @@ export const SUPPORT_OPTIONS: SupportOption[] = [
 export function supportMailto(subject: string, body: string) {
   return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+
+/* ---------- The two museums and what they cost ---------- */
+
+/** Each museum is budgeted at the same amount. */
+export const COST_PER_MUSEUM_USD = 40_000_000;
+
+/** What each museum's budget covers. */
+export const COST_INCLUDES = [
+  "Land",
+  "Building",
+  "Art commissioning",
+  "Installations",
+  "Post-building costs",
+] as const;
+
+export type MuseumSite = { city: string; country: string; costUsd: number; note: string };
+
+export const MUSEUMS: MuseumSite[] = [
+  {
+    city: "Abuja",
+    country: "Nigeria",
+    costUsd: COST_PER_MUSEUM_USD,
+    note: "The first museum, in the centre of Nigeria and the doorway to the North.",
+  },
+  {
+    city: "Dubai",
+    country: "United Arab Emirates",
+    costUsd: COST_PER_MUSEUM_USD,
+    note: "The second museum, in an Islamic-inclined land at the crossroads of the world.",
+  },
+];
+
+export const TOTAL_COST_USD = MUSEUMS.reduce((sum, m) => sum + m.costUsd, 0);
+
+/** 40_000_000 -> "$40 million" */
+export function formatUsdMillions(usd: number) {
+  return `$${(usd / 1_000_000).toLocaleString("en-US")} million`;
+}
+
+export const WHY_DUBAI = [
+  {
+    t: "An Islamic-inclined land",
+    d: "Like Northern Nigeria, the region around Dubai is largely Muslim. A museum there lets people who may never step into a church meet the story of Jesus in a quiet, respectful place.",
+  },
+  {
+    t: "The crossroads of the world",
+    d: "Dubai's airport is one of the busiest on earth, and millions of travellers pass through the city every year from Africa, Asia, Europe and the Middle East.",
+  },
+  {
+    t: "Christians far from home",
+    d: "Many Christians from Nigeria, India, the Philippines and beyond live and work in the Gulf. The museum gives them a place to bring their families and friends.",
+  },
+  {
+    t: "Close to the lands of the Bible",
+    d: "Jerusalem, Bethlehem, Egypt and the roads Paul walked are only a few hours away. The story can be told near the region where it began.",
+  },
+  {
+    t: "A city that welcomes faith",
+    d: "The United Arab Emirates already hosts many churches and promotes tolerance between religions, so a museum of the Church can stand there openly.",
+  },
+] as const;

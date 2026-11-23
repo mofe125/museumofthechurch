@@ -16,4 +16,9 @@
 - [x] Three extra sketches at the same size as the concept sketch (stacked full width)
 - [x] Slogan reduced so it sits on one line on phone and desktop
 - [x] Finish copy on Galleries and Support intros and page descriptions
-- [ ] Real contact email — waiting on the user (using info@museumofthechurch.org for now)
+- [x] Real contact email: info@museumofthechurch.com
+- [x] "A proposed museum · Abuja" in the heading font and white (hero + footer)
+- [x] Home: swap the slider and the sketches
+- [x] Sketches laid out like the user's attached sample (zig-zag, numbered notes)
+- [x] Cost: $40 million each museum (land, building, art commissioning, post-building costs, installations)
+- [x] Second museum in Dubai, with reasons (Islamic-inclined territory and more)

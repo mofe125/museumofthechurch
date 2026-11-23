@@ -10,11 +10,14 @@ export function GallerySlider({
   label = "picture",
   className,
   intervalMs = 6500,
+  stacked = false,
 }: {
   slides: Slide[];
   label?: string;
   className?: string;
   intervalMs?: number;
+  /** Put the dots above the caption, for narrow columns */
+  stacked?: boolean;
 }) {
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
@@ -91,13 +94,16 @@ export function GallerySlider({
         </div>
       </Carousel>
 
-      <div key={current} className="animate-rise mt-5 grid gap-4 md:grid-cols-[1fr_auto] md:items-start md:gap-10">
+      <div key={current} className={cn(
+          "animate-rise mt-5 grid gap-4",
+          stacked ? "" : "md:grid-cols-[1fr_auto] md:items-start md:gap-10",
+        )}>
         <div>
           <p className="eyebrow text-accent">{active.group}</p>
           <h3 className="display mt-2 text-2xl text-foreground md:text-3xl">{active.title}</h3>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{active.caption}</p>
         </div>
-        <div className="flex items-center gap-3 md:flex-col md:items-end md:gap-2">
+        <div className={cn("flex items-center gap-3", stacked ? "order-first justify-between" : "md:flex-col md:items-end md:gap-2")}>
           <span className="text-xs tabular-nums text-muted-foreground">
             {String(current + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
           </span>

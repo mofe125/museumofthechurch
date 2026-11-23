@@ -163,3 +163,9 @@
 @utility animate-rise {
   animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+
+/* Soft, painterly fade at the edges of a sketch, like a watercolour on paper */
+@utility soft-edge {
+  -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 64%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 64%, transparent 100%);
+}

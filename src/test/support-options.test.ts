@@ -18,3 +18,30 @@ describe("neighbouring states", () => {
     );
   });
 });
+
+describe("museum budgets", () => {
+  it("costs $40 million for each museum, in Abuja and Dubai", async () => {
+    const { MUSEUMS, formatUsdMillions } = await import("@/lib/site");
+    expect(MUSEUMS.map((m) => m.city)).toEqual(["Abuja", "Dubai"]);
+    for (const m of MUSEUMS) expect(formatUsdMillions(m.costUsd)).toBe("$40 million");
+  });
+
+  it("adds up to $80 million for both", async () => {
+    const { TOTAL_COST_USD } = await import("@/lib/site");
+    expect(TOTAL_COST_USD).toBe(80_000_000);
+  });
+
+  it("covers land, building, art commissioning, installations and post-building costs", async () => {
+    const { COST_INCLUDES } = await import("@/lib/site");
+    expect([...COST_INCLUDES].sort()).toEqual(
+      ["Art commissioning", "Building", "Installations", "Land", "Post-building costs"],
+    );
+  });
+});
+
+describe("contact email", () => {
+  it("is info@museumofthechurch.com", async () => {
+    const { SITE } = await import("@/lib/site");
+    expect(SITE.email).toBe("info@museumofthechurch.com");
+  });
+});

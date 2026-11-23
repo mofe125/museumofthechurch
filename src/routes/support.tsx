@@ -6,7 +6,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Callout } from "@/components/site/Section";
-import { SITE, SUPPORT_OPTIONS, supportMailto, type SupportOption } from "@/lib/site";
+import {
+  COST_INCLUDES,
+  COST_PER_MUSEUM_USD,
+  SITE,
+  SUPPORT_OPTIONS,
+  TOTAL_COST_USD,
+  formatUsdMillions,
+  supportMailto,
+  type SupportOption,
+} from "@/lib/site";
 import nightFacade from "@/assets/museum_night_facade_clean.jpg.asset.json";
 
 export const Route = createFileRoute("/support")({
@@ -92,7 +101,12 @@ function Support() {
             </article>
           ))}
         </div>
-        <div className="mt-8">
+        <div className="mt-8 space-y-4">
+          <Callout label="Our goal">
+            {formatUsdMillions(TOTAL_COST_USD)} for two museums: {formatUsdMillions(COST_PER_MUSEUM_USD)} for
+            Abuja and {formatUsdMillions(COST_PER_MUSEUM_USD)} for Dubai. Each budget covers{" "}
+            {COST_INCLUDES.map((c) => c.toLowerCase()).join(", ")}.
+          </Callout>
           <Callout label="How it works">
             Tell us how you would like to help. A member of the organising team will reply personally with
             next steps, giving details and recognition options. Nothing is charged through this website.
