@@ -103,19 +103,11 @@ export const WHY_DUBAI = [
     d: "Like Northern Nigeria, the region around Dubai is largely Muslim. A museum there lets people who may never step into a church meet the story of Jesus in a quiet, respectful place.",
   },
   {
-    t: "The crossroads of the world",
-    d: "Dubai's airport is one of the busiest on earth, and millions of travellers pass through the city every year from Africa, Asia, Europe and the Middle East.",
-  },
-  {
     t: "Christians far from home",
     d: "Many Christians from Nigeria, India, the Philippines and beyond live and work in the Gulf. The museum gives them a place to bring their families and friends.",
   },
   {
-    t: "Close to the lands of the Bible",
-    d: "Jerusalem, Bethlehem, Egypt and the roads Paul walked are only a few hours away. The story can be told near the region where it began.",
-  },
-  {
-    t: "A city that welcomes faith",
-    d: "The United Arab Emirates already hosts many churches and promotes tolerance between religions, so a museum of the Church can stand there openly.",
+    t: "The crossroads of the world",
+    d: "Dubai's airport is one of the busiest on earth, and millions of travellers pass through the city every year from Africa, Asia, Europe and the Middle East.",
   },
 ] as const;
