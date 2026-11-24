@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Callout, SectionHeading, Timeline } from "@/components/site/Section";
 import { GallerySlider } from "@/components/site/GallerySlider";
+import { CountUp } from "@/components/site/CountUp";
 import { MILESTONES } from "@/lib/milestones";
 import {
   COST_INCLUDES,
@@ -14,7 +16,7 @@ import {
   neighbouringStatesSentence,
 } from "@/lib/site";
 import { RENDER_SLIDES, SKETCH_SLIDES } from "@/lib/gallery-slides";
-import nightFacade from "@/assets/museum_night_facade_clean.jpg.asset.json";
+import facade from "@/assets/museum_golden_facade.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,15 +41,16 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  useScrollReveal();
   return (
     <>
       {/* Hero: the image already carries the museum mark, so text sits below it */}
-      <section className="relative bg-navy">
-        <div className="relative">
+      <section className="relative bg-navy" data-no-reveal>
+        <div className="relative overflow-hidden">
           <img
-            src={nightFacade.url}
-            alt="Concept rendering of The Museum of the Church at dusk, with visitors walking toward the lit entrance"
-            className="aspect-[16/10] max-h-[86vh] w-full object-cover md:aspect-[16/9]"
+            src={facade.url}
+            alt="Concept rendering of the front of The Museum of the Church: golden stone, tall columns and a glass entrance lit from within"
+            className="animate-slow-zoom aspect-[16/10] max-h-[86vh] w-full object-cover md:aspect-[16/9]"
             fetchPriority="high"
           />
           <div className="hero-fade pointer-events-none absolute inset-0" />
@@ -125,44 +128,12 @@ function Home() {
               themselves, in their own country, close to home, without needing to travel far away.
             </p>
           </div>
-          <figure className="overflow-hidden rounded-2xl border shadow-soft">
-            <img src={nightFacade.url} alt="Rendering of the museum at dusk with visitors approaching the lit entrance" className="w-full" loading="lazy" />
+          <figure className="group overflow-hidden rounded-2xl border shadow-soft">
+            <img src={facade.url} alt="Rendering of the front of the museum with its columns and lit glass entrance" className="w-full transition-transform duration-1000 group-hover:scale-[1.03]" loading="lazy" />
             <figcaption className="bg-card px-5 py-3 text-xs text-muted-foreground">
               A national museum in the centre of the country
             </figcaption>
           </figure>
-        </div>
-      </section>
-
-      {/* Every pencil sketch, zig-zagging with numbered notes like the user's sample */}
-      <section className="bg-background py-20 md:py-28" data-sketches>
-        <div className="mx-auto max-w-6xl px-5">
-          <SectionHeading
-            eyebrow="From the sketchbook"
-            title="Drawn by hand, room by room"
-            intro="Before a single stone is laid, the museum lives on paper. These pencil sketches show what visitors will walk into."
-            align="center"
-          />
-          <div className="mt-14 space-y-14 md:mt-20 md:space-y-6">
-            {SKETCH_SLIDES.map((k, i) => {
-              const flip = i % 2 === 1;
-              return (
-                <div key={k.title} className="grid items-center gap-6 md:grid-cols-[1.5fr_1fr] md:gap-12">
-                  <img
-                    src={k.img}
-                    alt={k.alt}
-                    loading="lazy"
-                    className={`soft-edge w-full ${flip ? "md:order-2" : ""}`}
-                  />
-                  <div className={`mx-auto max-w-xs text-center ${flip ? "md:order-1" : ""}`}>
-                    <span className="display text-4xl text-accent">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="mt-3 text-base font-semibold text-foreground">{k.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{k.caption}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
         </div>
       </section>
 
@@ -179,10 +150,12 @@ function Home() {
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {MUSEUMS.map((m) => (
-              <div key={m.city} className="rounded-2xl border border-navy-foreground/15 bg-navy-foreground/5 p-7">
+              <div key={m.city} className="hover-lift rounded-2xl border border-navy-foreground/15 bg-navy-foreground/5 p-7 hover:border-gold/50">
                 <p className="eyebrow text-navy-muted">{m.country}</p>
                 <h3 className="display mt-2 text-3xl">{m.city}</h3>
-                <p className="display mt-5 text-5xl text-gold md:text-6xl" data-cost>{formatUsdMillions(m.costUsd)}</p>
+                <p className="display mt-5 text-5xl text-gold md:text-6xl" data-cost>
+                  <CountUp value={m.costUsd} format={formatUsdMillions} />
+                </p>
                 <p className="mt-4 text-sm leading-6 text-navy-muted">{m.note}</p>
               </div>
             ))}
@@ -222,6 +195,39 @@ function Home() {
         </div>
       </section>
 
+      {/* Every pencil sketch, zig-zagging with numbered notes like the user's sample */}
+      <section className="bg-background py-20 md:py-28" data-sketches>
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionHeading
+            eyebrow="From the sketchbook"
+            title="Drawn by hand, room by room"
+            intro="Before a single stone is laid, the museum lives on paper. These pencil sketches show what visitors will walk into."
+            align="center"
+          />
+          <div className="mt-14 space-y-14 md:mt-20 md:space-y-6">
+            {SKETCH_SLIDES.map((k, i) => {
+              const flip = i % 2 === 1;
+              return (
+                <div key={k.title} className="grid items-center gap-6 md:grid-cols-[1.5fr_1fr] md:gap-12">
+                  <img
+                    src={k.img}
+                    alt={k.alt}
+                    loading="lazy"
+                    data-reveal={flip ? "right" : "left"}
+                    className={`soft-edge w-full transition-transform duration-700 hover:scale-[1.02] ${flip ? "md:order-2" : ""}`}
+                  />
+                  <div data-reveal="up" className={`mx-auto max-w-xs text-center ${flip ? "md:order-1" : ""}`}>
+                    <span className="display text-4xl text-accent">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="mt-3 text-base font-semibold text-foreground">{k.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{k.caption}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Timeline */}
       <section className="mx-auto max-w-4xl px-5 py-20 md:py-28">
         <SectionHeading eyebrow="The road ahead" title="From vision to open doors" />
@@ -241,12 +247,12 @@ function Home() {
           />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {SUPPORT_OPTIONS.map((o) => (
-              <div key={o.id} className="flex flex-col rounded-2xl border bg-card p-6">
+              <div key={o.id} className="hover-lift flex flex-col rounded-2xl border bg-card p-6">
                 <p className="eyebrow text-accent">{o.label}</p>
                 <h3 className="mt-3 text-lg font-semibold text-foreground">{o.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{o.summary}</p>
-                <Link to="/support" hash={o.id} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-foreground">
-                  Learn more <ArrowRight className="h-4 w-4 text-accent" />
+                <Link to="/support" hash={o.id} className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+                  Learn more <ArrowRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
             ))}

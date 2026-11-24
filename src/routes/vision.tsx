@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Callout, SectionHeading, Timeline } from "@/components/site/Section";
@@ -36,6 +37,7 @@ const PILLARS = [
 ];
 
 function Vision() {
+  useScrollReveal();
   return (
     <>
       <section className="mx-auto max-w-6xl px-5 pb-12 pt-16 md:pt-24">
@@ -66,7 +68,7 @@ function Vision() {
         <SectionHeading eyebrow="What it will be" title="Four purposes, one house" />
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {PILLARS.map((p) => (
-            <div key={p.n} className="rounded-2xl border bg-card p-7">
+            <div key={p.n} className="hover-lift rounded-2xl border bg-card p-7">
               <span className="text-sm font-bold text-accent">{p.n}</span>
               <h3 className="mt-3 text-lg font-semibold text-foreground">{p.t}</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{p.d}</p>

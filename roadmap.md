@@ -22,3 +22,7 @@
 - [x] Sketches laid out like the user's attached sample (zig-zag, numbered notes)
 - [x] Cost: $40 million each museum (land, building, art commissioning, post-building costs, installations)
 - [x] Second museum in Dubai, with reasons (Islamic-inclined territory and more)
+- [x] Dubai reasons trimmed to the three strongest
+- [x] Animate the website (scroll reveals, slow zoom on the top pictures, counting costs, hover lifts)
+- [x] New golden front view of the museum used everywhere the old dusk rendering was
+- [x] Home: "From the sketchbook" moved to where "Two museums, one story" was (and vice versa)

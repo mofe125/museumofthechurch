@@ -1,5 +1,5 @@
 // Every picture on the site, with its caption. Sketches and renders are split below.
-import nightFacade from "@/assets/museum_night_facade_clean.jpg.asset.json";
+import facade from "@/assets/museum_golden_facade.jpg.asset.json";
 import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
 import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
 import historySketch from "@/assets/church_history_gallery.jpg.asset.json";
@@ -30,12 +30,12 @@ export type Slide = {
 
 export const SLIDES: Slide[] = [
   {
-    img: nightFacade.url,
+    img: facade.url,
     group: "The building",
-    title: "The museum at dusk",
+    title: "The front of the museum",
     caption:
-      "Pale stone, tall fins and a glass entrance lit from within: the first thing visitors see as evening falls over Abuja.",
-    alt: "Concept rendering of The Museum of the Church at dusk with visitors walking toward the lit entrance",
+      "Golden stone, tall carved columns and a glass entrance lit from within, with the museum's name set in stone above the doors.",
+    alt: "Concept rendering of the front of The Museum of the Church with tall columns, trees and a lit glass entrance",
   },
   {
     img: facadeSketch.url,

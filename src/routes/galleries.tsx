@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/Section";
@@ -55,6 +56,7 @@ const GALLERIES = [
 ];
 
 function Galleries() {
+  useScrollReveal();
   return (
     <>
       <section className="mx-auto max-w-6xl px-5 pb-6 pt-16 md:pt-24">

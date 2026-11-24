@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { useState, type FormEvent } from "react";
 import { Check, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,7 @@ import {
   supportMailto,
   type SupportOption,
 } from "@/lib/site";
-import nightFacade from "@/assets/museum_night_facade_clean.jpg.asset.json";
+import facade from "@/assets/museum_golden_facade.jpg.asset.json";
 
 export const Route = createFileRoute("/support")({
   head: () => ({
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/support")({
 });
 
 function Support() {
+  useScrollReveal();
   const [type, setType] = useState<SupportOption["id"]>("donation");
   const [sent, setSent] = useState(false);
 
@@ -60,8 +62,8 @@ function Support() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-navy text-navy-foreground">
-        <img src={nightFacade.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-10" />
+      <section className="relative overflow-hidden bg-navy text-navy-foreground" data-no-reveal>
+        <img src={facade.url} alt="" aria-hidden="true" className="animate-slow-zoom absolute inset-0 h-full w-full object-cover opacity-15" />
         <div className="relative mx-auto max-w-6xl px-5 py-20 md:py-28">
           <p className="eyebrow text-gold">Support the vision</p>
           <h1 className="display mt-4 max-w-3xl text-5xl md:text-7xl">Be among the first to build it.</h1>
