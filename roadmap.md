@@ -26,3 +26,4 @@
 - [x] Animate the website (scroll reveals, slow zoom on the top pictures, counting costs, hover lifts)
 - [x] New golden front view of the museum used everywhere the old dusk rendering was
 - [x] Home: "From the sketchbook" moved to where "Two museums, one story" was (and vice versa)
+- [x] Seven more pictures and sketches added; old front sketch replaced by the new front sketch

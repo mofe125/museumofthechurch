@@ -1,6 +1,12 @@
 // Every picture on the site, with its caption. Sketches and renders are split below.
 import facade from "@/assets/museum_golden_facade.jpg.asset.json";
-import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
+import facadeSketch from "@/assets/museum_front_sketch.jpg.asset.json";
+import cornerSketch from "@/assets/museum_corner_sketch.jpg.asset.json";
+import cornerRender from "@/assets/museum_corner_render.jpg.asset.json";
+import encounterSketch from "@/assets/hall_of_encounter_sketch.jpg.asset.json";
+import emptyTombRender from "@/assets/empty_tomb_render.jpg.asset.json";
+import emptyTombSketch from "@/assets/empty_tomb_sketch.jpg.asset.json";
+import tenCommandments from "@/assets/ten_commandments_hall.jpg.asset.json";
 import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
 import historySketch from "@/assets/church_history_gallery.jpg.asset.json";
 import faith from "@/assets/story_of_faith_gallery.jpg.asset.json";
@@ -42,8 +48,24 @@ export const SLIDES: Slide[] = [
     group: "The building",
     title: "The front entrance",
     caption:
-      "The concept sketch of the façade: pale stone, vertical fins and a cross of light above the doors.",
-    alt: "Pencil sketch of the museum's stone façade and tall glass entrance",
+      "The front drawn by hand: carved columns on either side, the museum's name set in stone and a tall glass entrance at the centre.",
+    alt: "Pencil sketch of the front of the museum with carved columns, the museum's name above the doors and a tall glass entrance",
+  },
+  {
+    img: cornerRender.url,
+    group: "The building",
+    title: "The museum from the corner",
+    caption:
+      "Seen from the corner, a long colonnade runs the length of the building under a crown of carved stone, lit warmly at its base.",
+    alt: "Concept rendering of the museum seen from the corner, with a long row of columns under a blue evening sky",
+  },
+  {
+    img: cornerSketch.url,
+    group: "The building",
+    title: "The colonnade, concept sketch",
+    caption:
+      "The same view in pencil: the entrance with the museum's name, and a row of columns stretching back along the side.",
+    alt: "Pencil sketch of the museum from the corner with its entrance and a long row of columns",
   },
   {
     img: atrium.url,
@@ -60,6 +82,22 @@ export const SLIDES: Slide[] = [
     caption:
       "Exhibition bays hold the Gospel story: a crucifixion painting above an open Bible, a crown of thorns, ancient books and a chalice.",
     alt: "Pencil sketch of a gallery hall with a crucifixion painting, display cases and an open Bible",
+  },
+  {
+    img: encounterSketch.url,
+    group: "Galleries",
+    title: "The hall of encounter",
+    caption:
+      "Under a ring of light, Jesus reaches out to a seated follower, surrounded by statues and glass cases holding a cross, a Bible and a chalice.",
+    alt: "Pencil sketch of a columned hall with a sculpture of Jesus speaking to a seated man beneath beams of light",
+  },
+  {
+    img: tenCommandments.url,
+    group: "Galleries",
+    title: "The Ten Commandments",
+    caption:
+      "Two great tablets of stone carry the Ten Commandments, with a golden lampstand and the Ark of the Covenant shown in cases on either side.",
+    alt: "Coloured render of a gallery with large stone tablets of the Ten Commandments, a golden menorah and a model of the Ark of the Covenant",
   },
   {
     img: historySketch.url,
@@ -166,6 +204,22 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of the black box theatre with tiered seating and a lit stage set of stone blocks and pillars",
   },
   {
+    img: emptyTombRender.url,
+    group: "Experiences",
+    title: "The empty tomb",
+    caption:
+      "Visitors walk into a garden tomb with its great stone rolled away and the grave clothes left behind. He is not here; He is risen.",
+    alt: "Coloured render of a full size garden tomb with the round stone rolled aside and linen cloths inside",
+  },
+  {
+    img: emptyTombSketch.url,
+    group: "Experiences",
+    title: "The empty tomb, concept sketch",
+    caption:
+      "The tomb in pencil, beside the museum's name on the wall: olive trees, the rolled stone and a quiet path inside.",
+    alt: "Pencil sketch of the garden tomb with the stone rolled away and the museum's name on the wall beside it",
+  },
+  {
     img: burningBush.url,
     group: "Experiences",
     title: "The Burning Bush",
@@ -198,7 +252,9 @@ export const BUILDING_SLIDES = SLIDES.filter((s) => s.group === "The building");
 /** The pencil sketches. They are shown in the zig-zag on Home, not in the Home slider. */
 const SKETCH_IMGS = new Set<string>([
   facadeSketch.url,
+  cornerSketch.url,
   atrium.url,
+  encounterSketch.url,
   lifeOfChrist.url,
   historySketch.url,
   faith.url,
@@ -206,6 +262,7 @@ const SKETCH_IMGS = new Set<string>([
   prayerWallSketch.url,
   immersiveTheatre.url,
   blackBoxTheatre.url,
+  emptyTombSketch.url,
 ]);
 export const SKETCH_SLIDES = SLIDES.filter((s) => SKETCH_IMGS.has(s.img));
 /** Coloured renders only: what the Home slider shows. */

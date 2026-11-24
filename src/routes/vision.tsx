@@ -7,7 +7,7 @@ import { GallerySlider } from "@/components/site/GallerySlider";
 import { BUILDING_SLIDES } from "@/lib/gallery-slides";
 import { MILESTONES } from "@/lib/milestones";
 import { neighbouringStatesSentence } from "@/lib/site";
-import facadeSketch from "@/assets/museum_facade_sketch.jpg.asset.json";
+import facadeSketch from "@/assets/museum_front_sketch.jpg.asset.json";
 import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
 
 export const Route = createFileRoute("/vision")({
@@ -54,9 +54,9 @@ function Vision() {
       </section>
 
       <figure className="mx-auto max-w-6xl px-5">
-        <img src={facadeSketch.url} alt="Concept sketch of the museum's stone façade and tall glass entrance" className="w-full rounded-2xl border shadow-soft" />
+        <img src={facadeSketch.url} alt="Pencil sketch of the front of the museum with carved columns, the museum's name above the doors and a tall glass entrance" className="w-full rounded-2xl border shadow-soft" />
         <figcaption className="mt-3 text-xs text-muted-foreground">
-          The façade: pale stone, tall vertical fins and a glass entrance with a cross of light at its centre.
+          The front: carved columns on either side, the museum's name set in stone and a tall glass entrance at the centre.
         </figcaption>
       </figure>
 
