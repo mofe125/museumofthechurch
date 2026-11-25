@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Nigeria has no central museum of its faith. The Museum of the Church will be built in Abuja for $60 million and then Dubai for $40 million, so the story of Jesus can be seen, felt and handled.",
+          "Nigeria has no central museum of its faith. The Museum of the Church will be built in Abuja for $50 million and then Dubai for $60 million, so the story of Jesus can be seen, felt and handled.",
       },
       { property: "og:title", content: "The Museum of the Church | Abuja" },
       {
@@ -195,7 +195,7 @@ function Home() {
       </section>
 
       {/* Every pencil sketch, zig-zagging with numbered notes like the user's sample */}
-      <section className="bg-background py-20 md:py-28" data-sketches>
+      <section className="overflow-x-clip bg-background py-20 md:py-28" data-sketches>
         <div className="mx-auto max-w-6xl px-5">
           <SectionHeading
             eyebrow="From the sketchbook"
@@ -212,9 +212,13 @@ function Home() {
                     src={k.img}
                     alt={k.alt}
                     loading="lazy"
+                    data-reveal={flip ? "right" : "left"}
                     className={`soft-edge w-full ${flip ? "md:order-2" : ""}`}
                   />
-                  <div className={`mx-auto max-w-xs text-center ${flip ? "md:order-1" : ""}`}>
+                  <div
+                    className={`mx-auto max-w-xs text-center ${flip ? "md:order-1" : ""}`}
+                    data-reveal={flip ? "left" : "right"}
+                  >
                     <span className="display text-4xl text-accent">{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="mt-3 text-base font-semibold text-foreground">{k.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">{k.caption}</p>

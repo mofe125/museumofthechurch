@@ -26,19 +26,28 @@ export function useScrollReveal() {
 
     const seen = new WeakSet<Element>();
     let count = 0;
+
+    // Prepares one block: hidden, then revealed when it scrolls in. Returns false when it was skipped.
+    const prepare = (el: HTMLElement, vh: number) => {
+      if (seen.has(el)) return false;
+      seen.add(el);
+      if (el.closest("[data-no-reveal]")) return false;
+      if (el.getBoundingClientRect().top < vh * 0.92) return false;
+      const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
+      const i = Math.max(0, siblings.indexOf(el));
+      el.style.setProperty("--reveal-delay", `${Math.min(i, 5) * 90}ms`);
+      el.classList.add("reveal");
+      io.observe(el);
+      return true;
+    };
+
     const scan = () => {
       const vh = window.innerHeight;
+      // Blocks the page asks for by name (data-reveal="left" or "right") are always animated.
+      main.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => prepare(el, vh));
       main.querySelectorAll<HTMLElement>(AUTO_SELECTOR).forEach((el) => {
-        if (seen.has(el) || count >= 3) return;
-        seen.add(el);
-        if (el.closest("[data-no-reveal]")) return;
-        if (el.getBoundingClientRect().top < vh * 0.92) return;
-        const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
-        const i = Math.max(0, siblings.indexOf(el));
-        el.style.setProperty("--reveal-delay", `${Math.min(i, 5) * 90}ms`);
-        count += 1;
-        el.classList.add("reveal");
-        io.observe(el);
+        if (count >= 3) return;
+        if (prepare(el, vh)) count += 1;
       });
     };
 
