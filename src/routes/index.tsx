@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Callout, SectionHeading, Timeline } from "@/components/site/Section";
 import { GallerySlider } from "@/components/site/GallerySlider";
-import { CountUp } from "@/components/site/CountUp";
 import { MILESTONES } from "@/lib/milestones";
 import {
   COST_INCLUDES,
@@ -25,13 +24,14 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Nigeria has no central museum of its faith. The Museum of the Church will be built in Abuja and then Dubai, $40 million each, so the story of Jesus can be seen, felt and handled.",
+          "Nigeria has no central museum of its faith. The Museum of the Church will be built in Abuja for $60 million and then Dubai for $40 million, so the story of Jesus can be seen, felt and handled.",
       },
       { property: "og:title", content: "The Museum of the Church | Abuja" },
       {
         property: "og:description",
         content: "Two proposed museums, in Abuja and Dubai, telling the story of Jesus and the Church. Help us build them.",
       },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
     ],
@@ -50,24 +50,24 @@ function Home() {
           <img
             src={facade.url}
             alt="Concept rendering of the front of The Museum of the Church: golden stone, tall columns and a glass entrance lit from within"
-            className="animate-slow-zoom aspect-[16/10] max-h-[86vh] w-full object-cover md:aspect-[16/9]"
+            className="aspect-[16/10] max-h-[86vh] w-full object-cover md:aspect-[16/9]"
             fetchPriority="high"
           />
           <div className="hero-fade pointer-events-none absolute inset-0" />
         </div>
         <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 text-navy-foreground md:pb-24 md:pt-14">
-          <p className="display animate-rise text-2xl text-navy-foreground md:text-3xl">
+          <p className="display text-base text-navy-foreground md:text-lg">
             A proposed museum <span className="mx-1 text-gold">·</span> Abuja, Nigeria
           </p>
-          <h1 className="display animate-rise mt-4 max-w-3xl text-4xl md:text-6xl" style={{ animationDelay: "120ms" }}>
+          <h1 className="display mt-4 max-w-3xl text-4xl md:text-6xl">
             A home for the story of the Church, in the heart of Nigeria.
           </h1>
-          <p className="animate-rise mt-5 max-w-xl text-[0.95rem] leading-7 text-navy-muted" style={{ animationDelay: "240ms" }}>
+          <p className="mt-5 max-w-xl text-[0.95rem] leading-7 text-navy-muted">
             Nigeria is full of believers, yet the things our faith can be held in the hand are far away.
             We are raising support to build a museum where what we have seen, what we have felt and what we
             have handled can be brought near, in the centre of the country, open to every Nigerian.
           </p>
-          <div className="animate-rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "360ms" }}>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild variant="accent" size="xl">
               <Link to="/support">
                 Support the vision <ArrowRight />
@@ -129,7 +129,7 @@ function Home() {
             </p>
           </div>
           <figure className="group overflow-hidden rounded-2xl border shadow-soft">
-            <img src={facade.url} alt="Rendering of the front of the museum with its columns and lit glass entrance" className="w-full transition-transform duration-1000 group-hover:scale-[1.03]" loading="lazy" />
+            <img src={facade.url} alt="Rendering of the front of the museum with its columns and lit glass entrance" className="w-full " loading="lazy" />
             <figcaption className="bg-card px-5 py-3 text-xs text-muted-foreground">
               A national museum in the centre of the country
             </figcaption>
@@ -144,17 +144,16 @@ function Home() {
             <p className="eyebrow text-gold">Two museums, one story</p>
             <h2 className="display mt-4 text-4xl md:text-5xl">Abuja first, then Dubai</h2>
             <p className="mt-5 text-[0.95rem] leading-7 text-navy-muted">
-              We are raising support for two museums. Each will cost {formatUsdMillions(MUSEUMS[0]?.costUsd ?? 0)}
-              {" "}to bring to life, {formatUsdMillions(TOTAL_COST_USD)} for both.
+              We are raising support for two museums: {MUSEUMS.map((m) => `${formatUsdMillions(m.costUsd)} for ${m.city}`).join(" and ")}, {formatUsdMillions(TOTAL_COST_USD)} for both.
             </p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {MUSEUMS.map((m) => (
-              <div key={m.city} className="hover-lift rounded-2xl border border-navy-foreground/15 bg-navy-foreground/5 p-7 hover:border-gold/50">
+              <div key={m.city} className="rounded-2xl border border-navy-foreground/15 bg-navy-foreground/5 p-7 hover:border-gold/50">
                 <p className="eyebrow text-navy-muted">{m.country}</p>
                 <h3 className="display mt-2 text-3xl">{m.city}</h3>
                 <p className="display mt-5 text-5xl text-gold md:text-6xl" data-cost>
-                  <CountUp value={m.costUsd} format={formatUsdMillions} />
+                  {formatUsdMillions(m.costUsd)}
                 </p>
                 <p className="mt-4 text-sm leading-6 text-navy-muted">{m.note}</p>
               </div>
@@ -213,10 +212,9 @@ function Home() {
                     src={k.img}
                     alt={k.alt}
                     loading="lazy"
-                    data-reveal={flip ? "right" : "left"}
-                    className={`soft-edge w-full transition-transform duration-700 hover:scale-[1.02] ${flip ? "md:order-2" : ""}`}
+                    className={`soft-edge w-full ${flip ? "md:order-2" : ""}`}
                   />
-                  <div data-reveal="up" className={`mx-auto max-w-xs text-center ${flip ? "md:order-1" : ""}`}>
+                  <div className={`mx-auto max-w-xs text-center ${flip ? "md:order-1" : ""}`}>
                     <span className="display text-4xl text-accent">{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="mt-3 text-base font-semibold text-foreground">{k.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">{k.caption}</p>
@@ -247,7 +245,7 @@ function Home() {
           />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {SUPPORT_OPTIONS.map((o) => (
-              <div key={o.id} className="hover-lift flex flex-col rounded-2xl border bg-card p-6">
+              <div key={o.id} className="flex flex-col rounded-2xl border bg-card p-6">
                 <p className="eyebrow text-accent">{o.label}</p>
                 <h3 className="mt-3 text-lg font-semibold text-foreground">{o.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{o.summary}</p>

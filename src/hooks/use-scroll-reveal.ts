@@ -1,12 +1,7 @@
 import { useEffect } from "react";
 
 // Blocks that fade up as they scroll into view. Sections marked data-no-reveal keep their own motion.
-const AUTO_SELECTOR = [
-  "main section > div > *",
-  "main > figure",
-  "main section li",
-  "main [data-reveal]",
-].join(",");
+const AUTO_SELECTOR = "main section > div > h2, main section > div > div > h2";
 
 /**
  * Fades page blocks in as they scroll into view. Content already on screen is left alone, so nothing flickers on load.
@@ -30,16 +25,18 @@ export function useScrollReveal() {
     );
 
     const seen = new WeakSet<Element>();
+    let count = 0;
     const scan = () => {
       const vh = window.innerHeight;
       main.querySelectorAll<HTMLElement>(AUTO_SELECTOR).forEach((el) => {
-        if (seen.has(el)) return;
+        if (seen.has(el) || count >= 3) return;
         seen.add(el);
         if (el.closest("[data-no-reveal]")) return;
         if (el.getBoundingClientRect().top < vh * 0.92) return;
         const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
         const i = Math.max(0, siblings.indexOf(el));
         el.style.setProperty("--reveal-delay", `${Math.min(i, 5) * 90}ms`);
+        count += 1;
         el.classList.add("reveal");
         io.observe(el);
       });

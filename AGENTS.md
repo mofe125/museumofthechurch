@@ -32,5 +32,7 @@ use the editor.
 ## Project rules
 - Site facts (contact email, support options) live in `src/lib/site.ts`; pages read from there so one edit updates every page.
 - Pictures are served via Lovable Assets pointers in `src/assets/*.asset.json`, not committed binaries, to keep the repo light.
-- The support form opens a pre-filled email (no backend) until the team decides how to collect pledges.
-- Scroll animations run from one `useScrollReveal` hook, called at the top of each page component (after that page hydrates, avoiding SSR mismatches), that auto-tags page blocks; mark a section `data-no-reveal` to opt out and use `data-reveal="left|right|up"` for direction, so pages need no per-element animation wiring.
+- Support actions use prefilled mailto links rather than collecting contact details, so inquiries go directly to the team.
+- Scroll animation is capped at three headings per page through `useScrollReveal`, after hydration, to keep motion restrained.
+- Background audio lives in the shared root layout with playback controls, so music continues during navigation and handles browser autoplay restrictions.
+- Location budgets live in shared site facts, so pages and the combined total stay consistent.

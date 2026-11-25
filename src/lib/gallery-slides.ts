@@ -7,7 +7,6 @@ import encounterSketch from "@/assets/hall_of_encounter_sketch.jpg.asset.json";
 import emptyTombRender from "@/assets/empty_tomb_render.jpg.asset.json";
 import emptyTombSketch from "@/assets/empty_tomb_sketch.jpg.asset.json";
 import tenCommandments from "@/assets/ten_commandments_hall.jpg.asset.json";
-import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
 import historySketch from "@/assets/church_history_gallery.jpg.asset.json";
 import faith from "@/assets/story_of_faith_gallery.jpg.asset.json";
 import lifeOfChrist from "@/assets/life_of_christ_hall.jpg.asset.json";
@@ -44,6 +43,14 @@ export const SLIDES: Slide[] = [
     alt: "Concept rendering of the front of The Museum of the Church with tall columns, trees and a lit glass entrance",
   },
   {
+    img: emptyTombRender.url,
+    group: "Experiences",
+    title: "The empty tomb",
+    caption:
+      "Visitors walk into a garden tomb with its great stone rolled away and the grave clothes left behind. He is not here; He is risen.",
+    alt: "Coloured render of a full size garden tomb with the round stone rolled aside and linen cloths inside",
+  },
+  {
     img: facadeSketch.url,
     group: "The building",
     title: "The front entrance",
@@ -68,14 +75,6 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of the museum from the corner with its entrance and a long row of columns",
   },
   {
-    img: atrium.url,
-    group: "The building",
-    title: "The central atrium",
-    caption:
-      "Visitors enter a tall, hall filled with light. Galleries open on every side, with balconies above for reflection.",
-    alt: "Pencil sketch of the museum atrium with gallery entrances on either side",
-  },
-  {
     img: lifeOfChrist.url,
     group: "Galleries",
     title: "The Life of Christ hall",
@@ -85,8 +84,8 @@ export const SLIDES: Slide[] = [
   },
   {
     img: encounterSketch.url,
-    group: "Galleries",
-    title: "The hall of encounter",
+    group: "The building",
+    title: "The central atrium",
     caption:
       "Under a ring of light, Jesus reaches out to a seated follower, surrounded by statues and glass cases holding a cross, a Bible and a chalice.",
     alt: "Pencil sketch of a columned hall with a sculpture of Jesus speaking to a seated man beneath beams of light",
@@ -204,14 +203,6 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of the black box theatre with tiered seating and a lit stage set of stone blocks and pillars",
   },
   {
-    img: emptyTombRender.url,
-    group: "Experiences",
-    title: "The empty tomb",
-    caption:
-      "Visitors walk into a garden tomb with its great stone rolled away and the grave clothes left behind. He is not here; He is risen.",
-    alt: "Coloured render of a full size garden tomb with the round stone rolled aside and linen cloths inside",
-  },
-  {
     img: emptyTombSketch.url,
     group: "Experiences",
     title: "The empty tomb, concept sketch",
@@ -253,7 +244,6 @@ export const BUILDING_SLIDES = SLIDES.filter((s) => s.group === "The building");
 const SKETCH_IMGS = new Set<string>([
   facadeSketch.url,
   cornerSketch.url,
-  atrium.url,
   encounterSketch.url,
   lifeOfChrist.url,
   historySketch.url,

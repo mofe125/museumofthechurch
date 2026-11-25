@@ -20,15 +20,19 @@ describe("neighbouring states", () => {
 });
 
 describe("museum budgets", () => {
-  it("costs $40 million for each museum, in Abuja and Dubai", async () => {
-    const { MUSEUMS, formatUsdMillions } = await import("@/lib/site");
-    expect(MUSEUMS.map((m) => m.city)).toEqual(["Abuja", "Dubai"]);
-    for (const m of MUSEUMS) expect(formatUsdMillions(m.costUsd)).toBe("$40 million");
+  it("budgets Abuja at $60 million", async () => {
+    const { MUSEUMS } = await import("@/lib/site");
+    expect(MUSEUMS.find((m) => m.city === "Abuja")?.costUsd).toBe(60_000_000);
   });
 
-  it("adds up to $80 million for both", async () => {
+  it("keeps Dubai at $40 million", async () => {
+    const { MUSEUMS } = await import("@/lib/site");
+    expect(MUSEUMS.find((m) => m.city === "Dubai")?.costUsd).toBe(40_000_000);
+  });
+
+  it("adds up to $100 million for both", async () => {
     const { TOTAL_COST_USD } = await import("@/lib/site");
-    expect(TOTAL_COST_USD).toBe(80_000_000);
+    expect(TOTAL_COST_USD).toBe(100_000_000);
   });
 
   it("covers land, building, art commissioning, installations and post-building costs", async () => {
@@ -43,5 +47,12 @@ describe("contact email", () => {
   it("is info@museumofthechurch.com", async () => {
     const { SITE } = await import("@/lib/site");
     expect(SITE.email).toBe("info@museumofthechurch.com");
+  });
+});
+
+describe("Dubai reasons", () => {
+  it("keeps the three strongest reasons", async () => {
+    const { WHY_DUBAI } = await import("@/lib/site");
+    expect(WHY_DUBAI).toHaveLength(3);
   });
 });

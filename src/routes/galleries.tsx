@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/Section";
 import { GallerySlider } from "@/components/site/GallerySlider";
 import { EXPERIENCE_SLIDES, GALLERY_SLIDES } from "@/lib/gallery-slides";
-import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
+import lifeOfChrist from "@/assets/life_of_christ_hall.jpg.asset.json";
 import history from "@/assets/church_history_gallery.jpg.asset.json";
 import faith from "@/assets/story_of_faith_gallery.jpg.asset.json";
 
@@ -20,6 +20,7 @@ export const Route = createFileRoute("/galleries")({
       },
       { property: "og:title", content: "Galleries | The Museum of the Church" },
       { property: "og:description", content: "The Life of Jesus, Church History and The Story of Faith: the planned galleries." },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/galleries" },
     ],
@@ -32,8 +33,8 @@ const GALLERIES = [
   {
     n: "Gallery I",
     title: "The Life of Jesus",
-    img: atrium.url,
-    alt: "Concept sketch of the atrium with The Life of Jesus and Church History gallery entrances",
+    img: lifeOfChrist.url,
+    alt: "Pencil sketch of the Life of Christ gallery with a crucifixion painting and display cases",
     text: "Opening off the central atrium, this gallery follows Jesus from His birth in Bethlehem through His ministry, His death and His resurrection. Sculpture, painting and scripture lead visitors step by step through the Gospel story.",
     themes: ["The Nativity", "Ministry and miracles", "The Passion", "The Resurrection"],
   },

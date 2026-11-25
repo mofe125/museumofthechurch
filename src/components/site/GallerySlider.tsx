@@ -42,7 +42,7 @@ export function GallerySlider({
   }, [api]);
 
   React.useEffect(() => {
-    if (!api || paused || slides.length < 2) return;
+    if (!api || paused || slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = window.setInterval(() => api.scrollNext(), intervalMs);
     return () => window.clearInterval(t);
   }, [api, paused, slides.length, intervalMs]);
@@ -95,7 +95,7 @@ export function GallerySlider({
       </Carousel>
 
       <div key={current} className={cn(
-          "animate-rise mt-5 grid gap-4",
+          "mt-5 grid gap-4",
           stacked ? "" : "md:grid-cols-[1fr_auto] md:items-start md:gap-10",
         )}>
         <div>

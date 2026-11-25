@@ -9,7 +9,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-4">
           <Logo tone="light" className="h-20" />
           <Tagline tone="light" className="whitespace-nowrap text-[0.72rem] md:text-xl" />
-          <p className="display text-xl text-navy-foreground md:text-2xl">
+          <p className="display text-base text-navy-foreground md:text-lg">
             A proposed museum <span className="mx-2 text-gold">·</span> Abuja, Nigeria
           </p>
         </div>

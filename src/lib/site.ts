@@ -61,8 +61,9 @@ export function supportMailto(subject: string, body: string) {
 
 /* ---------- The two museums and what they cost ---------- */
 
-/** Each museum is budgeted at the same amount. */
-export const COST_PER_MUSEUM_USD = 40_000_000;
+/** Budgets are specific to each proposed location. */
+export const ABUJA_COST_USD = 60_000_000;
+export const DUBAI_COST_USD = 40_000_000;
 
 /** What each museum's budget covers. */
 export const COST_INCLUDES = [
@@ -79,13 +80,13 @@ export const MUSEUMS: MuseumSite[] = [
   {
     city: "Abuja",
     country: "Nigeria",
-    costUsd: COST_PER_MUSEUM_USD,
+    costUsd: ABUJA_COST_USD,
     note: "The first museum, in the centre of Nigeria and the doorway to the North.",
   },
   {
     city: "Dubai",
     country: "United Arab Emirates",
-    costUsd: COST_PER_MUSEUM_USD,
+    costUsd: DUBAI_COST_USD,
     note: "The second museum, in an Islamic inclined land at the crossroads of the world.",
   },
 ];

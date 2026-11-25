@@ -1,4 +1,9 @@
 # Roadmap
+- [x] Replace the old atrium with the hall of encounter picture and move the tomb earlier in sliders
+- [x] Limit animation, reduce the proposed museum line, and replace contact form with email links
+- [x] Add Dubai to Vision and update Abuja to $60 million, with total $100 million
+- [x] Add uploaded background music across pages with sound controls
+- [x] Verify the updated pages and save all changes
 - [x] Home, Vision, Galleries, Support pages using the uploaded images and template style
 - [x] Support options: donations, corporate sponsorship, church partnerships
 - [x] Colours and logo aligned to the official mark and the night rendering
@@ -20,10 +25,10 @@
 - [x] "A proposed museum · Abuja" in the heading font and white (hero + footer)
 - [x] Home: swap the slider and the sketches
 - [x] Sketches laid out like the user's attached sample (zig-zag, numbered notes)
-- [x] Cost: $40 million each museum (land, building, art commissioning, post-building costs, installations)
+- [x] Cost: Abuja $60 million, Dubai $40 million (land, building, art commissioning, post building costs, installations)
 - [x] Second museum in Dubai, with reasons (Islamic-inclined territory and more)
 - [x] Dubai reasons trimmed to the three strongest
-- [x] Animate the website (scroll reveals, slow zoom on the top pictures, counting costs, hover lifts)
+- [x] Restrained page transitions and up to three heading reveals per page
 - [x] New golden front view of the museum used everywhere the old dusk rendering was
 - [x] Home: "From the sketchbook" moved to where "Two museums, one story" was (and vice versa)
 - [x] Seven more pictures and sketches added; old front sketch replaced by the new front sketch

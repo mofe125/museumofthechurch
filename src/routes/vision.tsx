@@ -6,21 +6,22 @@ import { Callout, SectionHeading, Timeline } from "@/components/site/Section";
 import { GallerySlider } from "@/components/site/GallerySlider";
 import { BUILDING_SLIDES } from "@/lib/gallery-slides";
 import { MILESTONES } from "@/lib/milestones";
-import { neighbouringStatesSentence } from "@/lib/site";
+import { neighbouringStatesSentence, WHY_DUBAI, MUSEUMS, COST_INCLUDES, TOTAL_COST_USD, formatUsdMillions } from "@/lib/site";
 import facadeSketch from "@/assets/museum_front_sketch.jpg.asset.json";
-import atrium from "@/assets/museum_atrium_sketch.jpg.asset.json";
+import atrium from "@/assets/hall_of_encounter_sketch.jpg.asset.json";
 
 export const Route = createFileRoute("/vision")({
   head: () => ({
     meta: [
-      { title: "The Vision | The Museum of the Church, Abuja" },
+      { title: "The Vision | The Museum of the Church, Abuja and Dubai" },
       {
         name: "description",
         content:
-          "Nigeria has no central museum of its faith, and its landmarks are far from most believers. Why we are building The Museum of the Church in Abuja, and what it will hold.",
+          "Nigeria has no central museum of its faith, and its landmarks are far from most believers. Our vision for The Museum of the Church in Abuja and Dubai, and what both museums will hold.",
       },
       { property: "og:title", content: "The Vision | The Museum of the Church" },
-      { property: "og:description", content: "Why Nigeria needs a central museum of its faith, and why it belongs in Abuja." },
+      { property: "og:description", content: "Why Nigeria needs a central museum of its faith in Abuja, and why the vision extends to Dubai." },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/vision" },
     ],
@@ -68,7 +69,7 @@ function Vision() {
         <SectionHeading eyebrow="What it will be" title="Four purposes, one house" />
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {PILLARS.map((p) => (
-            <div key={p.n} className="hover-lift rounded-2xl border bg-card p-7">
+            <div key={p.n} className="rounded-2xl border bg-card p-7">
               <span className="text-sm font-bold text-accent">{p.n}</span>
               <h3 className="mt-3 text-lg font-semibold text-foreground">{p.t}</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{p.d}</p>
@@ -95,12 +96,12 @@ function Vision() {
 
       <section className="bg-cream py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1.1fr_1fr] md:items-center">
-          <img src={atrium.url} alt="Concept sketch of the museum's central atrium with galleries on either side" className="w-full rounded-2xl border shadow-soft" loading="lazy" />
+          <img src={atrium.url} alt="Pencil sketch of the central atrium with Jesus reaching out to a seated follower beneath a ring of light" className="w-full rounded-2xl border shadow-soft" loading="lazy" />
           <div>
             <SectionHeading
               eyebrow="The building"
               title="A great atrium of light"
-              intro="Visitors enter a tall, light filled atrium crowned by a cross set into the glass. From here, galleries open on every side: The Life of Jesus on one hand, Church History on the other, with balconies above for reflection and smaller exhibitions."
+              intro="At the heart of the museum, Jesus reaches out to a seated follower beneath a ring of light. Statues and glass cases holding a cross, a Bible and a chalice invite visitors to pause before exploring the galleries."
             />
             <Button asChild variant="default" size="xl" className="mt-8">
               <Link to="/galleries">
@@ -108,6 +109,20 @@ function Vision() {
               </Link>
             </Button>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-navy py-20 text-navy-foreground md:py-28">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="eyebrow text-gold">Two museums, one story</p>
+          <h2 className="display mt-4 text-4xl md:text-5xl">Abuja first, then Dubai</h2>
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-navy-muted">The same vision reaches beyond Nigeria: a second museum in Dubai brings the story of Jesus near to people in the Gulf, in a quiet, respectful place.</p>
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+            {MUSEUMS.map((m) => <div key={m.city} className="border-t border-navy-foreground/20 pt-6"><h3 className="display text-3xl">{m.city}</h3><p className="display mt-3 text-4xl text-gold">{formatUsdMillions(m.costUsd)}</p><p className="mt-3 text-sm leading-6 text-navy-muted">{m.note}</p></div>)}
+          </div>
+          <p className="mt-8 text-sm leading-7 text-navy-muted">{formatUsdMillions(TOTAL_COST_USD)} for both museums. Each budget includes {COST_INCLUDES.map((c) => c.toLowerCase()).join(", ")}.</p>
+          <h2 className="display mt-14 text-4xl">Why Dubai</h2>
+          <ol className="mt-8 grid gap-8 md:grid-cols-3">{WHY_DUBAI.map((r, i) => <li key={r.t} className="border-t border-navy-foreground/20 pt-5"><span className="display text-3xl text-gold">{String(i + 1).padStart(2, "0")}</span><h3 className="mt-3 font-semibold">{r.t}</h3><p className="mt-2 text-sm leading-6 text-navy-muted">{r.d}</p></li>)}</ol>
         </div>
       </section>
 
