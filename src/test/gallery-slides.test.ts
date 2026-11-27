@@ -12,8 +12,8 @@ const renderTitles = () => RENDER_SLIDES.map((s) => s.title);
 
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(25);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(25);
+    expect(SLIDES).toHaveLength(26);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(26);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -26,7 +26,7 @@ describe("gallery slider pictures", () => {
   });
 
   it("splits into the three groups the pages show", () => {
-    expect(BUILDING_SLIDES).toHaveLength(5);
+    expect(BUILDING_SLIDES).toHaveLength(6);
     expect(GALLERY_SLIDES).toHaveLength(7);
     expect(EXPERIENCE_SLIDES).toHaveLength(13);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
@@ -36,25 +36,31 @@ describe("gallery slider pictures", () => {
 
   it("keeps all eleven pencil sketches out of the Home slider", () => {
     expect(SKETCH_SLIDES).toHaveLength(11);
-    expect(RENDER_SLIDES).toHaveLength(14);
+    expect(RENDER_SLIDES).toHaveLength(15);
     for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });
 
 describe("revised museum pictures", () => {
-  it("uses the encounter picture as the only central atrium", async () => {
+  it("shows the new atrium render as the central atrium, straight after the side view", async () => {
+    const atrium = await import("@/assets/central_atrium_render.jpg.asset.json");
     const encounter = await import("@/assets/hall_of_encounter_sketch.jpg.asset.json");
     const oldAtrium = await import("@/assets/museum_atrium_sketch.jpg.asset.json");
     expect(SLIDES.filter((s) => s.title === "The central atrium").map((s) => s.img)).toEqual([
+      atrium.default.url,
+    ]);
+    expect(SLIDES.filter((s) => s.title === "The central atrium, concept sketch").map((s) => s.img)).toEqual([
       encounter.default.url,
     ]);
     expect(SLIDES.some((s) => s.img === oldAtrium.default.url)).toBe(false);
+    const titles = renderTitles();
+    expect(titles.slice(1, 3)).toEqual(["The museum from the corner", "The central atrium"]);
   });
 
   it("puts Zacchaeus and then the tomb straight after the Ten Commandments", () => {
     const titles = renderTitles();
-    expect(titles.indexOf("The Ten Commandments")).toBe(2);
-    expect(titles.slice(2, 5)).toEqual(["The Ten Commandments", "Zacchaeus", "The empty tomb"]);
+    expect(titles.indexOf("The Ten Commandments")).toBe(3);
+    expect(titles.slice(3, 6)).toEqual(["The Ten Commandments", "Zacchaeus", "The empty tomb"]);
   });
 
   it("puts Fathers of Faith straight before Church History", () => {

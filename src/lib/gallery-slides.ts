@@ -3,6 +3,7 @@ import facade from "@/assets/museum_golden_facade.jpg.asset.json";
 import facadeSketch from "@/assets/museum_front_sketch.jpg.asset.json";
 import cornerSketch from "@/assets/museum_corner_sketch.jpg.asset.json";
 import cornerRender from "@/assets/museum_corner_render.jpg.asset.json";
+import centralAtrium from "@/assets/central_atrium_render.jpg.asset.json";
 import encounterSketch from "@/assets/hall_of_encounter_sketch.jpg.asset.json";
 import emptyTombRender from "@/assets/empty_tomb_render.jpg.asset.json";
 import emptyTombSketch from "@/assets/empty_tomb_sketch.jpg.asset.json";
@@ -67,9 +68,17 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of the museum from the corner with its entrance and a long row of columns",
   },
   {
-    img: encounterSketch.url,
+    img: centralAtrium.url,
     group: "The building",
     title: "The central atrium",
+    caption:
+      "The heart of the museum: a marble hall of columns and gold, with a statue of Jesus with outstretched arms at the far end, paintings of His crown of thorns and His resurrection, and open books in glass cases along the way.",
+    alt: "Coloured render of the museum's central atrium: a marble hall with columns, a white statue of Jesus with outstretched arms in an arched alcove, framed paintings and glass cases holding open books",
+  },
+  {
+    img: encounterSketch.url,
+    group: "The building",
+    title: "The central atrium, concept sketch",
     caption:
       "Under a ring of light, Jesus reaches out to a seated follower, surrounded by statues and glass cases holding a cross, a Bible and a chalice.",
     alt: "Pencil sketch of a columned hall with a sculpture of Jesus speaking to a seated man beneath beams of light",
