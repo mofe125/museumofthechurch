@@ -23,6 +23,8 @@ import churchHistoryNight from "@/assets/church_history_night.jpg.asset.json";
 import blackBoxTheatreRender from "@/assets/black_box_theatre_render.jpg.asset.json";
 import immersiveTheatreRender from "@/assets/immersive_theatre_render.jpg.asset.json";
 import burningBush from "@/assets/burning_bush.jpg.asset.json";
+import fathersOfFaith from "@/assets/fathers_of_faith.jpg.asset.json";
+import zacchaeus from "@/assets/zacchaeus_tree.jpg.asset.json";
 import grandPianoAlcove from "@/assets/grand_piano_alcove.jpg.asset.json";
 
 export type Slide = {
@@ -217,6 +219,22 @@ export const SLIDES: Slide[] = [
     caption:
       "A room of its own: a burning bush of light among rocks, with the words of Exodus 3:5: 'the place where you are standing is holy ground.'",
     alt: "Coloured render of an immersive gallery with a glowing burning bush sculpture in a curved alcove",
+  },
+  {
+    img: fathersOfFaith.url,
+    group: "Galleries",
+    title: "Fathers of Faith",
+    caption:
+      "Portraits of the fathers of faith in Nigeria, honouring the men whose ministry has inspired generations. For we walk by faith, not by sight.",
+    alt: "Coloured render of a dark gallery with tall portraits of Nigerian church leaders above an open Bible in a glass case",
+  },
+  {
+    img: zacchaeus.url,
+    group: "Experiences",
+    title: "Zacchaeus",
+    caption:
+      "Jesus calls Zacchaeus down from the sycamore tree, shown life size. Today salvation has come to this house (Luke 19:9).",
+    alt: "Coloured render of a life size sculpture of Jesus reaching up to Zacchaeus sitting in a tree",
   },
   {
     img: grandPianoAlcove.url,

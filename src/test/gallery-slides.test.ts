@@ -10,8 +10,8 @@ import {
 
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(25);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(25);
+    expect(SLIDES).toHaveLength(27);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(27);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -25,8 +25,8 @@ describe("gallery slider pictures", () => {
 
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(5);
-    expect(GALLERY_SLIDES).toHaveLength(8);
-    expect(EXPERIENCE_SLIDES).toHaveLength(12);
+    expect(GALLERY_SLIDES).toHaveLength(9);
+    expect(EXPERIENCE_SLIDES).toHaveLength(13);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
     );
@@ -34,7 +34,7 @@ describe("gallery slider pictures", () => {
 
   it("keeps all eleven pencil sketches out of the Home slider", () => {
     expect(SKETCH_SLIDES).toHaveLength(11);
-    expect(RENDER_SLIDES).toHaveLength(14);
+    expect(RENDER_SLIDES).toHaveLength(16);
     for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });

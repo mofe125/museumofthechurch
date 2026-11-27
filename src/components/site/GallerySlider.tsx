@@ -78,7 +78,7 @@ export function GallerySlider({
             type="button"
             onClick={() => api?.scrollPrev()}
             aria-label={`Previous ${label}`}
-            className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-navy/55 text-white backdrop-blur-sm transition hover:bg-navy/80 md:left-5 md:h-11 md:w-11"
+            className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-navy/75 text-white backdrop-blur-sm transition hover:bg-navy/80 md:left-5 md:h-11 md:w-11"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -86,11 +86,11 @@ export function GallerySlider({
             type="button"
             onClick={() => api?.scrollNext()}
             aria-label={`Next ${label}`}
-            className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-navy/55 text-white backdrop-blur-sm transition hover:bg-navy/80 md:right-5 md:h-11 md:w-11"
+            className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-navy/75 text-white backdrop-blur-sm transition hover:bg-navy/80 md:right-5 md:h-11 md:w-11"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy/45 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy/75 to-transparent" />
         </div>
       </Carousel>
 
