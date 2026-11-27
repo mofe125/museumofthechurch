@@ -11,7 +11,6 @@ import historySketch from "@/assets/church_history_gallery.jpg.asset.json";
 import faith from "@/assets/story_of_faith_gallery.jpg.asset.json";
 import lifeOfChrist from "@/assets/life_of_christ_hall.jpg.asset.json";
 import historyBright from "@/assets/church_history_bright.jpg.asset.json";
-import historyReflection from "@/assets/church_history_reflection.jpg.asset.json";
 import glowOfFaith from "@/assets/glow_of_faith.jpg.asset.json";
 import prayerWallSketch from "@/assets/prayer_wall_sketch.jpg.asset.json";
 import prayerWallRender from "@/assets/prayer_wall_render.jpg.asset.json";
@@ -138,14 +137,6 @@ export const SLIDES: Slide[] = [
     caption:
       "Display cases of historic Bibles and documents trace the Church through the centuries, including its arrival in Nigeria.",
     alt: "Pencil sketch of the Church History gallery with display cases and large paintings",
-  },
-  {
-    img: historyReflection.url,
-    group: "Galleries",
-    title: "The gallery of reflection",
-    caption:
-      "The same gallery at low light, with benches and rugs so visitors can sit quietly with what they have seen.",
-    alt: "Coloured render of the Church History gallery at low light with benches and illuminated display cases",
   },
   {
     img: faith.url,

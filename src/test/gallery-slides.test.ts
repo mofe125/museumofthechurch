@@ -12,8 +12,8 @@ const renderTitles = () => RENDER_SLIDES.map((s) => s.title);
 
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(26);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(26);
+    expect(SLIDES).toHaveLength(25);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(25);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -27,7 +27,7 @@ describe("gallery slider pictures", () => {
 
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(5);
-    expect(GALLERY_SLIDES).toHaveLength(8);
+    expect(GALLERY_SLIDES).toHaveLength(7);
     expect(EXPERIENCE_SLIDES).toHaveLength(13);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
@@ -36,7 +36,7 @@ describe("gallery slider pictures", () => {
 
   it("keeps all eleven pencil sketches out of the Home slider", () => {
     expect(SKETCH_SLIDES).toHaveLength(11);
-    expect(RENDER_SLIDES).toHaveLength(15);
+    expect(RENDER_SLIDES).toHaveLength(14);
     for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });
@@ -66,6 +66,7 @@ describe("revised museum pictures", () => {
     const titles = renderTitles();
     expect(titles.filter((t) => t.startsWith("Church History"))).toEqual(["Church History, in daylight"]);
     expect(titles).not.toContain("Church History, after dark");
+    expect(titles).not.toContain("The gallery of reflection");
   });
 
   it("keeps the tomb before the piano and the piano last", () => {
