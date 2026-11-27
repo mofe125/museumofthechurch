@@ -68,7 +68,7 @@ function Home() {
             have handled can be brought near, in the centre of the country, open to every Nigerian.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild variant="accent" size="xl">
+            <Button asChild variant="onDark" size="xl">
               <Link to="/support">
                 Support the vision <ArrowRight />
               </Link>
