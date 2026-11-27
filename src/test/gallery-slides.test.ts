@@ -8,10 +8,12 @@ import {
   SLIDES,
 } from "@/lib/gallery-slides";
 
+const renderTitles = () => RENDER_SLIDES.map((s) => s.title);
+
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(27);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(27);
+    expect(SLIDES).toHaveLength(26);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(26);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -25,7 +27,7 @@ describe("gallery slider pictures", () => {
 
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(5);
-    expect(GALLERY_SLIDES).toHaveLength(9);
+    expect(GALLERY_SLIDES).toHaveLength(8);
     expect(EXPERIENCE_SLIDES).toHaveLength(13);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
@@ -34,7 +36,7 @@ describe("gallery slider pictures", () => {
 
   it("keeps all eleven pencil sketches out of the Home slider", () => {
     expect(SKETCH_SLIDES).toHaveLength(11);
-    expect(RENDER_SLIDES).toHaveLength(16);
+    expect(RENDER_SLIDES).toHaveLength(15);
     for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });
@@ -43,11 +45,32 @@ describe("revised museum pictures", () => {
   it("uses the encounter picture as the only central atrium", async () => {
     const encounter = await import("@/assets/hall_of_encounter_sketch.jpg.asset.json");
     const oldAtrium = await import("@/assets/museum_atrium_sketch.jpg.asset.json");
-    expect(SLIDES.filter((s) => s.title === "The central atrium").map((s) => s.img)).toEqual([encounter.default.url]);
+    expect(SLIDES.filter((s) => s.title === "The central atrium").map((s) => s.img)).toEqual([
+      encounter.default.url,
+    ]);
     expect(SLIDES.some((s) => s.img === oldAtrium.default.url)).toBe(false);
   });
-  it("puts the empty tomb second in the Home slider and first among experiences", () => {
-    expect(RENDER_SLIDES[1]?.title).toBe("The empty tomb");
-    expect(EXPERIENCE_SLIDES[0]?.title).toBe("The empty tomb");
+
+  it("puts Zacchaeus and then the tomb straight after the Ten Commandments", () => {
+    const titles = renderTitles();
+    expect(titles.indexOf("The Ten Commandments")).toBe(2);
+    expect(titles.slice(2, 5)).toEqual(["The Ten Commandments", "Zacchaeus", "The empty tomb"]);
+  });
+
+  it("puts Fathers of Faith straight before Church History", () => {
+    const titles = renderTitles();
+    expect(titles.indexOf("Fathers of Faith") + 1).toBe(titles.indexOf("Church History, in daylight"));
+  });
+
+  it("shows the Church History gallery once in the Home slider", () => {
+    const titles = renderTitles();
+    expect(titles.filter((t) => t.startsWith("Church History"))).toEqual(["Church History, in daylight"]);
+    expect(titles).not.toContain("Church History, after dark");
+  });
+
+  it("keeps the tomb before the piano and the piano last", () => {
+    const titles = renderTitles();
+    expect(titles.indexOf("The empty tomb")).toBeLessThan(titles.indexOf("The Grand Piano Alcove"));
+    expect(titles[titles.length - 1]).toBe("The Grand Piano Alcove");
   });
 });

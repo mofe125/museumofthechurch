@@ -19,7 +19,6 @@ import arMirror from "@/assets/ar_mirror.jpg.asset.json";
 import immersiveGallery from "@/assets/immersive_gallery.jpg.asset.json";
 import immersiveTheatre from "@/assets/immersive_theatre.jpg.asset.json";
 import blackBoxTheatre from "@/assets/black_box_theatre.jpg.asset.json";
-import churchHistoryNight from "@/assets/church_history_night.jpg.asset.json";
 import blackBoxTheatreRender from "@/assets/black_box_theatre_render.jpg.asset.json";
 import immersiveTheatreRender from "@/assets/immersive_theatre_render.jpg.asset.json";
 import burningBush from "@/assets/burning_bush.jpg.asset.json";
@@ -43,14 +42,6 @@ export const SLIDES: Slide[] = [
     caption:
       "Golden stone, tall carved columns and a glass entrance lit from within, with the museum's name set in stone above the doors.",
     alt: "Concept rendering of the front of The Museum of the Church with tall columns, trees and a lit glass entrance",
-  },
-  {
-    img: emptyTombRender.url,
-    group: "Experiences",
-    title: "The empty tomb",
-    caption:
-      "Visitors walk into a garden tomb with its great stone rolled away and the grave clothes left behind. He is not here; He is risen.",
-    alt: "Coloured render of a full size garden tomb with the round stone rolled aside and linen cloths inside",
   },
   {
     img: facadeSketch.url,
@@ -77,20 +68,20 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of the museum from the corner with its entrance and a long row of columns",
   },
   {
-    img: lifeOfChrist.url,
-    group: "Galleries",
-    title: "The Life of Christ hall",
-    caption:
-      "Exhibition bays hold the Gospel story: a crucifixion painting above an open Bible, a crown of thorns, ancient books and a chalice.",
-    alt: "Pencil sketch of a gallery hall with a crucifixion painting, display cases and an open Bible",
-  },
-  {
     img: encounterSketch.url,
     group: "The building",
     title: "The central atrium",
     caption:
       "Under a ring of light, Jesus reaches out to a seated follower, surrounded by statues and glass cases holding a cross, a Bible and a chalice.",
     alt: "Pencil sketch of a columned hall with a sculpture of Jesus speaking to a seated man beneath beams of light",
+  },
+  {
+    img: lifeOfChrist.url,
+    group: "Galleries",
+    title: "The Life of Christ hall",
+    caption:
+      "Exhibition bays hold the Gospel story: a crucifixion painting above an open Bible, a crown of thorns, ancient books and a chalice.",
+    alt: "Pencil sketch of a gallery hall with a crucifixion painting, display cases and an open Bible",
   },
   {
     img: tenCommandments.url,
@@ -101,12 +92,36 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of a gallery with large stone tablets of the Ten Commandments, a golden menorah and a model of the Ark of the Covenant",
   },
   {
-    img: historySketch.url,
-    group: "Galleries",
-    title: "Church History",
+    img: zacchaeus.url,
+    group: "Experiences",
+    title: "Zacchaeus",
     caption:
-      "Display cases of historic Bibles and documents trace the Church through the centuries, including its arrival in Nigeria.",
-    alt: "Pencil sketch of the Church History gallery with display cases and large paintings",
+      "Jesus calls Zacchaeus down from the sycamore tree, shown life size. Today salvation has come to this house (Luke 19:9).",
+    alt: "Coloured render of a life size sculpture of Jesus reaching up to Zacchaeus sitting in a tree",
+  },
+  {
+    img: emptyTombRender.url,
+    group: "Experiences",
+    title: "The empty tomb",
+    caption:
+      "Visitors walk into a garden tomb with its great stone rolled away and the grave clothes left behind. He is not here; He is risen.",
+    alt: "Coloured render of a full size garden tomb with the round stone rolled aside and linen cloths inside",
+  },
+  {
+    img: emptyTombSketch.url,
+    group: "Experiences",
+    title: "The empty tomb, concept sketch",
+    caption:
+      "The tomb in pencil, beside the museum's name on the wall: olive trees, the rolled stone and a quiet path inside.",
+    alt: "Pencil sketch of the garden tomb with the stone rolled away and the museum's name on the wall beside it",
+  },
+  {
+    img: fathersOfFaith.url,
+    group: "Galleries",
+    title: "Fathers of Faith",
+    caption:
+      "Portraits of the fathers of faith in Nigeria, honouring the men whose ministry has inspired generations. For we walk by faith, not by sight.",
+    alt: "Coloured render of a dark gallery with tall portraits of Nigerian church leaders above an open Bible in a glass case",
   },
   {
     img: historyBright.url,
@@ -117,20 +132,20 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of the Church History gallery with display cases, portraits and a stained glass panel",
   },
   {
+    img: historySketch.url,
+    group: "Galleries",
+    title: "Church History",
+    caption:
+      "Display cases of historic Bibles and documents trace the Church through the centuries, including its arrival in Nigeria.",
+    alt: "Pencil sketch of the Church History gallery with display cases and large paintings",
+  },
+  {
     img: historyReflection.url,
     group: "Galleries",
     title: "The gallery of reflection",
     caption:
       "The same gallery at low light, with benches and rugs so visitors can sit quietly with what they have seen.",
     alt: "Coloured render of the Church History gallery at low light with benches and illuminated display cases",
-  },
-  {
-    img: churchHistoryNight.url,
-    group: "Galleries",
-    title: "Church History, after dark",
-    caption:
-      "The same gallery in low light: vitrines of open books and manuscripts, walls of portraits and documents, and the early Church on the far wall.",
-    alt: "Coloured render of the Church History gallery at night with glass cases of open books and illuminated wall panels",
   },
   {
     img: faith.url,
@@ -197,22 +212,6 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of a circular immersive theatre with an audience watching a panorama of Jesus reaching to a kneeling figure",
   },
   {
-    img: blackBoxTheatreRender.url,
-    group: "Experiences",
-    title: "The Black Box Theatre, on stage",
-    caption:
-      "Stone blocks, pillars and draped cloth under warm lights, ready for a passion play, a gospel concert or a school performance.",
-    alt: "Coloured render of the black box theatre with tiered seating and a lit stage set of stone blocks and pillars",
-  },
-  {
-    img: emptyTombSketch.url,
-    group: "Experiences",
-    title: "The empty tomb, concept sketch",
-    caption:
-      "The tomb in pencil, beside the museum's name on the wall: olive trees, the rolled stone and a quiet path inside.",
-    alt: "Pencil sketch of the garden tomb with the stone rolled away and the museum's name on the wall beside it",
-  },
-  {
     img: burningBush.url,
     group: "Experiences",
     title: "The Burning Bush",
@@ -221,20 +220,12 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of an immersive gallery with a glowing burning bush sculpture in a curved alcove",
   },
   {
-    img: fathersOfFaith.url,
-    group: "Galleries",
-    title: "Fathers of Faith",
-    caption:
-      "Portraits of the fathers of faith in Nigeria, honouring the men whose ministry has inspired generations. For we walk by faith, not by sight.",
-    alt: "Coloured render of a dark gallery with tall portraits of Nigerian church leaders above an open Bible in a glass case",
-  },
-  {
-    img: zacchaeus.url,
+    img: blackBoxTheatreRender.url,
     group: "Experiences",
-    title: "Zacchaeus",
+    title: "The Black Box Theatre, on stage",
     caption:
-      "Jesus calls Zacchaeus down from the sycamore tree, shown life size. Today salvation has come to this house (Luke 19:9).",
-    alt: "Coloured render of a life size sculpture of Jesus reaching up to Zacchaeus sitting in a tree",
+      "Stone blocks, pillars and draped cloth under warm lights, ready for a passion play, a gospel concert or a school performance.",
+    alt: "Coloured render of the black box theatre with tiered seating and a lit stage set of stone blocks and pillars",
   },
   {
     img: grandPianoAlcove.url,
