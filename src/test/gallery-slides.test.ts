@@ -12,8 +12,8 @@ const renderTitles = () => RENDER_SLIDES.map((s) => s.title);
 
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(30);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(30);
+    expect(SLIDES).toHaveLength(31);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(31);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -28,7 +28,7 @@ describe("gallery slider pictures", () => {
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(6);
     expect(GALLERY_SLIDES).toHaveLength(10);
-    expect(EXPERIENCE_SLIDES).toHaveLength(14);
+    expect(EXPERIENCE_SLIDES).toHaveLength(15);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
     );
@@ -36,7 +36,7 @@ describe("gallery slider pictures", () => {
 
   it("keeps all eleven pencil sketches out of the Home slider", () => {
     expect(SKETCH_SLIDES).toHaveLength(11);
-    expect(RENDER_SLIDES).toHaveLength(19);
+    expect(RENDER_SLIDES).toHaveLength(20);
     for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });
@@ -97,5 +97,19 @@ describe("revised museum pictures", () => {
     const titles = renderTitles();
     expect(titles.indexOf("The empty tomb")).toBeLessThan(titles.indexOf("The Grand Piano Alcove"));
     expect(titles[titles.length - 1]).toBe("The Grand Piano Alcove");
+  });
+
+  it("puts the library straight before the theatre and the piano", () => {
+    const titles = renderTitles();
+    const libraryIndex = titles.indexOf("The Library");
+    expect(libraryIndex).toBeGreaterThan(-1);
+    expect(titles.slice(libraryIndex + 1, libraryIndex + 3)).toEqual([
+      "The Black Box Theatre, on stage",
+      "The Grand Piano Alcove",
+    ]);
+    const experiences = EXPERIENCE_SLIDES.map((s) => s.title);
+    expect(experiences.indexOf("The Library") + 1).toBe(
+      experiences.indexOf("The Black Box Theatre, on stage"),
+    );
   });
 });

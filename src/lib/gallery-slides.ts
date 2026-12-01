@@ -29,6 +29,7 @@ import missionaries from "@/assets/missionaries_in_nigeria.png.asset.json";
 import journeyOfFaith from "@/assets/journey_of_faith.png.asset.json";
 import catholicChurch from "@/assets/catholic_church.png.asset.json";
 import gardenOfEden from "@/assets/childrens_garden_of_eden.png.asset.json";
+import library from "@/assets/museum_library.jpg.asset.json";
 
 export type Slide = {
   img: string;
@@ -254,6 +255,14 @@ export const SLIDES: Slide[] = [
     caption:
       "A room of its own: a burning bush of light among rocks, with the words of Exodus 3:5: 'the place where you are standing is holy ground.'",
     alt: "Coloured render of an immersive gallery with a glowing burning bush sculpture in a curved alcove",
+  },
+  {
+    img: library.url,
+    group: "Experiences",
+    title: "The Library",
+    caption:
+      "A quiet reading room of tall shelves and long tables, with an historic Bible open in a glass case and the words of Psalm 119:105 on the wall: 'your word is a lamp to my feet and a light to my path.'",
+    alt: "Coloured render of the museum library with tall white bookshelves, long wooden reading tables, an open historic Bible in a glass case and a backlit alcove holding a dove",
   },
   {
     img: blackBoxTheatreRender.url,
