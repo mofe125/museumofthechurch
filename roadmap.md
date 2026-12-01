@@ -37,3 +37,4 @@
 
 - [x] Add three uploaded displays after Church History and the children’s Garden of Eden before the AR Mirror
 - [x] Update both museum budgets to $120 million each, verify picture order and totals, and save changes
+- [x] Icons gallery added straight after Church History; the baptism court added as the last picture in the sliders

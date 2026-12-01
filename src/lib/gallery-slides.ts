@@ -30,6 +30,8 @@ import journeyOfFaith from "@/assets/journey_of_faith.png.asset.json";
 import catholicChurch from "@/assets/catholic_church.png.asset.json";
 import gardenOfEden from "@/assets/childrens_garden_of_eden.png.asset.json";
 import library from "@/assets/museum_library.jpg.asset.json";
+import iconsGallery from "@/assets/icons_gallery.jpg.asset.json";
+import baptismCourt from "@/assets/baptism_court.jpg.asset.json";
 
 export type Slide = {
   img: string;
@@ -143,6 +145,14 @@ export const SLIDES: Slide[] = [
     caption:
       "A bright hall of manuscripts, portraits and stained glass, telling the story in four chapters: the early Church, the Reformation, the modern Church and global impact.",
     alt: "Coloured render of the Church History gallery with display cases, portraits and a stained glass panel",
+  },
+  {
+    img: iconsGallery.url,
+    group: "Galleries",
+    title: "The Gallery of Icons",
+    caption:
+      "Icons of the Virgin and Child and of the saints, glowing inside glass cases against dark walls and gold. The Church's memory, kept in paint and gold leaf across the centuries.",
+    alt: "Coloured render of a gallery of church icons displayed upright in glass cases on white pedestals, with gold framed icons on dark walls",
   },
   {
     img: missionaries.url,
@@ -287,6 +297,14 @@ export const SLIDES: Slide[] = [
     caption:
       "A theatre of 300 seats beside the galleries for passion plays, gospel concerts, choir festivals and school performances.",
     alt: "Pencil sketch of a black box theatre auditorium with tiered seating and stage columns",
+  },
+  {
+    img: baptismCourt.url,
+    group: "Experiences",
+    title: "The Baptism Court",
+    caption:
+      "An open court at the front of the museum: a circular pool of clear water, benches in the shade and a wall carrying the words of Matthew 28:19, go and make disciples of all nations, baptising them.",
+    alt: "Coloured render of the museum's baptism court with a circular pool of turquoise water, wooden benches, a feature wall with the museum's name and scripture set on the wall beside it",
   },
 ];
 

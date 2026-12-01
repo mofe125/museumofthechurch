@@ -12,8 +12,8 @@ const renderTitles = () => RENDER_SLIDES.map((s) => s.title);
 
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(31);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(31);
+    expect(SLIDES).toHaveLength(33);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(33);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -27,8 +27,8 @@ describe("gallery slider pictures", () => {
 
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(6);
-    expect(GALLERY_SLIDES).toHaveLength(10);
-    expect(EXPERIENCE_SLIDES).toHaveLength(15);
+    expect(GALLERY_SLIDES).toHaveLength(11);
+    expect(EXPERIENCE_SLIDES).toHaveLength(16);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
     );
@@ -36,16 +36,17 @@ describe("gallery slider pictures", () => {
 
   it("keeps all eleven pencil sketches out of the Home slider", () => {
     expect(SKETCH_SLIDES).toHaveLength(11);
-    expect(RENDER_SLIDES).toHaveLength(20);
+    expect(RENDER_SLIDES).toHaveLength(22);
     for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });
 
 describe("revised museum pictures", () => {
-  it("places the three new displays immediately after Church History", () => {
+  it("places the icons gallery and the three new displays immediately after Church History", () => {
     const titles = renderTitles();
     const historyIndex = titles.indexOf("Church History, in daylight");
-    expect(titles.slice(historyIndex + 1, historyIndex + 4)).toEqual([
+    expect(titles.slice(historyIndex + 1, historyIndex + 5)).toEqual([
+      "The Gallery of Icons",
       "The Missionaries in Nigeria",
       "The journey of faith",
       "The Catholic Church",
@@ -93,10 +94,11 @@ describe("revised museum pictures", () => {
     expect(titles).not.toContain("The gallery of reflection");
   });
 
-  it("keeps the tomb before the piano and the piano last", () => {
+  it("keeps the tomb before the piano and puts the baptism court last", () => {
     const titles = renderTitles();
     expect(titles.indexOf("The empty tomb")).toBeLessThan(titles.indexOf("The Grand Piano Alcove"));
-    expect(titles[titles.length - 1]).toBe("The Grand Piano Alcove");
+    expect(titles[titles.length - 1]).toBe("The Baptism Court");
+    expect(SLIDES.at(-1)?.title).toBe("The Baptism Court");
   });
 
   it("puts the library straight before the theatre and the piano", () => {
