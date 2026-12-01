@@ -34,3 +34,6 @@
 - [x] Seven more pictures and sketches added; old front sketch replaced by the new front sketch
 - [x] Sketch zig-zag on Home animates again: each drawing and its note slide in from their own side as you scroll
 - [x] Slider order: Zacchaeus and the tomb straight after the Ten Commandments, Fathers of Faith straight before Church History, duplicate night Church History view removed
+
+- [x] Add three uploaded displays after Church History and the children’s Garden of Eden before the AR Mirror
+- [x] Update both museum budgets to $120 million each, verify picture order and totals, and save changes

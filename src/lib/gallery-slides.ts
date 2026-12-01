@@ -25,6 +25,10 @@ import burningBush from "@/assets/burning_bush.jpg.asset.json";
 import fathersOfFaith from "@/assets/fathers_of_faith.jpg.asset.json";
 import zacchaeus from "@/assets/zacchaeus_tree.jpg.asset.json";
 import grandPianoAlcove from "@/assets/grand_piano_alcove.jpg.asset.json";
+import missionaries from "@/assets/missionaries_in_nigeria.png.asset.json";
+import journeyOfFaith from "@/assets/journey_of_faith.png.asset.json";
+import catholicChurch from "@/assets/catholic_church.png.asset.json";
+import gardenOfEden from "@/assets/childrens_garden_of_eden.png.asset.json";
 
 export type Slide = {
   img: string;
@@ -140,6 +144,30 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of the Church History gallery with display cases, portraits and a stained glass panel",
   },
   {
+    img: missionaries.url,
+    group: "Galleries",
+    title: "The Missionaries in Nigeria",
+    caption:
+      "A proposed exhibition exploring the missionary story in Nigeria through portraits, an open Bible and the legacy of faith, education and healthcare.",
+    alt: "Concept rendering of the Missionaries in Nigeria exhibition with framed portraits, an open Bible in a glass case and a visitor bench",
+  },
+  {
+    img: journeyOfFaith.url,
+    group: "Galleries",
+    title: "The journey of faith",
+    caption:
+      "Sacred objects, historic books and images of landmarks bring the journey of faith through time into one place where visitors can see it close at hand.",
+    alt: "Concept rendering of a bright gallery with a gold cross, chalice, historic books and stone artefacts in glass cases beneath photographs of religious landmarks",
+  },
+  {
+    img: catholicChurch.url,
+    group: "Galleries",
+    title: "The Catholic Church",
+    caption:
+      "An exhibition of Catholic tradition, with an altar, a crucifix and a view of St. Peter's Basilica, reflecting a global family rooted in the teachings of Christ and the Apostles.",
+    alt: "Concept rendering of a Catholic Church exhibition with an altar, crucifix, candles and a framed view of St. Peter's Basilica",
+  },
+  {
     img: historySketch.url,
     group: "Galleries",
     title: "Church History",
@@ -178,6 +206,14 @@ export const SLIDES: Slide[] = [
     caption:
       "The same wall as a finished render. Prayers are shown without names and cleared from public display every 24 hours.",
     alt: "Coloured render of the Prayer Wall, a digital mosaic of an illuminated cross, twelve metres wide",
+  },
+  {
+    img: gardenOfEden.url,
+    group: "Experiences",
+    title: "The children's gallery: Garden of Eden",
+    caption:
+      "A garden of discovery for children, bringing the creation story near through Adam and Eve, animals, a waterfall and displays about God's love and the first family.",
+    alt: "Concept rendering of the children's Garden of Eden gallery with Adam and Eve beneath a fruit tree, animals, a waterfall and discovery screens",
   },
   {
     img: arMirror.url,

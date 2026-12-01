@@ -12,8 +12,8 @@ const renderTitles = () => RENDER_SLIDES.map((s) => s.title);
 
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(26);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(26);
+    expect(SLIDES).toHaveLength(30);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(30);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -27,8 +27,8 @@ describe("gallery slider pictures", () => {
 
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(6);
-    expect(GALLERY_SLIDES).toHaveLength(7);
-    expect(EXPERIENCE_SLIDES).toHaveLength(13);
+    expect(GALLERY_SLIDES).toHaveLength(10);
+    expect(EXPERIENCE_SLIDES).toHaveLength(14);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
     );
@@ -36,12 +36,30 @@ describe("gallery slider pictures", () => {
 
   it("keeps all eleven pencil sketches out of the Home slider", () => {
     expect(SKETCH_SLIDES).toHaveLength(11);
-    expect(RENDER_SLIDES).toHaveLength(15);
+    expect(RENDER_SLIDES).toHaveLength(19);
     for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });
 
 describe("revised museum pictures", () => {
+  it("places the three new displays immediately after Church History", () => {
+    const titles = renderTitles();
+    const historyIndex = titles.indexOf("Church History, in daylight");
+    expect(titles.slice(historyIndex + 1, historyIndex + 4)).toEqual([
+      "The Missionaries in Nigeria",
+      "The journey of faith",
+      "The Catholic Church",
+    ]);
+  });
+
+  it("places the children's Garden of Eden immediately before the interactive AR Mirror", () => {
+    const titles = renderTitles();
+    const mirrorIndex = titles.indexOf("The AR Mirror");
+    expect(titles[mirrorIndex - 1]).toBe("The children's gallery: Garden of Eden");
+    const experiences = EXPERIENCE_SLIDES.map((s) => s.title);
+    expect(experiences[experiences.indexOf("The AR Mirror") - 1]).toBe("The children's gallery: Garden of Eden");
+  });
+
   it("shows the new atrium render as the central atrium, straight after the side view", async () => {
     const atrium = await import("@/assets/central_atrium_render.jpg.asset.json");
     const encounter = await import("@/assets/hall_of_encounter_sketch.jpg.asset.json");

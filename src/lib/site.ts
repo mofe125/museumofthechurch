@@ -62,8 +62,8 @@ export function supportMailto(subject: string, body: string) {
 /* ---------- The two museums and what they cost ---------- */
 
 /** Budgets are specific to each proposed location. */
-export const ABUJA_COST_USD = 50_000_000;
-export const DUBAI_COST_USD = 60_000_000;
+export const ABUJA_COST_USD = 120_000_000;
+export const DUBAI_COST_USD = 120_000_000;
 
 /** What each museum's budget covers. */
 export const COST_INCLUDES = [

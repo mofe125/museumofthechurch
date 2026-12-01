@@ -20,19 +20,19 @@ describe("neighbouring states", () => {
 });
 
 describe("museum budgets", () => {
-  it("budgets Abuja at $50 million", async () => {
+  it("budgets Abuja at $120 million", async () => {
     const { MUSEUMS } = await import("@/lib/site");
-    expect(MUSEUMS.find((m) => m.city === "Abuja")?.costUsd).toBe(50_000_000);
+    expect(MUSEUMS.find((m) => m.city === "Abuja")?.costUsd).toBe(120_000_000);
   });
 
-  it("budgets Dubai at $60 million", async () => {
+  it("budgets Dubai at $120 million", async () => {
     const { MUSEUMS } = await import("@/lib/site");
-    expect(MUSEUMS.find((m) => m.city === "Dubai")?.costUsd).toBe(60_000_000);
+    expect(MUSEUMS.find((m) => m.city === "Dubai")?.costUsd).toBe(120_000_000);
   });
 
-  it("adds up to $110 million for both", async () => {
+  it("adds up to $240 million for both", async () => {
     const { TOTAL_COST_USD } = await import("@/lib/site");
-    expect(TOTAL_COST_USD).toBe(110_000_000);
+    expect(TOTAL_COST_USD).toBe(240_000_000);
   });
 
   it("covers land, building, art commissioning, installations and post-building costs", async () => {

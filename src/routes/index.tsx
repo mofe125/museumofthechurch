@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Nigeria has no central museum of its faith. The Museum of the Church will be built in Abuja for $50 million and then Dubai for $60 million, so the story of Jesus can be seen, felt and handled.",
+          `Nigeria has no central museum of its faith. The Museum of the Church will be built in ${MUSEUMS.map((m) => `${m.city} for ${formatUsdMillions(m.costUsd)}`).join(" and then ")}, so the story of Jesus can be seen, felt and handled.`,
       },
       { property: "og:title", content: "The Museum of the Church | Abuja" },
       {
