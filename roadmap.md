@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Replace the Catholic Church and Gallery of Icons slider pictures and verify both
 - [x] Add named naira sponsorship tiers to Home and Support, verify amounts and email links
 - [x] Remove the journey of faith picture and add the animals of creation picture immediately after Garden of Eden
 - [x] Replace the old atrium with the hall of encounter picture and move the tomb earlier in sliders

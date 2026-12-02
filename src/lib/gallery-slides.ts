@@ -27,10 +27,10 @@ import zacchaeus from "@/assets/zacchaeus_tree.jpg.asset.json";
 import grandPianoAlcove from "@/assets/grand_piano_alcove.jpg.asset.json";
 import missionaries from "@/assets/missionaries_in_nigeria.png.asset.json";
 import animalsOfCreation from "@/assets/animals_of_creation.jpg.asset.json";
-import catholicChurch from "@/assets/catholic_church.png.asset.json";
+import catholicChurch from "@/assets/catholic_church_updated.png.asset.json";
 import gardenOfEden from "@/assets/childrens_garden_of_eden.png.asset.json";
 import library from "@/assets/museum_library.jpg.asset.json";
-import iconsGallery from "@/assets/icons_gallery.jpg.asset.json";
+import iconsGallery from "@/assets/icons_gallery_updated.jpg.asset.json";
 import baptismCourt from "@/assets/baptism_court.jpg.asset.json";
 
 export type Slide = {
@@ -151,8 +151,8 @@ export const SLIDES: Slide[] = [
     group: "Galleries",
     title: "The Gallery of Icons",
     caption:
-      "Icons of the Virgin and Child and of the saints, glowing inside glass cases against dark walls and gold. The Church's memory, kept in paint and gold leaf across the centuries.",
-    alt: "Coloured render of a gallery of church icons displayed upright in glass cases on white pedestals, with gold framed icons on dark walls",
+      "Icons of the Virgin and Child and of the saints, displayed in glass cases in a bright gallery. The Church's memory, kept in paint and gold leaf across the centuries.",
+    alt: "Coloured render of a bright gallery of church icons displayed upright in glass cases on white pedestals, with gold framed icons on white walls",
   },
   {
     img: missionaries.url,
