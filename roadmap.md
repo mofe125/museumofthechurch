@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add named naira sponsorship tiers to Home and Support, verify amounts and email links
 - [x] Remove the journey of faith picture and add the animals of creation picture immediately after Garden of Eden
 - [x] Replace the old atrium with the hall of encounter picture and move the tomb earlier in sliders
 - [x] Limit animation, reduce the proposed museum line, and replace contact form with email links

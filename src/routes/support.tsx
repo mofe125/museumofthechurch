@@ -3,6 +3,7 @@ import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { Check, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/site/Section";
+import { SponsorshipTiers } from "@/components/site/SponsorshipTiers";
 import {
   COST_INCLUDES,
   ABUJA_COST_USD,
@@ -72,6 +73,7 @@ function Support() {
             </article>
           ))}
         </div>
+        <SponsorshipTiers />
         <div className="mt-8 space-y-4">
           <Callout label="Our goal">
             {formatUsdMillions(TOTAL_COST_USD)} for two museums: {formatUsdMillions(ABUJA_COST_USD)} for

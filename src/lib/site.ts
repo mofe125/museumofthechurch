@@ -59,6 +59,34 @@ export function supportMailto(subject: string, body: string) {
   return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+export const SPONSORSHIP_TIERS = [
+  {
+    id: "legacy-patron",
+    name: "Legacy Patron",
+    amountNgn: 500_000_000,
+    andAbove: true,
+    summary: "Help lay the foundation for a lasting home for the story of the Church.",
+  },
+  {
+    id: "heritage-partner",
+    name: "Heritage Partner",
+    amountNgn: 250_000_000,
+    andAbove: false,
+    summary: "Help preserve the art, artefacts and stories of our faith for generations to come.",
+  },
+  {
+    id: "faith-builder",
+    name: "Faith Builder",
+    amountNgn: 100_000_000,
+    andAbove: false,
+    summary: "Help bring the museum vision closer, so our faith can be seen, felt and handled.",
+  },
+] as const;
+
+export function sponsorshipAmount(tier: (typeof SPONSORSHIP_TIERS)[number]) {
+  return `₦${(tier.amountNgn / 1_000_000).toLocaleString("en-NG")} million${tier.andAbove ? " and above" : ""}`;
+}
+
 /* ---------- The two museums and what they cost ---------- */
 
 /** Budgets are specific to each proposed location. */

@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Callout, SectionHeading, Timeline } from "@/components/site/Section";
 import { GallerySlider } from "@/components/site/GallerySlider";
+import { SponsorshipTiers } from "@/components/site/SponsorshipTiers";
 import { MILESTONES } from "@/lib/milestones";
 import {
   COST_INCLUDES,
@@ -259,6 +260,7 @@ function Home() {
               </div>
             ))}
           </div>
+          <SponsorshipTiers />
           <div className="mt-8">
             <Callout label="Every gift counts">
               Founding supporters will be honoured in the museum's Founders' Hall when the doors open.

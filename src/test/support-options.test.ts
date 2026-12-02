@@ -1,5 +1,34 @@
 import { describe, expect, it } from "vitest";
-import { SUPPORT_OPTIONS, neighbouringStatesSentence } from "@/lib/site";
+import { SPONSORSHIP_TIERS, SUPPORT_OPTIONS, neighbouringStatesSentence, sponsorshipAmount, supportMailto } from "@/lib/site";
+
+describe("sponsorship amounts", () => {
+  it("offers a ₦500 million and above tier", () => {
+    const tier = SPONSORSHIP_TIERS.find((t) => t.id === "legacy-patron");
+    expect(tier?.amountNgn).toBe(500_000_000);
+    expect(tier?.andAbove).toBe(true);
+  });
+
+  it("offers a ₦250 million tier", () => {
+    const tier = SPONSORSHIP_TIERS.find((t) => t.id === "heritage-partner");
+    expect(tier?.amountNgn).toBe(250_000_000);
+    expect(tier?.andAbove).toBe(false);
+  });
+
+  it("offers a ₦100 million tier", () => {
+    const tier = SPONSORSHIP_TIERS.find((t) => t.id === "faith-builder");
+    expect(tier?.amountNgn).toBe(100_000_000);
+    expect(tier?.andAbove).toBe(false);
+  });
+
+  it("includes the selected tier and naira amount in its email enquiry", () => {
+    const tier = SPONSORSHIP_TIERS[0];
+    const href = supportMailto(`Sponsorship: ${tier.name}`, sponsorshipAmount(tier));
+    const query = new URLSearchParams(href.split("?")[1]);
+    expect(href.startsWith("mailto:info@museumofthechurch.com?")).toBe(true);
+    expect(query.get("subject")).toBe("Sponsorship: Legacy Patron");
+    expect(query.get("body")).toBe("₦500 million and above");
+  });
+});
 
 describe("support options", () => {
   it("offers exactly donations, corporate sponsorship and church partnerships", () => {

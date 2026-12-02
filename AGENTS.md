@@ -36,3 +36,4 @@ use the editor.
 - Scroll animation is capped at three headings per page through `useScrollReveal`, after hydration, to keep motion restrained.
 - Background audio lives in the shared root layout with playback controls, so music continues during navigation and handles browser autoplay restrictions.
 - Location budgets live in shared site facts, so pages and the combined total stay consistent.
+- Sponsorship tier data lives in shared site facts and is rendered by a shared SponsorshipTiers component on Home and Support, so amounts and email enquiries stay consistent.
