@@ -26,7 +26,7 @@ import fathersOfFaith from "@/assets/fathers_of_faith.jpg.asset.json";
 import zacchaeus from "@/assets/zacchaeus_tree.jpg.asset.json";
 import grandPianoAlcove from "@/assets/grand_piano_alcove.jpg.asset.json";
 import missionaries from "@/assets/missionaries_in_nigeria.png.asset.json";
-import journeyOfFaith from "@/assets/journey_of_faith.png.asset.json";
+import animalsOfCreation from "@/assets/animals_of_creation.jpg.asset.json";
 import catholicChurch from "@/assets/catholic_church.png.asset.json";
 import gardenOfEden from "@/assets/childrens_garden_of_eden.png.asset.json";
 import library from "@/assets/museum_library.jpg.asset.json";
@@ -163,14 +163,6 @@ export const SLIDES: Slide[] = [
     alt: "Concept rendering of the Missionaries in Nigeria exhibition with framed portraits, an open Bible in a glass case and a visitor bench",
   },
   {
-    img: journeyOfFaith.url,
-    group: "Galleries",
-    title: "The journey of faith",
-    caption:
-      "Sacred objects, historic books and images of landmarks bring the journey of faith through time into one place where visitors can see it close at hand.",
-    alt: "Concept rendering of a bright gallery with a gold cross, chalice, historic books and stone artefacts in glass cases beneath photographs of religious landmarks",
-  },
-  {
     img: catholicChurch.url,
     group: "Galleries",
     title: "The Catholic Church",
@@ -225,6 +217,14 @@ export const SLIDES: Slide[] = [
     caption:
       "A garden of discovery for children, bringing the creation story near through Adam and Eve, animals, a waterfall and displays about God's love and the first family.",
     alt: "Concept rendering of the children's Garden of Eden gallery with Adam and Eve beneath a fruit tree, animals, a waterfall and discovery screens",
+  },
+  {
+    img: animalsOfCreation.url,
+    group: "Experiences",
+    title: "When God Spoke Through His Creation",
+    caption:
+      "The serpent, donkey, raven, great fish and dove bring together the biblical stories of animals that carried God's message.",
+    alt: "Concept rendering of an exhibition titled When God Spoke Through His Creation, with a serpent, donkey, raven, great fish and dove on labelled pedestals",
   },
   {
     img: arMirror.url,

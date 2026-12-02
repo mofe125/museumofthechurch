@@ -27,8 +27,8 @@ describe("gallery slider pictures", () => {
 
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(6);
-    expect(GALLERY_SLIDES).toHaveLength(11);
-    expect(EXPERIENCE_SLIDES).toHaveLength(16);
+    expect(GALLERY_SLIDES).toHaveLength(10);
+    expect(EXPERIENCE_SLIDES).toHaveLength(17);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
     );
@@ -42,23 +42,31 @@ describe("gallery slider pictures", () => {
 });
 
 describe("revised museum pictures", () => {
-  it("places the icons gallery and the three new displays immediately after Church History", () => {
+  it("places the icons gallery and remaining new displays immediately after Church History", () => {
     const titles = renderTitles();
     const historyIndex = titles.indexOf("Church History, in daylight");
-    expect(titles.slice(historyIndex + 1, historyIndex + 5)).toEqual([
+    expect(titles.slice(historyIndex + 1, historyIndex + 4)).toEqual([
       "The Gallery of Icons",
       "The Missionaries in Nigeria",
-      "The journey of faith",
       "The Catholic Church",
     ]);
   });
 
-  it("places the children's Garden of Eden immediately before the interactive AR Mirror", () => {
-    const titles = renderTitles();
-    const mirrorIndex = titles.indexOf("The AR Mirror");
-    expect(titles[mirrorIndex - 1]).toBe("The children's gallery: Garden of Eden");
-    const experiences = EXPERIENCE_SLIDES.map((s) => s.title);
-    expect(experiences[experiences.indexOf("The AR Mirror") - 1]).toBe("The children's gallery: Garden of Eden");
+  it("places the animals of creation picture straight after Garden of Eden", () => {
+    for (const slides of [RENDER_SLIDES, EXPERIENCE_SLIDES]) {
+      const titles = slides.map((s) => s.title);
+      const edenIndex = titles.indexOf("The children's gallery: Garden of Eden");
+      expect(edenIndex).toBeGreaterThan(-1);
+      expect(titles.slice(edenIndex + 1, edenIndex + 3)).toEqual([
+        "When God Spoke Through His Creation",
+        "The AR Mirror",
+      ]);
+    }
+  });
+
+  it("removes the journey of faith picture from all slider groups", async () => {
+    const journey = await import("@/assets/journey_of_faith.png.asset.json");
+    expect(SLIDES.some((s) => s.img === journey.default.url)).toBe(false);
   });
 
   it("shows the new atrium render as the central atrium, straight after the side view", async () => {
