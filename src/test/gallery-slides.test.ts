@@ -42,13 +42,13 @@ describe("gallery slider pictures", () => {
 });
 
 describe("revised museum pictures", () => {
-  it("places the icons gallery and remaining new displays immediately after Church History", () => {
+  it("places the Holy Land, then the icons gallery and remaining new displays immediately after Church History", () => {
     const titles = renderTitles();
     const historyIndex = titles.indexOf("Church History, in daylight");
     expect(titles.slice(historyIndex + 1, historyIndex + 4)).toEqual([
+      "The Holy Land",
       "The Gallery of Icons",
       "The Missionaries in Nigeria",
-      "The Catholic Church",
     ]);
   });
 
