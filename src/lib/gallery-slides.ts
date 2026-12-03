@@ -140,20 +140,20 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of a dark gallery with tall portraits of Nigerian church leaders above an open Bible in a glass case",
   },
   {
-    img: historyBright,
-    group: "Galleries",
-    title: "Church History, in daylight",
-    caption:
-      "A bright hall of manuscripts, portraits and stained glass, telling the story in four chapters: the early Church, the Reformation, the modern Church and global impact.",
-    alt: "Coloured render of the Church History gallery with display cases, portraits and a stained glass panel",
-  },
-  {
     img: holyLand,
     group: "Galleries",
     title: "The Holy Land",
     caption:
       "Models of Jerusalem, Bethlehem, Nazareth and Calvary in sand coloured stone, with ancient jars and the Ten Commandments in glass cases. For the things which were written aforetime were written for our learning (Romans 15:4).",
     alt: "Coloured render of a dark gallery with glass cases holding sand coloured models of Jerusalem, Bethlehem, Nazareth and Calvary, ancient clay jars and a stone tablet",
+  },
+  {
+    img: historyBright,
+    group: "Galleries",
+    title: "Church History, in daylight",
+    caption:
+      "A bright hall of manuscripts, portraits and stained glass, telling the story in four chapters: the early Church, the Reformation, the modern Church and global impact.",
+    alt: "Coloured render of the Church History gallery with display cases, portraits and a stained glass panel",
   },
   {
     img: iconsGallery,
