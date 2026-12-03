@@ -7,8 +7,8 @@ import { GallerySlider } from "@/components/site/GallerySlider";
 import { BUILDING_SLIDES } from "@/lib/gallery-slides";
 import { MILESTONES } from "@/lib/milestones";
 import { neighbouringStatesSentence, WHY_DUBAI, MUSEUMS, COST_INCLUDES, TOTAL_COST_USD, formatUsdMillions } from "@/lib/site";
-import facadeSketch from "@/assets/museum_front_sketch.jpg.asset.json";
-import atrium from "@/assets/hall_of_encounter_sketch.jpg.asset.json";
+import facadeSketch from "@/assets/images/museum_front_sketch.jpg";
+import atrium from "@/assets/images/hall_of_encounter_sketch.jpg";
 
 export const Route = createFileRoute("/vision")({
   head: () => ({
@@ -55,7 +55,7 @@ function Vision() {
       </section>
 
       <figure className="mx-auto max-w-6xl px-5">
-        <img src={facadeSketch.url} alt="Pencil sketch of the front of the museum with carved columns, the museum's name above the doors and a tall glass entrance" className="w-full rounded-2xl border shadow-soft" />
+        <img src={facadeSketch} alt="Pencil sketch of the front of the museum with carved columns, the museum's name above the doors and a tall glass entrance" className="w-full rounded-2xl border shadow-soft" />
         <figcaption className="mt-3 text-xs text-muted-foreground">
           The front: carved columns on either side, the museum's name set in stone and a tall glass entrance at the centre.
         </figcaption>
@@ -96,7 +96,7 @@ function Vision() {
 
       <section className="bg-cream py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1.1fr_1fr] md:items-center">
-          <img src={atrium.url} alt="Pencil sketch of the central atrium with Jesus reaching out to a seated follower beneath a ring of light" className="w-full rounded-2xl border shadow-soft" loading="lazy" />
+          <img src={atrium} alt="Pencil sketch of the central atrium with Jesus reaching out to a seated follower beneath a ring of light" className="w-full rounded-2xl border shadow-soft" loading="lazy" />
           <div>
             <SectionHeading
               eyebrow="The building"

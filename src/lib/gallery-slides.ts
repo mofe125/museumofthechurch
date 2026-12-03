@@ -1,37 +1,38 @@
 // Every picture on the site, with its caption. Sketches and renders are split below.
-import facade from "@/assets/museum_golden_facade.jpg.asset.json";
-import facadeSketch from "@/assets/museum_front_sketch.jpg.asset.json";
-import cornerSketch from "@/assets/museum_corner_sketch.jpg.asset.json";
-import cornerRender from "@/assets/museum_corner_render.jpg.asset.json";
-import centralAtrium from "@/assets/central_atrium_render.jpg.asset.json";
-import encounterSketch from "@/assets/hall_of_encounter_sketch.jpg.asset.json";
-import emptyTombRender from "@/assets/empty_tomb_render.jpg.asset.json";
-import emptyTombSketch from "@/assets/empty_tomb_sketch.jpg.asset.json";
-import tenCommandments from "@/assets/ten_commandments_hall.jpg.asset.json";
-import historySketch from "@/assets/church_history_gallery.jpg.asset.json";
-import faith from "@/assets/story_of_faith_gallery.jpg.asset.json";
-import lifeOfChrist from "@/assets/life_of_christ_hall.jpg.asset.json";
-import historyBright from "@/assets/church_history_bright.jpg.asset.json";
-import glowOfFaith from "@/assets/glow_of_faith.jpg.asset.json";
-import prayerWallSketch from "@/assets/prayer_wall_sketch.jpg.asset.json";
-import prayerWallRender from "@/assets/prayer_wall_render.jpg.asset.json";
-import arMirror from "@/assets/ar_mirror.jpg.asset.json";
-import immersiveGallery from "@/assets/immersive_gallery.jpg.asset.json";
-import immersiveTheatre from "@/assets/immersive_theatre.jpg.asset.json";
-import blackBoxTheatre from "@/assets/black_box_theatre.jpg.asset.json";
-import blackBoxTheatreRender from "@/assets/black_box_theatre_render.jpg.asset.json";
-import immersiveTheatreRender from "@/assets/immersive_theatre_render.jpg.asset.json";
-import burningBush from "@/assets/burning_bush.jpg.asset.json";
-import fathersOfFaith from "@/assets/fathers_of_faith.jpg.asset.json";
-import zacchaeus from "@/assets/zacchaeus_tree.jpg.asset.json";
-import grandPianoAlcove from "@/assets/grand_piano_alcove.jpg.asset.json";
-import missionaries from "@/assets/missionaries_in_nigeria.png.asset.json";
-import animalsOfCreation from "@/assets/animals_of_creation.jpg.asset.json";
-import catholicChurch from "@/assets/catholic_church_updated.png.asset.json";
-import gardenOfEden from "@/assets/childrens_garden_of_eden.png.asset.json";
-import library from "@/assets/museum_library.jpg.asset.json";
-import iconsGallery from "@/assets/icons_gallery_updated.jpg.asset.json";
-import baptismCourt from "@/assets/baptism_court.jpg.asset.json";
+import facade from "@/assets/images/museum_golden_facade.jpg";
+import facadeSketch from "@/assets/images/museum_front_sketch.jpg";
+import cornerSketch from "@/assets/images/museum_corner_sketch.jpg";
+import cornerRender from "@/assets/images/museum_corner_render.jpg";
+import centralAtrium from "@/assets/images/central_atrium_render.jpg";
+import encounterSketch from "@/assets/images/hall_of_encounter_sketch.jpg";
+import emptyTombRender from "@/assets/images/empty_tomb_render.jpg";
+import emptyTombSketch from "@/assets/images/empty_tomb_sketch.jpg";
+import tenCommandments from "@/assets/images/ten_commandments_hall.jpg";
+import historySketch from "@/assets/images/church_history_gallery.jpg";
+import faith from "@/assets/images/story_of_faith_gallery.jpg";
+import lifeOfChrist from "@/assets/images/life_of_christ_hall.jpg";
+import historyBright from "@/assets/images/church_history_bright.jpg";
+import glowOfFaith from "@/assets/images/glow_of_faith.jpg";
+import prayerWallSketch from "@/assets/images/prayer_wall_sketch.jpg";
+import prayerWallRender from "@/assets/images/prayer_wall_render.jpg";
+import arMirror from "@/assets/images/ar_mirror.jpg";
+import immersiveGallery from "@/assets/images/immersive_gallery.jpg";
+import immersiveTheatre from "@/assets/images/immersive_theatre.jpg";
+import blackBoxTheatre from "@/assets/images/black_box_theatre.jpg";
+import blackBoxTheatreRender from "@/assets/images/black_box_theatre_render.jpg";
+import immersiveTheatreRender from "@/assets/images/immersive_theatre_render.jpg";
+import burningBush from "@/assets/images/burning_bush.jpg";
+import fathersOfFaith from "@/assets/images/fathers_of_faith.jpg";
+import zacchaeus from "@/assets/images/zacchaeus_tree.jpg";
+import grandPianoAlcove from "@/assets/images/grand_piano_alcove.jpg";
+import missionaries from "@/assets/images/missionaries_in_nigeria.jpg";
+import animalsOfCreation from "@/assets/images/animals_of_creation.jpg";
+import catholicChurch from "@/assets/images/catholic_church_updated.jpg";
+import gardenOfEden from "@/assets/images/childrens_garden_of_eden.jpg";
+import library from "@/assets/images/museum_library.jpg";
+import iconsGallery from "@/assets/images/icons_gallery_updated.jpg";
+import baptismCourt from "@/assets/images/baptism_court.jpg";
+import holyLand from "@/assets/images/holy_land_gallery.jpg";
 
 export type Slide = {
   img: string;
@@ -43,7 +44,7 @@ export type Slide = {
 
 export const SLIDES: Slide[] = [
   {
-    img: facade.url,
+    img: facade,
     group: "The building",
     title: "The front of the museum",
     caption:
@@ -51,7 +52,7 @@ export const SLIDES: Slide[] = [
     alt: "Concept rendering of the front of The Museum of the Church with tall columns, trees and a lit glass entrance",
   },
   {
-    img: facadeSketch.url,
+    img: facadeSketch,
     group: "The building",
     title: "The front entrance",
     caption:
@@ -59,7 +60,7 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of the front of the museum with carved columns, the museum's name above the doors and a tall glass entrance",
   },
   {
-    img: cornerRender.url,
+    img: cornerRender,
     group: "The building",
     title: "The museum from the corner",
     caption:
@@ -67,7 +68,7 @@ export const SLIDES: Slide[] = [
     alt: "Concept rendering of the museum seen from the corner, with a long row of columns under a blue evening sky",
   },
   {
-    img: cornerSketch.url,
+    img: cornerSketch,
     group: "The building",
     title: "The colonnade, concept sketch",
     caption:
@@ -75,7 +76,7 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of the museum from the corner with its entrance and a long row of columns",
   },
   {
-    img: centralAtrium.url,
+    img: centralAtrium,
     group: "The building",
     title: "The central atrium",
     caption:
@@ -83,7 +84,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of the museum's central atrium: a marble hall with columns, a white statue of Jesus with outstretched arms in an arched alcove, framed paintings and glass cases holding open books",
   },
   {
-    img: encounterSketch.url,
+    img: encounterSketch,
     group: "The building",
     title: "The central atrium, concept sketch",
     caption:
@@ -91,7 +92,7 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of a columned hall with a sculpture of Jesus speaking to a seated man beneath beams of light",
   },
   {
-    img: lifeOfChrist.url,
+    img: lifeOfChrist,
     group: "Galleries",
     title: "The Life of Christ hall",
     caption:
@@ -99,7 +100,7 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of a gallery hall with a crucifixion painting, display cases and an open Bible",
   },
   {
-    img: tenCommandments.url,
+    img: tenCommandments,
     group: "Galleries",
     title: "The Ten Commandments",
     caption:
@@ -107,7 +108,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of a gallery with large stone tablets of the Ten Commandments, a golden menorah and a model of the Ark of the Covenant",
   },
   {
-    img: zacchaeus.url,
+    img: zacchaeus,
     group: "Experiences",
     title: "Zacchaeus",
     caption:
@@ -115,7 +116,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of a life size sculpture of Jesus reaching up to Zacchaeus sitting in a tree",
   },
   {
-    img: emptyTombRender.url,
+    img: emptyTombRender,
     group: "Experiences",
     title: "The empty tomb",
     caption:
@@ -123,7 +124,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of a full size garden tomb with the round stone rolled aside and linen cloths inside",
   },
   {
-    img: emptyTombSketch.url,
+    img: emptyTombSketch,
     group: "Experiences",
     title: "The empty tomb, concept sketch",
     caption:
@@ -131,7 +132,7 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of the garden tomb with the stone rolled away and the museum's name on the wall beside it",
   },
   {
-    img: fathersOfFaith.url,
+    img: fathersOfFaith,
     group: "Galleries",
     title: "Fathers of Faith",
     caption:
@@ -139,7 +140,15 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of a dark gallery with tall portraits of Nigerian church leaders above an open Bible in a glass case",
   },
   {
-    img: historyBright.url,
+    img: holyLand,
+    group: "Galleries",
+    title: "The Holy Land",
+    caption:
+      "Models of Jerusalem, Bethlehem, Nazareth and Calvary in sand coloured stone, with ancient jars and the Ten Commandments in glass cases. For the things which were written aforetime were written for our learning (Romans 15:4).",
+    alt: "Coloured render of a dark gallery with glass cases holding sand coloured models of Jerusalem, Bethlehem, Nazareth and Calvary, ancient clay jars and a stone tablet",
+  },
+  {
+    img: historyBright,
     group: "Galleries",
     title: "Church History, in daylight",
     caption:
@@ -147,7 +156,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of the Church History gallery with display cases, portraits and a stained glass panel",
   },
   {
-    img: iconsGallery.url,
+    img: iconsGallery,
     group: "Galleries",
     title: "The Gallery of Icons",
     caption:
@@ -155,7 +164,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of a bright gallery of church icons displayed upright in glass cases on white pedestals, with gold framed icons on white walls",
   },
   {
-    img: missionaries.url,
+    img: missionaries,
     group: "Galleries",
     title: "The Missionaries in Nigeria",
     caption:
@@ -163,7 +172,7 @@ export const SLIDES: Slide[] = [
     alt: "Concept rendering of the Missionaries in Nigeria exhibition with framed portraits, an open Bible in a glass case and a visitor bench",
   },
   {
-    img: catholicChurch.url,
+    img: catholicChurch,
     group: "Galleries",
     title: "The Catholic Church",
     caption:
@@ -171,7 +180,7 @@ export const SLIDES: Slide[] = [
     alt: "Concept rendering of a Catholic Church exhibition with an altar, crucifix, candles and a framed view of St. Peter's Basilica",
   },
   {
-    img: historySketch.url,
+    img: historySketch,
     group: "Galleries",
     title: "Church History",
     caption:
@@ -179,7 +188,7 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of the Church History gallery with display cases and large paintings",
   },
   {
-    img: faith.url,
+    img: faith,
     group: "Galleries",
     title: "The Story of Faith",
     caption:
@@ -187,7 +196,7 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of The Story of Faith gallery with a cross, an open Bible and artefacts in glass cases",
   },
   {
-    img: glowOfFaith.url,
+    img: glowOfFaith,
     group: "Galleries",
     title: "Glow of Faith",
     caption:
@@ -195,7 +204,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of a gallery with a large backlit painting of Jesus among His disciples",
   },
   {
-    img: prayerWallSketch.url,
+    img: prayerWallSketch,
     group: "Experiences",
     title: "The Prayer Wall, concept sketch",
     caption:
@@ -203,7 +212,7 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of the Prayer Wall installation with a large illuminated cross of light particles",
   },
   {
-    img: prayerWallRender.url,
+    img: prayerWallRender,
     group: "Experiences",
     title: "The Prayer Wall",
     caption:
@@ -211,7 +220,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of the Prayer Wall, a digital mosaic of an illuminated cross, twelve metres wide",
   },
   {
-    img: gardenOfEden.url,
+    img: gardenOfEden,
     group: "Experiences",
     title: "The children's gallery: Garden of Eden",
     caption:
@@ -219,7 +228,7 @@ export const SLIDES: Slide[] = [
     alt: "Concept rendering of the children's Garden of Eden gallery with Adam and Eve beneath a fruit tree, animals, a waterfall and discovery screens",
   },
   {
-    img: animalsOfCreation.url,
+    img: animalsOfCreation,
     group: "Experiences",
     title: "When God Spoke Through His Creation",
     caption:
@@ -227,7 +236,7 @@ export const SLIDES: Slide[] = [
     alt: "Concept rendering of an exhibition titled When God Spoke Through His Creation, with a serpent, donkey, raven, great fish and dove on labelled pedestals",
   },
   {
-    img: arMirror.url,
+    img: arMirror,
     group: "Experiences",
     title: "The AR Mirror",
     caption:
@@ -235,7 +244,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of the AR Mirror installation with an arched illuminated mirror and a wooden table of books",
   },
   {
-    img: immersiveGallery.url,
+    img: immersiveGallery,
     group: "Experiences",
     title: "The immersive gallery",
     caption:
@@ -243,7 +252,7 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of an interactive gallery with a glowing cross in an arched alcove and visitor touch screens",
   },
   {
-    img: immersiveTheatre.url,
+    img: immersiveTheatre,
     group: "Experiences",
     title: "The immersive theatre",
     caption:
@@ -251,7 +260,7 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of a circular immersive theatre with tiered seating and a panorama of a biblical landscape",
   },
   {
-    img: immersiveTheatreRender.url,
+    img: immersiveTheatreRender,
     group: "Experiences",
     title: "The immersive theatre, performed",
     caption:
@@ -259,7 +268,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of a circular immersive theatre with an audience watching a panorama of Jesus reaching to a kneeling figure",
   },
   {
-    img: burningBush.url,
+    img: burningBush,
     group: "Experiences",
     title: "The Burning Bush",
     caption:
@@ -267,7 +276,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of an immersive gallery with a glowing burning bush sculpture in a curved alcove",
   },
   {
-    img: library.url,
+    img: library,
     group: "Experiences",
     title: "The Library",
     caption:
@@ -275,7 +284,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of the museum library with tall white bookshelves, long wooden reading tables, an open historic Bible in a glass case and a backlit alcove holding a dove",
   },
   {
-    img: blackBoxTheatreRender.url,
+    img: blackBoxTheatreRender,
     group: "Experiences",
     title: "The Black Box Theatre, on stage",
     caption:
@@ -283,7 +292,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of the black box theatre with tiered seating and a lit stage set of stone blocks and pillars",
   },
   {
-    img: grandPianoAlcove.url,
+    img: grandPianoAlcove,
     group: "Experiences",
     title: "The Grand Piano Alcove",
     caption:
@@ -291,7 +300,7 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of a gallery alcove with a black grand piano on a glowing circular dais and a lit painting behind it",
   },
   {
-    img: blackBoxTheatre.url,
+    img: blackBoxTheatre,
     group: "Experiences",
     title: "The Black Box Theatre",
     caption:
@@ -299,7 +308,7 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of a black box theatre auditorium with tiered seating and stage columns",
   },
   {
-    img: baptismCourt.url,
+    img: baptismCourt,
     group: "Experiences",
     title: "The Baptism Court",
     caption:
@@ -314,17 +323,17 @@ export const BUILDING_SLIDES = SLIDES.filter((s) => s.group === "The building");
 
 /** The pencil sketches. They are shown in the zig-zag on Home, not in the Home slider. */
 const SKETCH_IMGS = new Set<string>([
-  facadeSketch.url,
-  cornerSketch.url,
-  encounterSketch.url,
-  lifeOfChrist.url,
-  historySketch.url,
-  faith.url,
-  immersiveGallery.url,
-  prayerWallSketch.url,
-  immersiveTheatre.url,
-  blackBoxTheatre.url,
-  emptyTombSketch.url,
+  facadeSketch,
+  cornerSketch,
+  encounterSketch,
+  lifeOfChrist,
+  historySketch,
+  faith,
+  immersiveGallery,
+  prayerWallSketch,
+  immersiveTheatre,
+  blackBoxTheatre,
+  emptyTombSketch,
 ]);
 export const SKETCH_SLIDES = SLIDES.filter((s) => SKETCH_IMGS.has(s.img));
 /** Coloured renders only: what the Home slider shows. */

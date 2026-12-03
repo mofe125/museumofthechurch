@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/Section";
 import { GallerySlider } from "@/components/site/GallerySlider";
 import { EXPERIENCE_SLIDES, GALLERY_SLIDES } from "@/lib/gallery-slides";
-import lifeOfChrist from "@/assets/life_of_christ_hall.jpg.asset.json";
-import history from "@/assets/church_history_gallery.jpg.asset.json";
-import faith from "@/assets/story_of_faith_gallery.jpg.asset.json";
+import lifeOfChrist from "@/assets/images/life_of_christ_hall.jpg";
+import history from "@/assets/images/church_history_gallery.jpg";
+import faith from "@/assets/images/story_of_faith_gallery.jpg";
 
 export const Route = createFileRoute("/galleries")({
   head: () => ({
@@ -33,7 +33,7 @@ const GALLERIES = [
   {
     n: "Gallery I",
     title: "The Life of Jesus",
-    img: lifeOfChrist.url,
+    img: lifeOfChrist,
     alt: "Pencil sketch of the Life of Christ gallery with a crucifixion painting and display cases",
     text: "Opening off the central atrium, this gallery follows Jesus from His birth in Bethlehem through His ministry, His death and His resurrection. Sculpture, painting and scripture lead visitors step by step through the Gospel story.",
     themes: ["The Nativity", "Ministry and miracles", "The Passion", "The Resurrection"],
@@ -41,7 +41,7 @@ const GALLERIES = [
   {
     n: "Gallery II",
     title: "Church History",
-    img: history.url,
+    img: history,
     alt: "Concept sketch of the Church History gallery with display cases and large paintings",
     text: "\u201CThe story of the Church is the story of God\u2019s faithfulness through every generation.\u201D Display cases of historic Bibles and documents trace the Church through the centuries, including the arrival and growth of the Church in Nigeria.",
     themes: ["The Early Church", "The Reformation", "The Modern Church", "Global Impact"],
@@ -49,7 +49,7 @@ const GALLERIES = [
   {
     n: "Gallery III",
     title: "The Story of Faith",
-    img: faith.url,
+    img: faith,
     alt: "Concept sketch of The Story of Faith gallery with a cross, an open Bible and artefacts in glass cases",
     text: "A quiet, reflective room at the heart of the museum. \u201CFrom the Upper Room to the Cross, and beyond.\u201D An open Bible, a crown of thorns and objects from the ancient world stand beneath a single cross, ending with the message that Hope Lives.",
     themes: ["The Upper Room", "The Cross", "The empty tomb", "Hope lives"],

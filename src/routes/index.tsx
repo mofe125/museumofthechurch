@@ -16,7 +16,7 @@ import {
   neighbouringStatesSentence,
 } from "@/lib/site";
 import { RENDER_SLIDES, SKETCH_SLIDES } from "@/lib/gallery-slides";
-import facade from "@/assets/museum_golden_facade.jpg.asset.json";
+import facade from "@/assets/images/museum_golden_facade.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -49,7 +49,7 @@ function Home() {
       <section className="relative bg-navy" data-no-reveal>
         <div className="relative overflow-hidden">
           <img
-            src={facade.url}
+            src={facade}
             alt="Concept rendering of the front of The Museum of the Church: golden stone, tall columns and a glass entrance lit from within"
             className="aspect-[16/10] max-h-[86vh] w-full object-cover md:aspect-[16/9]"
             fetchPriority="high"
@@ -130,7 +130,7 @@ function Home() {
             </p>
           </div>
           <figure className="group overflow-hidden rounded-2xl border shadow-soft">
-            <img src={facade.url} alt="Rendering of the front of the museum with its columns and lit glass entrance" className="w-full " loading="lazy" />
+            <img src={facade} alt="Rendering of the front of the museum with its columns and lit glass entrance" className="w-full " loading="lazy" />
             <figcaption className="bg-card px-5 py-3 text-xs text-muted-foreground">
               A national museum in the centre of the country
             </figcaption>

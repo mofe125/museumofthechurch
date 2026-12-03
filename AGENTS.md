@@ -31,7 +31,7 @@ use the editor.
 
 ## Project rules
 - Site facts (contact email, support options) live in `src/lib/site.ts`; pages read from there so one edit updates every page.
-- Pictures are served via Lovable Assets pointers in `src/assets/*.asset.json`, not committed binaries, to keep the repo light.
+- Pictures are committed as real files in `src/assets/images/` and imported directly, because the owner wants the images stored in their GitHub repository rather than on Lovable's CDN.
 - Support actions use prefilled mailto links rather than collecting contact details, so inquiries go directly to the team.
 - Scroll animation is capped at three headings per page through `useScrollReveal`, after hydration, to keep motion restrained.
 - Background audio lives in the shared root layout with playback controls, so music continues during navigation and handles browser autoplay restrictions.

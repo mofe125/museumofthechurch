@@ -12,8 +12,8 @@ const renderTitles = () => RENDER_SLIDES.map((s) => s.title);
 
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(33);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(33);
+    expect(SLIDES).toHaveLength(34);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(34);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -21,13 +21,13 @@ describe("gallery slider pictures", () => {
       expect(s.title.trim().length).toBeGreaterThan(0);
       expect(s.caption.trim().length).toBeGreaterThan(0);
       expect(s.alt.trim().length).toBeGreaterThan(0);
-      expect(s.img).toMatch(/^\/__l5e\/assets-v1\//);
+      expect(s.img).toMatch(/\/assets\/images\/.+\.(jpg|png)/);
     }
   });
 
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(6);
-    expect(GALLERY_SLIDES).toHaveLength(10);
+    expect(GALLERY_SLIDES).toHaveLength(11);
     expect(EXPERIENCE_SLIDES).toHaveLength(17);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
@@ -36,7 +36,7 @@ describe("gallery slider pictures", () => {
 
   it("keeps all eleven pencil sketches out of the Home slider", () => {
     expect(SKETCH_SLIDES).toHaveLength(11);
-    expect(RENDER_SLIDES).toHaveLength(22);
+    expect(RENDER_SLIDES).toHaveLength(23);
     for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });
@@ -65,21 +65,19 @@ describe("revised museum pictures", () => {
   });
 
   it("removes the journey of faith picture from all slider groups", async () => {
-    const journey = await import("@/assets/journey_of_faith.png.asset.json");
-    expect(SLIDES.some((s) => s.img === journey.default.url)).toBe(false);
+    expect(SLIDES.some((s) => s.img.includes("journey_of_faith"))).toBe(false);
   });
 
   it("shows the new atrium render as the central atrium, straight after the side view", async () => {
-    const atrium = await import("@/assets/central_atrium_render.jpg.asset.json");
-    const encounter = await import("@/assets/hall_of_encounter_sketch.jpg.asset.json");
-    const oldAtrium = await import("@/assets/museum_atrium_sketch.jpg.asset.json");
+    const atrium = await import("@/assets/images/central_atrium_render.jpg");
+    const encounter = await import("@/assets/images/hall_of_encounter_sketch.jpg");
     expect(SLIDES.filter((s) => s.title === "The central atrium").map((s) => s.img)).toEqual([
-      atrium.default.url,
+      atrium.default,
     ]);
     expect(SLIDES.filter((s) => s.title === "The central atrium, concept sketch").map((s) => s.img)).toEqual([
-      encounter.default.url,
+      encounter.default,
     ]);
-    expect(SLIDES.some((s) => s.img === oldAtrium.default.url)).toBe(false);
+    expect(SLIDES.some((s) => s.img.includes("museum_atrium_sketch"))).toBe(false);
     const titles = renderTitles();
     expect(titles.slice(1, 3)).toEqual(["The museum from the corner", "The central atrium"]);
   });
@@ -90,9 +88,10 @@ describe("revised museum pictures", () => {
     expect(titles.slice(3, 6)).toEqual(["The Ten Commandments", "Zacchaeus", "The empty tomb"]);
   });
 
-  it("puts Fathers of Faith straight before Church History", () => {
+  it("puts Fathers of Faith, then the Holy Land, straight before Church History", () => {
     const titles = renderTitles();
-    expect(titles.indexOf("Fathers of Faith") + 1).toBe(titles.indexOf("Church History, in daylight"));
+    const historyIndex = titles.indexOf("Church History, in daylight");
+    expect(titles.slice(historyIndex - 2, historyIndex)).toEqual(["Fathers of Faith", "The Holy Land"]);
   });
 
   it("shows the Church History gallery once in the Home slider", () => {

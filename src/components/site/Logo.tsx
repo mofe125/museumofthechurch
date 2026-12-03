@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import logoDark from "@/assets/museum_logo_dark.png.asset.json";
-import logoLight from "@/assets/museum_logo_light.png.asset.json";
+import logoDark from "@/assets/images/museum_logo_dark.png";
+import logoLight from "@/assets/images/museum_logo_light.png";
 import { SITE } from "@/lib/site";
 
 export function Logo({
@@ -21,7 +21,7 @@ export function Logo({
       aria-label={`The Museum of the Church: ${SITE.tagline}`}
     >
       <img
-        src={tone === "light" ? logoLight.url : logoDark.url}
+        src={tone === "light" ? logoLight : logoDark}
         alt="The Museum of the Church"
         className={`${className} w-auto`}
         width={560}

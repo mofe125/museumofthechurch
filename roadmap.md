@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Store every picture in the project itself (so they go to GitHub) and add the Holy Land picture straight before Church History
 - [x] Replace the Catholic Church and Gallery of Icons slider pictures and verify both
 - [x] Add named naira sponsorship tiers to Home and Support, verify amounts and email links
 - [x] Remove the journey of faith picture and add the animals of creation picture immediately after Garden of Eden

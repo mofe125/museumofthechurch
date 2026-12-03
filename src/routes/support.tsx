@@ -13,7 +13,7 @@ import {
   formatUsdMillions,
   supportMailto,
 } from "@/lib/site";
-import facade from "@/assets/museum_golden_facade.jpg.asset.json";
+import facade from "@/assets/images/museum_golden_facade.jpg";
 
 export const Route = createFileRoute("/support")({
   head: () => ({
@@ -40,7 +40,7 @@ function Support() {
   return (
     <>
       <section className="relative overflow-hidden bg-navy text-navy-foreground" data-no-reveal>
-        <img src={facade.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-10" />
+        <img src={facade} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-10" />
         <div className="relative mx-auto max-w-6xl px-5 py-20 md:py-28">
           <p className="eyebrow text-gold">Support the vision</p>
           <h1 className="display mt-4 max-w-3xl text-5xl md:text-7xl">Be among the first to build it.</h1>
