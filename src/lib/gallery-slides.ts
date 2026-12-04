@@ -1,7 +1,4 @@
 // Every picture on the site, with its caption. Sketches and renders are split below.
-// The order of SLIDES is the order of the sliders: exterior of the building, church
-// history, Jesus, Nigerian Christian history, interactive tech, children's gallery,
-// music, theatre, then the baptism court.
 import facade from "@/assets/images/museum_golden_facade.jpg";
 import facadeSketch from "@/assets/images/museum_front_sketch.jpg";
 import cornerSketch from "@/assets/images/museum_corner_sketch.jpg";
@@ -40,6 +37,8 @@ import ancientScrolls from "@/assets/images/ancient_scrolls.jpg";
 import christianityInAfrica from "@/assets/images/christianity_in_africa.jpg";
 import churchesAndMovements from "@/assets/images/churches_and_movements.jpg";
 import burialOfJesus from "@/assets/images/burial_of_jesus.jpg";
+import giftShopFront from "@/assets/images/gift_shop_front.jpg";
+import giftShopInterior from "@/assets/images/gift_shop_interior.jpg";
 
 export type Slide = {
   img: string;
@@ -50,7 +49,6 @@ export type Slide = {
 };
 
 export const SLIDES: Slide[] = [
-  // Exterior of the building
   {
     img: facade,
     group: "The building",
@@ -99,83 +97,25 @@ export const SLIDES: Slide[] = [
       "Under a ring of light, Jesus reaches out to a seated follower, surrounded by statues and glass cases holding a cross, a Bible and a chalice.",
     alt: "Pencil sketch of a columned hall with a sculpture of Jesus speaking to a seated man beneath beams of light",
   },
-  // Church history
-  {
-    img: historyBright,
-    group: "Church history",
-    title: "Church History, in daylight",
-    caption:
-      "A bright hall of manuscripts, portraits and stained glass, telling the story in four chapters: the early Church, the Reformation, the modern Church and global impact.",
-    alt: "Coloured render of the Church History gallery with display cases, portraits and a stained glass panel",
-  },
-  {
-    img: historySketch,
-    group: "Church history",
-    title: "Church History",
-    caption:
-      "Display cases of historic Bibles and documents trace the Church through the centuries, including its arrival in Nigeria.",
-    alt: "Pencil sketch of the Church History gallery with display cases and large paintings",
-  },
-  {
-    img: ancientScrolls,
-    group: "Church history",
-    title: "The Ancient Scrolls",
-    caption:
-      "A glass case holds the Torah scroll with the law, and the scrolls of Isaiah and Jeremiah, written on parchment and kept across the centuries.",
-    alt: "Coloured render of a glass museum case holding three parchment scrolls labelled Torah Scroll, Isaiah Scroll and Jeremiah Scroll",
-  },
-  {
-    img: iconsGallery,
-    group: "Church history",
-    title: "The Gallery of Icons",
-    caption:
-      "Icons of the Virgin and Child and of the saints, displayed in glass cases in a bright gallery. The Church's memory, kept in paint and gold leaf across the centuries.",
-    alt: "Coloured render of a bright gallery of church icons displayed upright in glass cases on white pedestals, with gold framed icons on white walls",
-  },
-  {
-    img: catholicChurch,
-    group: "Church history",
-    title: "The Catholic Church",
-    caption:
-      "An exhibition of Catholic tradition, with an altar, a crucifix and a view of St. Peter's Basilica, reflecting a global family rooted in the teachings of Christ and the Apostles.",
-    alt: "Concept rendering of a Catholic Church exhibition with an altar, crucifix, candles and a framed view of St. Peter's Basilica",
-  },
-  {
-    img: library,
-    group: "Church history",
-    title: "The Library",
-    caption:
-      "A quiet reading room of tall shelves and long tables, with an historic Bible open in a glass case and the words of Psalm 119:105 on the wall: 'your word is a lamp to my feet and a light to my path.'",
-    alt: "Coloured render of the museum library with tall white bookshelves, long wooden reading tables, an open historic Bible in a glass case and a backlit alcove holding a dove",
-  },
-  // Jesus
-  {
-    img: tenCommandments,
-    group: "Jesus",
-    title: "The Ten Commandments",
-    caption:
-      "Two great tablets of stone carry the Ten Commandments, with a golden lampstand and the Ark of the Covenant shown in cases on either side.",
-    alt: "Coloured render of a gallery with large stone tablets of the Ten Commandments, a golden menorah and a model of the Ark of the Covenant",
-  },
-  {
-    img: holyLand,
-    group: "Jesus",
-    title: "The Holy Land",
-    caption:
-      "Models of Jerusalem, Bethlehem, Nazareth and Calvary in sand coloured stone, with ancient jars and the Ten Commandments in glass cases. For the things which were written aforetime were written for our learning (Romans 15:4).",
-    alt: "Coloured render of a dark gallery with glass cases holding sand coloured models of Jerusalem, Bethlehem, Nazareth and Calvary, ancient clay jars and a stone tablet",
-  },
   {
     img: lifeOfChrist,
-    group: "Jesus",
+    group: "Galleries",
     title: "The Life of Christ hall",
     caption:
       "Exhibition bays hold the Gospel story: a crucifixion painting above an open Bible, a crown of thorns, ancient books and a chalice.",
     alt: "Pencil sketch of a gallery hall with a crucifixion painting, display cases and an open Bible",
   },
   {
+    img: tenCommandments,
+    group: "Galleries",
+    title: "The Ten Commandments",
+    caption:
+      "Two great tablets of stone carry the Ten Commandments, with a golden lampstand and the Ark of the Covenant shown in cases on either side.",
+    alt: "Coloured render of a gallery with large stone tablets of the Ten Commandments, a golden menorah and a model of the Ark of the Covenant",
+  },
+  {
     img: zacchaeus,
-    group: "Jesus",
+    group: "Experiences",
     title: "Zacchaeus",
     caption:
       "Jesus calls Zacchaeus down from the sycamore tree, shown life size. Today salvation has come to this house (Luke 19:9).",
@@ -183,7 +123,7 @@ export const SLIDES: Slide[] = [
   },
   {
     img: emptyTombRender,
-    group: "Jesus",
+    group: "Experiences",
     title: "The empty tomb",
     caption:
       "Visitors walk into a garden tomb with its great stone rolled away and the grave clothes left behind. He is not here; He is risen.",
@@ -191,7 +131,7 @@ export const SLIDES: Slide[] = [
   },
   {
     img: emptyTombSketch,
-    group: "Jesus",
+    group: "Experiences",
     title: "The empty tomb, concept sketch",
     caption:
       "The tomb in pencil, beside the museum's name on the wall: olive trees, the rolled stone and a quiet path inside.",
@@ -199,40 +139,55 @@ export const SLIDES: Slide[] = [
   },
   {
     img: burialOfJesus,
-    group: "Jesus",
+    group: "Experiences",
     title: "The Burial of Jesus",
     caption:
       "A life size sculpture of Jesus lies in the tomb, wrapped in linen and crowned with thorns, beneath the words of Luke 24:6: He is risen.",
     alt: "Coloured render of a glass case holding a life size sculpture of the buried Jesus in a white shroud with a crown of thorns, under the words He is risen",
   },
   {
-    img: glowOfFaith,
-    group: "Jesus",
-    title: "Glow of Faith",
+    img: fathersOfFaith,
+    group: "Galleries",
+    title: "Fathers of Faith",
     caption:
-      "A backlit painting of Jesus with His disciples, lit so the room itself feels like dusk. Faith recognises the presence beyond the seen.",
-    alt: "Coloured render of a gallery with a large backlit painting of Jesus among His disciples",
+      "Portraits of the fathers of faith in Nigeria, honouring the men whose ministry has inspired generations. For we walk by faith, not by sight.",
+    alt: "Coloured render of the Fathers of the Faith in Nigeria exhibition with a glass case of historic books, letters and framed photographs beneath a lit cross",
   },
   {
-    img: faith,
-    group: "Jesus",
-    title: "The Story of Faith",
+    img: holyLand,
+    group: "Galleries",
+    title: "The Holy Land",
     caption:
-      "A quiet room at the heart of the museum: an open Bible, a crown of thorns and a chalice beneath a single cross. Hope lives.",
-    alt: "Pencil sketch of The Story of Faith gallery with a cross, an open Bible and artefacts in glass cases",
+      "Models of Jerusalem, Bethlehem, Nazareth and Calvary in sand coloured stone, with ancient jars and the Ten Commandments in glass cases. For the things which were written aforetime were written for our learning (Romans 15:4).",
+    alt: "Coloured render of a dark gallery with glass cases holding sand coloured models of Jerusalem, Bethlehem, Nazareth and Calvary, ancient clay jars and a stone tablet",
   },
   {
-    img: burningBush,
-    group: "Jesus",
-    title: "The Burning Bush",
+    img: historyBright,
+    group: "Galleries",
+    title: "Church History, in daylight",
     caption:
-      "A room of its own: a burning bush of light among rocks, with the words of Exodus 3:5: 'the place where you are standing is holy ground.'",
-    alt: "Coloured render of an immersive gallery with a glowing burning bush sculpture in a curved alcove",
+      "A bright hall of manuscripts, portraits and stained glass, telling the story in four chapters: the early Church, the Reformation, the modern Church and global impact.",
+    alt: "Coloured render of the Church History gallery with display cases, portraits and a stained glass panel",
   },
-  // Nigerian Christian history
+  {
+    img: iconsGallery,
+    group: "Galleries",
+    title: "The Gallery of Icons",
+    caption:
+      "Icons of the Virgin and Child and of the saints, displayed in glass cases in a bright gallery. The Church's memory, kept in paint and gold leaf across the centuries.",
+    alt: "Coloured render of a bright gallery of church icons displayed upright in glass cases on white pedestals, with gold framed icons on white walls",
+  },
+  {
+    img: ancientScrolls,
+    group: "Galleries",
+    title: "The Ancient Scrolls",
+    caption:
+      "A glass case holds the Torah scroll with the law, and the scrolls of Isaiah and Jeremiah, written on parchment and kept across the centuries.",
+    alt: "Coloured render of a glass museum case holding three parchment scrolls labelled Torah Scroll, Isaiah Scroll and Jeremiah Scroll",
+  },
   {
     img: missionaries,
-    group: "Nigerian Christian history",
+    group: "Galleries",
     title: "The Missionaries in Nigeria",
     caption:
       "A proposed exhibition exploring the missionary story in Nigeria through portraits, an open Bible and the legacy of faith, education and healthcare.",
@@ -240,7 +195,7 @@ export const SLIDES: Slide[] = [
   },
   {
     img: christianityInAfrica,
-    group: "Nigerian Christian history",
+    group: "Galleries",
     title: "Christianity in Africa",
     caption:
       "Chains and shackles, missionary relics, the first Bible in Africa and historic photographs tell how the faith spread across the continent. Faith transformed a continent.",
@@ -248,57 +203,63 @@ export const SLIDES: Slide[] = [
   },
   {
     img: churchesAndMovements,
-    group: "Nigerian Christian history",
+    group: "Galleries",
     title: "The Churches and Movements",
     caption:
       "The Cathedral Church of Christ in Lagos, Christ Apostolic Church, the Aladura movement and the great churches of today, shown in photographs, books and documents. Faith in action across generations.",
     alt: "Coloured render of the Churches and Movements exhibition with framed photographs of Nigerian churches on the wall and a glass case of open books",
   },
   {
-    img: fathersOfFaith,
-    group: "Nigerian Christian history",
-    title: "Fathers of Faith",
+    img: catholicChurch,
+    group: "Galleries",
+    title: "The Catholic Church",
     caption:
-      "Portraits, letters and first Bibles of the fathers of the faith in Nigeria, honouring the men whose ministry has inspired generations. Faith, service, legacy.",
-    alt: "Coloured render of the Fathers of the Faith in Nigeria exhibition with a glass case of historic books, letters and framed photographs beneath a lit cross",
+      "An exhibition of Catholic tradition, with an altar, a crucifix and a view of St. Peter's Basilica, reflecting a global family rooted in the teachings of Christ and the Apostles.",
+    alt: "Concept rendering of a Catholic Church exhibition with an altar, crucifix, candles and a framed view of St. Peter's Basilica",
   },
-  // Interactive and tech
   {
-    img: prayerWallRender,
-    group: "Interactive AI and tech",
-    title: "The Prayer Wall",
+    img: historySketch,
+    group: "Galleries",
+    title: "Church History",
     caption:
-      "A mosaic of light twelve metres wide: a prayer submitted at a kiosk or on a phone becomes a single particle in a living artwork. Prayers are shown without names and cleared from public display every 24 hours.",
-    alt: "Coloured render of the Prayer Wall, a digital mosaic of an illuminated cross, twelve metres wide",
+      "Display cases of historic Bibles and documents trace the Church through the centuries, including its arrival in Nigeria.",
+    alt: "Pencil sketch of the Church History gallery with display cases and large paintings",
+  },
+  {
+    img: faith,
+    group: "Galleries",
+    title: "The Story of Faith",
+    caption:
+      "A quiet room at the heart of the museum: an open Bible, a crown of thorns and a chalice beneath a single cross. Hope lives.",
+    alt: "Pencil sketch of The Story of Faith gallery with a cross, an open Bible and artefacts in glass cases",
+  },
+  {
+    img: glowOfFaith,
+    group: "Galleries",
+    title: "Glow of Faith",
+    caption:
+      "A backlit painting of Jesus with His disciples, lit so the room itself feels like dusk. Faith recognises the presence beyond the seen.",
+    alt: "Coloured render of a gallery with a large backlit painting of Jesus among His disciples",
   },
   {
     img: prayerWallSketch,
-    group: "Interactive AI and tech",
+    group: "Experiences",
     title: "The Prayer Wall, concept sketch",
     caption:
-      "The same wall in pencil: a prayer submitted at a kiosk or on a phone becomes a single particle in a living artwork.",
+      "A mosaic of light twelve metres wide: a prayer submitted at a kiosk or on a phone becomes a single particle in a living artwork.",
     alt: "Pencil sketch of the Prayer Wall installation with a large illuminated cross of light particles",
   },
   {
-    img: arMirror,
-    group: "Interactive AI and tech",
-    title: "The AR Mirror",
+    img: prayerWallRender,
+    group: "Experiences",
+    title: "The Prayer Wall",
     caption:
-      "An interactive mirror that places visitors among the twelve disciples. Jesus shows us not only who we are, but who we can become.",
-    alt: "Coloured render of the AR Mirror installation with an arched illuminated mirror and a wooden table of books",
+      "The same wall as a finished render. Prayers are shown without names and cleared from public display every 24 hours.",
+    alt: "Coloured render of the Prayer Wall, a digital mosaic of an illuminated cross, twelve metres wide",
   },
-  {
-    img: immersiveGallery,
-    group: "Interactive AI and tech",
-    title: "The immersive gallery",
-    caption:
-      "An arched alcove with a glowing cross at its centre, ringed by touch screens where visitors choose their own path through the story.",
-    alt: "Pencil sketch of an interactive gallery with a glowing cross in an arched alcove and visitor touch screens",
-  },
-  // Children's gallery
   {
     img: gardenOfEden,
-    group: "Children's gallery",
+    group: "Experiences",
     title: "The children's gallery: Garden of Eden",
     caption:
       "A garden of discovery for children, bringing the creation story near through Adam and Eve, animals, a waterfall and displays about God's love and the first family.",
@@ -306,76 +267,112 @@ export const SLIDES: Slide[] = [
   },
   {
     img: animalsOfCreation,
-    group: "Children's gallery",
+    group: "Experiences",
     title: "When God Spoke Through His Creation",
     caption:
       "The serpent, donkey, raven, great fish and dove bring together the biblical stories of animals that carried God's message.",
     alt: "Concept rendering of an exhibition titled When God Spoke Through His Creation, with a serpent, donkey, raven, great fish and dove on labelled pedestals",
   },
-  // Music
   {
-    img: grandPianoAlcove,
-    group: "Music",
-    title: "The Grand Piano Alcove",
+    img: arMirror,
+    group: "Experiences",
+    title: "The AR Mirror",
     caption:
-      "A black grand piano on a lit dais, with vitrines of sheet music beside it. Music, like faith, has the power to draw the soul closer to God.",
-    alt: "Coloured render of a gallery alcove with a black grand piano on a glowing circular dais and a lit painting behind it",
+      "An interactive mirror that places visitors among the twelve disciples. Jesus shows us not only who we are, but who we can become.",
+    alt: "Coloured render of the AR Mirror installation with an arched illuminated mirror and a wooden table of books",
   },
-  // Theatre
   {
-    img: immersiveTheatreRender,
-    group: "Theatre",
-    title: "The immersive theatre, performed",
+    img: immersiveGallery,
+    group: "Experiences",
+    title: "The immersive gallery",
     caption:
-      "The panorama brought to life: Christ reaching out to a follower, performed around the visitor on a screen that wraps all the way around.",
-    alt: "Coloured render of a circular immersive theatre with an audience watching a panorama of Jesus reaching to a kneeling figure",
+      "An arched alcove with a glowing cross at its centre, ringed by touch screens where visitors choose their own path through the story.",
+    alt: "Pencil sketch of an interactive gallery with a glowing cross in an arched alcove and visitor touch screens",
   },
   {
     img: immersiveTheatre,
-    group: "Theatre",
+    group: "Experiences",
     title: "The immersive theatre",
     caption:
       "A circular theatre with tiered seating and a full panorama, so the story is performed around the visitor rather than in front of them.",
     alt: "Pencil sketch of a circular immersive theatre with tiered seating and a panorama of a biblical landscape",
   },
   {
+    img: immersiveTheatreRender,
+    group: "Experiences",
+    title: "The immersive theatre, performed",
+    caption:
+      "The panorama brought to life: Christ reaching out to a follower, performed around the visitor on a screen that wraps all the way around.",
+    alt: "Coloured render of a circular immersive theatre with an audience watching a panorama of Jesus reaching to a kneeling figure",
+  },
+  {
+    img: burningBush,
+    group: "Experiences",
+    title: "The Burning Bush",
+    caption:
+      "A room of its own: a burning bush of light among rocks, with the words of Exodus 3:5: 'the place where you are standing is holy ground.'",
+    alt: "Coloured render of an immersive gallery with a glowing burning bush sculpture in a curved alcove",
+  },
+  {
+    img: library,
+    group: "Experiences",
+    title: "The Library",
+    caption:
+      "A quiet reading room of tall shelves and long tables, with an historic Bible open in a glass case and the words of Psalm 119:105 on the wall: 'your word is a lamp to my feet and a light to my path.'",
+    alt: "Coloured render of the museum library with tall white bookshelves, long wooden reading tables, an open historic Bible in a glass case and a backlit alcove holding a dove",
+  },
+  {
     img: blackBoxTheatreRender,
-    group: "Theatre",
+    group: "Experiences",
     title: "The Black Box Theatre, on stage",
     caption:
       "Stone blocks, pillars and draped cloth under warm lights, ready for a passion play, a gospel concert or a school performance.",
     alt: "Coloured render of the black box theatre with tiered seating and a lit stage set of stone blocks and pillars",
   },
   {
+    img: grandPianoAlcove,
+    group: "Experiences",
+    title: "The Grand Piano Alcove",
+    caption:
+      "A black grand piano on a lit dais, with vitrines of sheet music beside it. Music, like faith, has the power to draw the soul closer to God.",
+    alt: "Coloured render of a gallery alcove with a black grand piano on a glowing circular dais and a lit painting behind it",
+  },
+  {
     img: blackBoxTheatre,
-    group: "Theatre",
+    group: "Experiences",
     title: "The Black Box Theatre",
     caption:
       "A theatre of 300 seats beside the galleries for passion plays, gospel concerts, choir festivals and school performances.",
     alt: "Pencil sketch of a black box theatre auditorium with tiered seating and stage columns",
   },
-  // Baptism
   {
     img: baptismCourt,
-    group: "Baptism",
+    group: "Experiences",
     title: "The Baptism Court",
     caption:
       "An open court at the front of the museum: a circular pool of clear water, benches in the shade and a wall carrying the words of Matthew 28:19, go and make disciples of all nations, baptising them.",
     alt: "Coloured render of the museum's baptism court with a circular pool of turquoise water, wooden benches, a feature wall with the museum's name and scripture set on the wall beside it",
   },
+  {
+    img: giftShopFront,
+    group: "Experiences",
+    title: "The Gift Shop",
+    caption:
+      "A shop at the museum's door: books, prints and keepsakes behind glass doors, with the museum's name above the entrance. What visitors see here, they can carry home.",
+    alt: "Coloured render of the museum gift shop entrance with glass sliding doors, the museum's name on the wall, backlit shelves of books and a rail of branded shirts",
+  },
+  {
+    img: giftShopInterior,
+    group: "Experiences",
+    title: "Inside the Gift Shop",
+    caption:
+      "Inside: a white counter with lilies, books displayed face out, a wooden cross under glass, and the words Discover. Reflect. Be Inspired. on the column.",
+    alt: "Coloured render of the inside of the museum gift shop with a white checkout desk, backlit shelves of books and tote bags, a display table with a cross under glass and the words Discover, Reflect, Be Inspired on a column",
+  },
 ];
 
-const GALLERY_GROUPS = ["Church history", "Jesus", "Nigerian Christian history"];
-const EXPERIENCE_GROUPS = [
-  "Interactive AI and tech",
-  "Children's gallery",
-  "Music",
-  "Theatre",
-  "Baptism",
-];
-
-export const GALLERY_SLIDES = SLIDES.filter((s) => GALLERY_GROUPS.includes(s.group));
-export const EXPERIENCE_SLIDES = SLIDES.filter((s) => EXPERIENCE_GROUPS.includes(s.group));
+export const GALLERY_SLIDES = SLIDES.filter((s) => s.group === "Galleries");
+export const EXPERIENCE_SLIDES = SLIDES.filter((s) => s.group === "Experiences");
 export const BUILDING_SLIDES = SLIDES.filter((s) => s.group === "The building");
 
 /** The pencil sketches. They are shown in the zig-zag on Home, not in the Home slider. */
