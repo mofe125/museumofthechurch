@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import song from "@/assets/rejoice_in_the_lord.mp3.asset.json";
+import song from "@/assets/audio/rejoice_in_the_lord.mp3";
 
 export function BackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -33,7 +33,7 @@ export function BackgroundMusic() {
   const label = playing ? "Pause background music" : "Play background music";
   return (
     <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2">
-      <audio ref={audioRef} src={song.url} loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />
+      <audio ref={audioRef} src={song} loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />
       {failed && <p role="status" className="rounded-md border bg-background px-3 py-2 text-xs text-foreground">Music unavailable. Try again.</p>}
       <Button type="button" variant="outline" size="icon" onClick={toggleMusic} aria-label={label} aria-pressed={playing} title={label} className="h-11 w-11 rounded-full shadow-soft">
         {playing ? <Volume2 /> : <VolumeX />}
