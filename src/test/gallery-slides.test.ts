@@ -12,8 +12,8 @@ const renderTitles = () => RENDER_SLIDES.map((s) => s.title);
 
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(34);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(34);
+    expect(SLIDES).toHaveLength(38);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(38);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -27,8 +27,8 @@ describe("gallery slider pictures", () => {
 
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(6);
-    expect(GALLERY_SLIDES).toHaveLength(11);
-    expect(EXPERIENCE_SLIDES).toHaveLength(17);
+    expect(GALLERY_SLIDES).toHaveLength(20);
+    expect(EXPERIENCE_SLIDES).toHaveLength(12);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
     );
@@ -36,89 +36,77 @@ describe("gallery slider pictures", () => {
 
   it("keeps all eleven pencil sketches out of the Home slider", () => {
     expect(SKETCH_SLIDES).toHaveLength(11);
-    expect(RENDER_SLIDES).toHaveLength(23);
+    expect(RENDER_SLIDES).toHaveLength(27);
     for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });
 
-describe("revised museum pictures", () => {
-  it("places the icons gallery and remaining new displays immediately after Church History", () => {
-    const titles = renderTitles();
-    const historyIndex = titles.indexOf("Church History, in daylight");
-    expect(titles.slice(historyIndex + 1, historyIndex + 4)).toEqual([
+describe("slider section order", () => {
+  it("runs exterior, church history, Jesus, Nigerian history, tech, children, piano, theatre, baptism", () => {
+    expect(renderTitles()).toEqual([
+      "The front of the museum",
+      "The museum from the corner",
+      "The central atrium",
+      "Church History, in daylight",
+      "The Ancient Scrolls",
       "The Gallery of Icons",
-      "The Missionaries in Nigeria",
       "The Catholic Church",
+      "The Library",
+      "The Ten Commandments",
+      "The Holy Land",
+      "Zacchaeus",
+      "The empty tomb",
+      "The Burial of Jesus",
+      "Glow of Faith",
+      "The Burning Bush",
+      "The Missionaries in Nigeria",
+      "Christianity in Africa",
+      "The Churches and Movements",
+      "Fathers of Faith",
+      "The Prayer Wall",
+      "The AR Mirror",
+      "The children's gallery: Garden of Eden",
+      "When God Spoke Through His Creation",
+      "The Grand Piano Alcove",
+      "The immersive theatre, performed",
+      "The Black Box Theatre, on stage",
+      "The Baptism Court",
     ]);
   });
 
-  it("places the animals of creation picture straight after Garden of Eden", () => {
+  it("shows the Church History gallery once in the Home slider", () => {
+    const titles = renderTitles();
+    expect(titles.filter((t) => t.startsWith("Church History"))).toEqual([
+      "Church History, in daylight",
+    ]);
+    expect(titles).not.toContain("Church History, after dark");
+    expect(titles).not.toContain("The gallery of reflection");
+  });
+
+  it("puts the burial of Jesus straight after the empty tomb", () => {
+    const titles = renderTitles();
+    expect(titles.indexOf("The empty tomb") + 1).toBe(titles.indexOf("The Burial of Jesus"));
+  });
+
+  it("keeps the children's gallery pictures together before the piano", () => {
     for (const slides of [RENDER_SLIDES, EXPERIENCE_SLIDES]) {
       const titles = slides.map((s) => s.title);
       const edenIndex = titles.indexOf("The children's gallery: Garden of Eden");
       expect(edenIndex).toBeGreaterThan(-1);
       expect(titles.slice(edenIndex + 1, edenIndex + 3)).toEqual([
         "When God Spoke Through His Creation",
-        "The AR Mirror",
+        "The Grand Piano Alcove",
       ]);
     }
   });
 
-  it("removes the journey of faith picture from all slider groups", async () => {
-    expect(SLIDES.some((s) => s.img.includes("journey_of_faith"))).toBe(false);
-  });
-
-  it("shows the new atrium render as the central atrium, straight after the side view", async () => {
-    const atrium = await import("@/assets/images/central_atrium_render.jpg");
-    const encounter = await import("@/assets/images/hall_of_encounter_sketch.jpg");
-    expect(SLIDES.filter((s) => s.title === "The central atrium").map((s) => s.img)).toEqual([
-      atrium.default,
-    ]);
-    expect(SLIDES.filter((s) => s.title === "The central atrium, concept sketch").map((s) => s.img)).toEqual([
-      encounter.default,
-    ]);
-    expect(SLIDES.some((s) => s.img.includes("museum_atrium_sketch"))).toBe(false);
+  it("ends with the baptism court", () => {
     const titles = renderTitles();
-    expect(titles.slice(1, 3)).toEqual(["The museum from the corner", "The central atrium"]);
-  });
-
-  it("puts Zacchaeus and then the tomb straight after the Ten Commandments", () => {
-    const titles = renderTitles();
-    expect(titles.indexOf("The Ten Commandments")).toBe(3);
-    expect(titles.slice(3, 6)).toEqual(["The Ten Commandments", "Zacchaeus", "The empty tomb"]);
-  });
-
-  it("puts Fathers of Faith, then the Holy Land, straight before Church History", () => {
-    const titles = renderTitles();
-    const historyIndex = titles.indexOf("Church History, in daylight");
-    expect(titles.slice(historyIndex - 2, historyIndex)).toEqual(["Fathers of Faith", "The Holy Land"]);
-  });
-
-  it("shows the Church History gallery once in the Home slider", () => {
-    const titles = renderTitles();
-    expect(titles.filter((t) => t.startsWith("Church History"))).toEqual(["Church History, in daylight"]);
-    expect(titles).not.toContain("Church History, after dark");
-    expect(titles).not.toContain("The gallery of reflection");
-  });
-
-  it("keeps the tomb before the piano and puts the baptism court last", () => {
-    const titles = renderTitles();
-    expect(titles.indexOf("The empty tomb")).toBeLessThan(titles.indexOf("The Grand Piano Alcove"));
     expect(titles[titles.length - 1]).toBe("The Baptism Court");
     expect(SLIDES.at(-1)?.title).toBe("The Baptism Court");
   });
 
-  it("puts the library straight before the theatre and the piano", () => {
-    const titles = renderTitles();
-    const libraryIndex = titles.indexOf("The Library");
-    expect(libraryIndex).toBeGreaterThan(-1);
-    expect(titles.slice(libraryIndex + 1, libraryIndex + 3)).toEqual([
-      "The Black Box Theatre, on stage",
-      "The Grand Piano Alcove",
-    ]);
-    const experiences = EXPERIENCE_SLIDES.map((s) => s.title);
-    expect(experiences.indexOf("The Library") + 1).toBe(
-      experiences.indexOf("The Black Box Theatre, on stage"),
-    );
+  it("removes the journey of faith picture from all slider groups", () => {
+    expect(SLIDES.some((s) => s.img.includes("journey_of_faith"))).toBe(false);
   });
 });
