@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add the Vision of Isaiah before the Library and the Chapel after it, then verify both pictures
 - [x] Add the Ark of the Covenant after the Ten Commandments and verify both sliders
 - [x] Add both uploaded gift shop pictures at the end of the slider
 - [x] Restore the previous slider order with the five new pictures inserted, rather than regrouping the existing pictures

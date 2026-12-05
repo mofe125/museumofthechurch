@@ -31,6 +31,8 @@ import animalsOfCreation from "@/assets/images/animals_of_creation.jpg";
 import catholicChurch from "@/assets/images/catholic_church_updated.jpg";
 import gardenOfEden from "@/assets/images/childrens_garden_of_eden.jpg";
 import library from "@/assets/images/museum_library.jpg";
+import visionOfIsaiah from "@/assets/images/vision_of_isaiah.jpg";
+import chapel from "@/assets/images/museum_chapel.jpg";
 import iconsGallery from "@/assets/images/icons_gallery_updated.jpg";
 import baptismCourt from "@/assets/images/baptism_court.jpg";
 import holyLand from "@/assets/images/holy_land_gallery.jpg";
@@ -323,12 +325,28 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of an immersive gallery with a glowing burning bush sculpture in a curved alcove",
   },
   {
+    img: visionOfIsaiah,
+    group: "Experiences",
+    title: "The Vision of Isaiah",
+    caption:
+      "A proposed installation recalling Isaiah's vision of the Lord upon His throne, with a kneeling figure and a glowing coal from the altar. Holy, holy, holy is the Lord Almighty (Isaiah 6:1 to 8).",
+    alt: "Concept rendering of the Vision of Isaiah with a radiant figure seated on a raised throne, Isaiah kneeling below and a glowing coal on an altar",
+  },
+  {
     img: library,
     group: "Experiences",
     title: "The Library",
     caption:
       "A quiet reading room of tall shelves and long tables, with an historic Bible open in a glass case and the words of Psalm 119:105 on the wall: 'your word is a lamp to my feet and a light to my path.'",
     alt: "Coloured render of the museum library with tall white bookshelves, long wooden reading tables, an open historic Bible in a glass case and a backlit alcove holding a dove",
+  },
+  {
+    img: chapel,
+    group: "Experiences",
+    title: "The Chapel",
+    caption:
+      "A quiet chapel beside the Library, with an open Bible, candles and a wooden cross above the altar. A place to pause, pray and reflect on the story encountered in the galleries.",
+    alt: "Concept rendering of a bright museum chapel with rows of pews, a marble altar holding an open Bible and candles, and a wooden cross on the wall",
   },
   {
     img: blackBoxTheatreRender,

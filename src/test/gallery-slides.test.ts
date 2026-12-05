@@ -12,8 +12,8 @@ const renderTitles = () => RENDER_SLIDES.map((s) => s.title);
 
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(41);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(41);
+    expect(SLIDES).toHaveLength(43);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(43);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -28,7 +28,7 @@ describe("gallery slider pictures", () => {
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(6);
     expect(GALLERY_SLIDES).toHaveLength(15);
-    expect(EXPERIENCE_SLIDES).toHaveLength(20);
+    expect(EXPERIENCE_SLIDES).toHaveLength(22);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
     );
@@ -36,7 +36,7 @@ describe("gallery slider pictures", () => {
 
   it("keeps all eleven pencil sketches out of the Home slider", () => {
     expect(SKETCH_SLIDES).toHaveLength(11);
-    expect(RENDER_SLIDES).toHaveLength(30);
+    expect(RENDER_SLIDES).toHaveLength(32);
     for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });
@@ -68,7 +68,9 @@ describe("slider section order", () => {
       "The AR Mirror",
       "The immersive theatre, performed",
       "The Burning Bush",
+      "The Vision of Isaiah",
       "The Library",
+      "The Chapel",
       "The Black Box Theatre, on stage",
       "The Grand Piano Alcove",
       "The Baptism Court",
@@ -119,5 +121,21 @@ describe("slider section order", () => {
 
   it("removes the journey of faith picture from all slider groups", () => {
     expect(SLIDES.some((s) => s.img.includes("journey_of_faith"))).toBe(false);
+  });
+
+  it("places Isaiah immediately before the Library in Home and experience sliders", () => {
+    for (const slides of [RENDER_SLIDES, EXPERIENCE_SLIDES]) {
+      const index = slides.findIndex((slide) => slide.img.includes("museum_library.jpg"));
+      expect(index).toBeGreaterThan(0);
+      expect(slides[index - 1]?.img).toContain("vision_of_isaiah.jpg");
+    }
+  });
+
+  it("places the Chapel immediately after the Library in Home and experience sliders", () => {
+    for (const slides of [RENDER_SLIDES, EXPERIENCE_SLIDES]) {
+      const index = slides.findIndex((slide) => slide.img.includes("museum_library.jpg"));
+      expect(index).toBeGreaterThan(-1);
+      expect(slides[index + 1]?.img).toContain("museum_chapel.jpg");
+    }
   });
 });
