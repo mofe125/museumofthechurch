@@ -12,8 +12,8 @@ const renderTitles = () => RENDER_SLIDES.map((s) => s.title);
 
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(38);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(38);
+    expect(SLIDES).toHaveLength(41);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(41);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -27,8 +27,8 @@ describe("gallery slider pictures", () => {
 
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(6);
-    expect(GALLERY_SLIDES).toHaveLength(20);
-    expect(EXPERIENCE_SLIDES).toHaveLength(12);
+    expect(GALLERY_SLIDES).toHaveLength(15);
+    expect(EXPERIENCE_SLIDES).toHaveLength(20);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
     );
@@ -36,41 +36,44 @@ describe("gallery slider pictures", () => {
 
   it("keeps all eleven pencil sketches out of the Home slider", () => {
     expect(SKETCH_SLIDES).toHaveLength(11);
-    expect(RENDER_SLIDES).toHaveLength(27);
+    expect(RENDER_SLIDES).toHaveLength(30);
     for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });
 
 describe("slider section order", () => {
-  it("runs exterior, church history, Jesus, Nigerian history, tech, children, piano, theatre, baptism", () => {
+  it("preserves the previous order with new pictures inserted and gift shops at the end", () => {
     expect(renderTitles()).toEqual([
       "The front of the museum",
       "The museum from the corner",
       "The central atrium",
-      "Church History, in daylight",
-      "The Ancient Scrolls",
-      "The Gallery of Icons",
-      "The Catholic Church",
-      "The Library",
       "The Ten Commandments",
-      "The Holy Land",
+      "The Ark of the Covenant",
       "Zacchaeus",
       "The empty tomb",
       "The Burial of Jesus",
-      "Glow of Faith",
-      "The Burning Bush",
+      "Fathers of Faith",
+      "The Holy Land",
+      "Church History, in daylight",
+      "The Gallery of Icons",
+      "The Ancient Scrolls",
       "The Missionaries in Nigeria",
       "Christianity in Africa",
       "The Churches and Movements",
-      "Fathers of Faith",
+      "The Catholic Church",
+      "Glow of Faith",
       "The Prayer Wall",
-      "The AR Mirror",
       "The children's gallery: Garden of Eden",
       "When God Spoke Through His Creation",
-      "The Grand Piano Alcove",
+      "The AR Mirror",
       "The immersive theatre, performed",
+      "The Burning Bush",
+      "The Library",
       "The Black Box Theatre, on stage",
+      "The Grand Piano Alcove",
       "The Baptism Court",
+      "The Gift Shop",
+      "Inside the Gift Shop",
     ]);
   });
 
@@ -88,22 +91,30 @@ describe("slider section order", () => {
     expect(titles.indexOf("The empty tomb") + 1).toBe(titles.indexOf("The Burial of Jesus"));
   });
 
-  it("keeps the children's gallery pictures together before the piano", () => {
+  it("keeps the children's gallery pictures together before the AR Mirror", () => {
     for (const slides of [RENDER_SLIDES, EXPERIENCE_SLIDES]) {
       const titles = slides.map((s) => s.title);
       const edenIndex = titles.indexOf("The children's gallery: Garden of Eden");
       expect(edenIndex).toBeGreaterThan(-1);
       expect(titles.slice(edenIndex + 1, edenIndex + 3)).toEqual([
         "When God Spoke Through His Creation",
-        "The Grand Piano Alcove",
+        "The AR Mirror",
       ]);
     }
   });
 
-  it("ends with the baptism court", () => {
+  it("places the gift shops after the baptism court at the end", () => {
     const titles = renderTitles();
-    expect(titles[titles.length - 1]).toBe("The Baptism Court");
-    expect(SLIDES.at(-1)?.title).toBe("The Baptism Court");
+    expect(titles.slice(-3)).toEqual(["The Baptism Court", "The Gift Shop", "Inside the Gift Shop"]);
+    expect(SLIDES.at(-1)?.title).toBe("Inside the Gift Shop");
+  });
+
+  it("adds the Ark immediately after the Ten Commandments in gallery and Home sliders", () => {
+    for (const slides of [RENDER_SLIDES, GALLERY_SLIDES]) {
+      const index = slides.findIndex((slide) => slide.img.includes("ten_commandments_hall"));
+      expect(index).toBeGreaterThan(-1);
+      expect(slides[index + 1]?.img).toContain("ark_of_the_covenant.jpg");
+    }
   });
 
   it("removes the journey of faith picture from all slider groups", () => {

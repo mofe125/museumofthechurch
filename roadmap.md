@@ -1,6 +1,7 @@
 # Roadmap
-- [ ] Add a gift shop slide to the slider once the user uploads a gift shop picture
-- [x] Slider reordered into sections: exterior, church history, Jesus, Nigerian Christian history, interactive tech, children's gallery, piano, theatre, baptism court; five new pictures added (scrolls, Christianity in Africa, Churches and Movements, Fathers of Faith render, Burial of Jesus)
+- [x] Add the Ark of the Covenant after the Ten Commandments and verify both sliders
+- [x] Add both uploaded gift shop pictures at the end of the slider
+- [x] Restore the previous slider order with the five new pictures inserted, rather than regrouping the existing pictures
 - [x] Store background music as a real project file for GitHub sync and verify playback across pages
 - [x] Store every picture in the project itself (so they go to GitHub) and add the Holy Land picture straight before Church History
 - [x] Replace the Catholic Church and Gallery of Icons slider pictures and verify both

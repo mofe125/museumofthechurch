@@ -53,7 +53,7 @@ export function GallerySlider({
   return (
     <div
       data-slider={label}
-      className={cn("relative", className)}
+      className={cn("relative min-w-0", className)}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -104,10 +104,10 @@ export function GallerySlider({
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{active.caption}</p>
         </div>
         <div className={cn("flex items-center gap-3", stacked ? "order-first justify-between" : "md:flex-col md:items-end md:gap-2")}>
-          <span className="text-xs tabular-nums text-muted-foreground">
+          <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
             {String(current + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
           </span>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex min-w-0 flex-wrap gap-1.5">
             {snaps.map((_, i) => (
               <button
                 key={i}

@@ -8,6 +8,7 @@ import encounterSketch from "@/assets/images/hall_of_encounter_sketch.jpg";
 import emptyTombRender from "@/assets/images/empty_tomb_render.jpg";
 import emptyTombSketch from "@/assets/images/empty_tomb_sketch.jpg";
 import tenCommandments from "@/assets/images/ten_commandments_hall.jpg";
+import arkOfTheCovenant from "@/assets/images/ark_of_the_covenant.jpg";
 import historySketch from "@/assets/images/church_history_gallery.jpg";
 import faith from "@/assets/images/story_of_faith_gallery.jpg";
 import lifeOfChrist from "@/assets/images/life_of_christ_hall.jpg";
@@ -112,6 +113,14 @@ export const SLIDES: Slide[] = [
     caption:
       "Two great tablets of stone carry the Ten Commandments, with a golden lampstand and the Ark of the Covenant shown in cases on either side.",
     alt: "Coloured render of a gallery with large stone tablets of the Ten Commandments, a golden menorah and a model of the Ark of the Covenant",
+  },
+  {
+    img: arkOfTheCovenant,
+    group: "Galleries",
+    title: "The Ark of the Covenant",
+    caption:
+      "A proposed display of the golden Ark of the Covenant beneath the wings of two cherubim, recalling God's presence, His covenant and His faithfulness (Exodus 25:10 to 22).",
+    alt: "Concept rendering of a golden Ark of the Covenant in a glass case with winged cherubim above it and four surrounding figures bowing under warm light",
   },
   {
     img: zacchaeus,
