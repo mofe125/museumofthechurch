@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Add the uploaded portraits before Fathers of Faith in Nigeria and verify the sliders
+- [x] Add the sole innovation credit for Jesunimofe Henry-Adelegan to the shared footer
 - [x] Add the Vision of Isaiah before the Library and the Chapel after it, then verify both pictures
 - [x] Add the Ark of the Covenant after the Ten Commandments and verify both sliders
 - [x] Add both uploaded gift shop pictures at the end of the slider

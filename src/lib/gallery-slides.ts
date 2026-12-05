@@ -24,6 +24,7 @@ import blackBoxTheatreRender from "@/assets/images/black_box_theatre_render.jpg"
 import immersiveTheatreRender from "@/assets/images/immersive_theatre_render.jpg";
 import burningBush from "@/assets/images/burning_bush.jpg";
 import fathersOfFaith from "@/assets/images/fathers_of_faith.jpg";
+import fathersOfFaithPortraits from "@/assets/images/fathers_of_faith_portraits.jpg";
 import zacchaeus from "@/assets/images/zacchaeus_tree.jpg";
 import grandPianoAlcove from "@/assets/images/grand_piano_alcove.jpg";
 import missionaries from "@/assets/images/missionaries_in_nigeria.jpg";
@@ -155,6 +156,14 @@ export const SLIDES: Slide[] = [
     caption:
       "A life size sculpture of Jesus lies in the tomb, wrapped in linen and crowned with thorns, beneath the words of Luke 24:6: He is risen.",
     alt: "Coloured render of a glass case holding a life size sculpture of the buried Jesus in a white shroud with a crown of thorns, under the words He is risen",
+  },
+  {
+    img: fathersOfFaithPortraits,
+    group: "Galleries",
+    title: "Fathers of Faith, inspiring generations",
+    caption:
+      "Portraits of Samuel Ajayi Crowther, Pastor E. A. Adeboye, Bishop David Oyedepo, Pastor William Kumuyi and Archbishop Peter Akinola surround an open Bible, celebrating a legacy of faith across generations.",
+    alt: "Concept rendering of the Fathers of Faith gallery with five illuminated portraits of Nigerian Christian leaders and an open Bible in a glass case",
   },
   {
     img: fathersOfFaith,

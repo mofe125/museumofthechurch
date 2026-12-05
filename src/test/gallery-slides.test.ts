@@ -12,8 +12,8 @@ const renderTitles = () => RENDER_SLIDES.map((s) => s.title);
 
 describe("gallery slider pictures", () => {
   it("shows every uploaded picture exactly once", () => {
-    expect(SLIDES).toHaveLength(43);
-    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(43);
+    expect(SLIDES).toHaveLength(44);
+    expect(new Set(SLIDES.map((s) => s.img)).size).toBe(44);
   });
 
   it("gives every slide a caption, alt text and a real picture", () => {
@@ -27,7 +27,7 @@ describe("gallery slider pictures", () => {
 
   it("splits into the three groups the pages show", () => {
     expect(BUILDING_SLIDES).toHaveLength(6);
-    expect(GALLERY_SLIDES).toHaveLength(15);
+    expect(GALLERY_SLIDES).toHaveLength(16);
     expect(EXPERIENCE_SLIDES).toHaveLength(22);
     expect(BUILDING_SLIDES.length + GALLERY_SLIDES.length + EXPERIENCE_SLIDES.length).toBe(
       SLIDES.length,
@@ -36,12 +36,19 @@ describe("gallery slider pictures", () => {
 
   it("keeps all eleven pencil sketches out of the Home slider", () => {
     expect(SKETCH_SLIDES).toHaveLength(11);
-    expect(RENDER_SLIDES).toHaveLength(32);
+    expect(RENDER_SLIDES).toHaveLength(33);
     for (const s of SKETCH_SLIDES) expect(RENDER_SLIDES.map((r) => r.img)).not.toContain(s.img);
   });
 });
 
 describe("slider section order", () => {
+  it("places the new portraits immediately before Fathers of Faith in Nigeria", () => {
+    for (const slides of [RENDER_SLIDES, GALLERY_SLIDES]) {
+      const index = slides.findIndex((slide) => slide.img.includes("fathers_of_faith.jpg"));
+      expect(index).toBeGreaterThan(0);
+      expect(slides[index - 1]?.img).toContain("fathers_of_faith_portraits.jpg");
+    }
+  });
   it("preserves the previous order with new pictures inserted and gift shops at the end", () => {
     expect(renderTitles()).toEqual([
       "The front of the museum",
@@ -52,6 +59,7 @@ describe("slider section order", () => {
       "Zacchaeus",
       "The empty tomb",
       "The Burial of Jesus",
+      "Fathers of Faith, inspiring generations",
       "Fathers of Faith",
       "The Holy Land",
       "Church History, in daylight",

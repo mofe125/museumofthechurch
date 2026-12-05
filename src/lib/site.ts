@@ -4,6 +4,7 @@ export const SITE = {
   city: "Abuja, Nigeria",
   email: "info@museumofthechurch.com",
   tagline: "What we have seen, what we have felt, what we have handled",
+  ideaCredit: "This idea is the sole innovation of Jesunimofe Henry-Adelegan",
 } as const;
 
 // States that border the FCT, with the direction they lie from Abuja.

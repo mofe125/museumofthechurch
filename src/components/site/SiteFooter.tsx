@@ -20,9 +20,10 @@ export function SiteFooter() {
           <a href={`mailto:${SITE.email}`} className="text-gold hover:text-navy-foreground">{SITE.email}</a>
         </div>
       </div>
-      <p className="mx-auto max-w-6xl border-t border-navy-foreground/10 px-5 py-6 text-[0.7rem] text-navy-muted">
-        Images are architectural concepts and may change as the design develops.
-      </p>
+      <div className="mx-auto max-w-6xl space-y-3 border-t border-navy-foreground/10 px-5 py-6 text-[0.7rem] text-navy-muted">
+        <p className="text-sm text-navy-foreground">{SITE.ideaCredit}</p>
+        <p>Images are architectural concepts and may change as the design develops.</p>
+      </div>
     </footer>
   );
 }
