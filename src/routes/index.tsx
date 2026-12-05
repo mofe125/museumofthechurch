@@ -82,7 +82,7 @@ function Home() {
       </section>
 
       {/* Why */}
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-28">
+      <section className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-28">
         <div>
           <SectionHeading
             eyebrow="Why this museum"
