@@ -42,6 +42,14 @@ describe("gallery slider pictures", () => {
 });
 
 describe("slider section order", () => {
+  it("places both Fathers of Faith pictures directly after Christianity in Africa", () => {
+    for (const slides of [RENDER_SLIDES, GALLERY_SLIDES]) {
+      const index = slides.findIndex((slide) => slide.img.includes("christianity_in_africa.jpg"));
+      expect(index).toBeGreaterThan(-1);
+      expect(slides[index + 1]?.img).toContain("fathers_of_faith_portraits.jpg");
+      expect(slides[index + 2]?.img).toContain("fathers_of_faith.jpg");
+    }
+  });
   it("places the new portraits immediately before Fathers of Faith in Nigeria", () => {
     for (const slides of [RENDER_SLIDES, GALLERY_SLIDES]) {
       const index = slides.findIndex((slide) => slide.img.includes("fathers_of_faith.jpg"));
@@ -59,14 +67,14 @@ describe("slider section order", () => {
       "Zacchaeus",
       "The empty tomb",
       "The Burial of Jesus",
-      "Fathers of Faith, inspiring generations",
-      "Fathers of Faith",
       "The Holy Land",
       "Church History, in daylight",
       "The Gallery of Icons",
       "The Ancient Scrolls",
       "The Missionaries in Nigeria",
       "Christianity in Africa",
+      "Fathers of Faith, inspiring generations",
+      "Fathers of Faith",
       "The Churches and Movements",
       "The Catholic Church",
       "Glow of Faith",

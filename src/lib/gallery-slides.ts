@@ -158,22 +158,6 @@ export const SLIDES: Slide[] = [
     alt: "Coloured render of a glass case holding a life size sculpture of the buried Jesus in a white shroud with a crown of thorns, under the words He is risen",
   },
   {
-    img: fathersOfFaithPortraits,
-    group: "Galleries",
-    title: "Fathers of Faith, inspiring generations",
-    caption:
-      "Portraits of Samuel Ajayi Crowther, Pastor E. A. Adeboye, Bishop David Oyedepo, Pastor William Kumuyi and Archbishop Peter Akinola surround an open Bible, celebrating a legacy of faith across generations.",
-    alt: "Concept rendering of the Fathers of Faith gallery with five illuminated portraits of Nigerian Christian leaders and an open Bible in a glass case",
-  },
-  {
-    img: fathersOfFaith,
-    group: "Galleries",
-    title: "Fathers of Faith",
-    caption:
-      "Portraits of the fathers of faith in Nigeria, honouring the men whose ministry has inspired generations. For we walk by faith, not by sight.",
-    alt: "Coloured render of the Fathers of the Faith in Nigeria exhibition with a glass case of historic books, letters and framed photographs beneath a lit cross",
-  },
-  {
     img: holyLand,
     group: "Galleries",
     title: "The Holy Land",
@@ -220,6 +204,22 @@ export const SLIDES: Slide[] = [
     caption:
       "Chains and shackles, missionary relics, the first Bible in Africa and historic photographs tell how the faith spread across the continent. Faith transformed a continent.",
     alt: "Coloured render of the Christianity in Africa exhibition with glass cases holding chains, a missionary helmet, an open Bible and medals beneath a lit cross",
+  },
+  {
+    img: fathersOfFaithPortraits,
+    group: "Galleries",
+    title: "Fathers of Faith, inspiring generations",
+    caption:
+      "Portraits of Samuel Ajayi Crowther, Pastor E. A. Adeboye, Bishop David Oyedepo, Pastor William Kumuyi and Archbishop Peter Akinola surround an open Bible, celebrating a legacy of faith across generations.",
+    alt: "Concept rendering of the Fathers of Faith gallery with five illuminated portraits of Nigerian Christian leaders and an open Bible in a glass case",
+  },
+  {
+    img: fathersOfFaith,
+    group: "Galleries",
+    title: "Fathers of Faith",
+    caption:
+      "Portraits of the fathers of faith in Nigeria, honouring the men whose ministry has inspired generations. For we walk by faith, not by sight.",
+    alt: "Coloured render of the Fathers of the Faith in Nigeria exhibition with a glass case of historic books, letters and framed photographs beneath a lit cross",
   },
   {
     img: churchesAndMovements,
