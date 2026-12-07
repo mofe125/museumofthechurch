@@ -105,9 +105,9 @@ describe("slider section order", () => {
       "Fathers of Faith, inspiring generations",
       "Fathers of Faith",
       "The Churches and Movements",
-      "The Prayer Wall",
       "The children's gallery: Garden of Eden",
       "When God Spoke Through His Creation",
+      "The Prayer Wall",
       "The AR Mirror",
       "The immersive theatre, performed",
       "The Burning Bush",
@@ -141,10 +141,20 @@ describe("slider section order", () => {
       const titles = slides.map((s) => s.title);
       const edenIndex = titles.indexOf("The children's gallery: Garden of Eden");
       expect(edenIndex).toBeGreaterThan(-1);
-      expect(titles.slice(edenIndex + 1, edenIndex + 3)).toEqual([
+      expect(titles.slice(edenIndex + 1, edenIndex + 4)).toEqual([
         "When God Spoke Through His Creation",
+        "The Prayer Wall",
         "The AR Mirror",
       ]);
+    }
+  });
+
+  it("places the Prayer Wall directly after When God Spoke Through His Creation", () => {
+    for (const slides of [RENDER_SLIDES, EXPERIENCE_SLIDES]) {
+      const titles = slides.map((slide) => slide.title);
+      const index = titles.indexOf("When God Spoke Through His Creation");
+      expect(index).toBeGreaterThan(-1);
+      expect(titles[index + 1]).toBe("The Prayer Wall");
     }
   });
 

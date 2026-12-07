@@ -273,14 +273,6 @@ export const SLIDES: Slide[] = [
     alt: "Pencil sketch of the Prayer Wall installation with a large illuminated cross of light particles",
   },
   {
-    img: prayerWallRender,
-    group: "Experiences",
-    title: "The Prayer Wall",
-    caption:
-      "The same wall as a finished render. Prayers are shown without names and cleared from public display every 24 hours.",
-    alt: "Coloured render of the Prayer Wall, a digital mosaic of an illuminated cross, twelve metres wide",
-  },
-  {
     img: gardenOfEden,
     group: "Experiences",
     title: "The children's gallery: Garden of Eden",
@@ -295,6 +287,14 @@ export const SLIDES: Slide[] = [
     caption:
       "The serpent, donkey, raven, great fish and dove bring together the biblical stories of animals that carried God's message.",
     alt: "Concept rendering of an exhibition titled When God Spoke Through His Creation, with a serpent, donkey, raven, great fish and dove on labelled pedestals",
+  },
+  {
+    img: prayerWallRender,
+    group: "Experiences",
+    title: "The Prayer Wall",
+    caption:
+      "The same wall as a finished render. Prayers are shown without names and cleared from public display every 24 hours.",
+    alt: "Coloured render of the Prayer Wall, a digital mosaic of an illuminated cross, twelve metres wide",
   },
   {
     img: arMirror,
