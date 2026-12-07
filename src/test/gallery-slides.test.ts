@@ -69,12 +69,14 @@ describe("slider section order", () => {
     }
   });
 
-  it("places both Fathers of Faith pictures directly after Christianity in Africa", () => {
+  it("orders Africa, both Fathers of Faith pictures, Missionaries and Churches and Movements", () => {
     for (const slides of [RENDER_SLIDES, GALLERY_SLIDES]) {
       const index = slides.findIndex((slide) => slide.img.includes("christianity_in_africa.jpg"));
       expect(index).toBeGreaterThan(-1);
       expect(slides[index + 1]?.img).toContain("fathers_of_faith_portraits.jpg");
       expect(slides[index + 2]?.img).toContain("fathers_of_faith.jpg");
+      expect(slides[index + 3]?.img).toContain("missionaries_in_nigeria.jpg");
+      expect(slides[index + 4]?.img).toContain("churches_and_movements.jpg");
     }
   });
   it("places the new portraits immediately before Fathers of Faith in Nigeria", () => {
@@ -100,10 +102,10 @@ describe("slider section order", () => {
       "The Gallery of Icons",
       "The Ancient Scrolls",
       "The Catholic Church",
-      "The Missionaries in Nigeria",
       "Christianity in Africa",
       "Fathers of Faith, inspiring generations",
       "Fathers of Faith",
+      "The Missionaries in Nigeria",
       "The Churches and Movements",
       "The children's gallery: Garden of Eden",
       "When God Spoke Through His Creation",

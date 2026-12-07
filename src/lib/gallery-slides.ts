@@ -208,14 +208,6 @@ export const SLIDES: Slide[] = [
     alt: "Concept rendering of a Catholic Church exhibition with an altar, crucifix, candles and a framed view of St. Peter's Basilica",
   },
 
- {
-    img: missionaries,
-    group: "Galleries",
-    title: "The Missionaries in Nigeria",
-    caption:
-      "A proposed exhibition exploring the missionary story in Nigeria through portraits, an open Bible and the legacy of faith, education and healthcare.",
-    alt: "Concept rendering of the Missionaries in Nigeria exhibition with framed portraits, an open Bible in a glass case and a visitor bench",
-  },
   {
     img: christianityInAfrica,
     group: "Galleries",
@@ -239,6 +231,14 @@ export const SLIDES: Slide[] = [
     caption:
       "Portraits of the fathers of faith in Nigeria, honouring the men whose ministry has inspired generations. For we walk by faith, not by sight.",
     alt: "Coloured render of the Fathers of the Faith in Nigeria exhibition with a glass case of historic books, letters and framed photographs beneath a lit cross",
+  },
+  {
+    img: missionaries,
+    group: "Galleries",
+    title: "The Missionaries in Nigeria",
+    caption:
+      "A proposed exhibition exploring the missionary story in Nigeria through portraits, an open Bible and the legacy of faith, education and healthcare.",
+    alt: "Concept rendering of the Missionaries in Nigeria exhibition with framed portraits, an open Bible in a glass case and a visitor bench",
   },
   {
     img: churchesAndMovements,
