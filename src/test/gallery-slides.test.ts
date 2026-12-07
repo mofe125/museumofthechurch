@@ -42,6 +42,33 @@ describe("gallery slider pictures", () => {
 });
 
 describe("slider section order", () => {
+  it("places the Holy Land immediately before the Gallery of Icons", () => {
+    for (const slides of [RENDER_SLIDES, GALLERY_SLIDES]) {
+      const titles = slides.map((slide) => slide.title);
+      const index = titles.indexOf("The Gallery of Icons");
+      expect(index).toBeGreaterThan(0);
+      expect(titles[index - 1]).toBe("The Holy Land");
+    }
+  });
+
+  it("places the Catholic Church immediately after the Ancient Scrolls", () => {
+    for (const slides of [RENDER_SLIDES, GALLERY_SLIDES]) {
+      const titles = slides.map((slide) => slide.title);
+      const index = titles.indexOf("The Ancient Scrolls");
+      expect(index).toBeGreaterThan(-1);
+      expect(titles[index + 1]).toBe("The Catholic Church");
+    }
+  });
+
+  it("places Glow of Faith immediately after Zacchaeus", () => {
+    for (const slides of [SLIDES, RENDER_SLIDES]) {
+      const titles = slides.map((slide) => slide.title);
+      const index = titles.indexOf("Zacchaeus");
+      expect(index).toBeGreaterThan(-1);
+      expect(titles[index + 1]).toBe("Glow of Faith");
+    }
+  });
+
   it("places both Fathers of Faith pictures directly after Christianity in Africa", () => {
     for (const slides of [RENDER_SLIDES, GALLERY_SLIDES]) {
       const index = slides.findIndex((slide) => slide.img.includes("christianity_in_africa.jpg"));
@@ -65,19 +92,19 @@ describe("slider section order", () => {
       "The Ten Commandments",
       "The Ark of the Covenant",
       "Zacchaeus",
+      "Glow of Faith",
       "The empty tomb",
       "The Burial of Jesus",
-      "The Holy Land",
       "Church History, in daylight",
+      "The Holy Land",
       "The Gallery of Icons",
       "The Ancient Scrolls",
+      "The Catholic Church",
       "The Missionaries in Nigeria",
       "Christianity in Africa",
       "Fathers of Faith, inspiring generations",
       "Fathers of Faith",
       "The Churches and Movements",
-      "The Catholic Church",
-      "Glow of Faith",
       "The Prayer Wall",
       "The children's gallery: Garden of Eden",
       "When God Spoke Through His Creation",

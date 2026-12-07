@@ -133,7 +133,16 @@ export const SLIDES: Slide[] = [
       "Jesus calls Zacchaeus down from the sycamore tree, shown life size. Today salvation has come to this house (Luke 19:9).",
     alt: "Coloured render of a life size sculpture of Jesus reaching up to Zacchaeus sitting in a tree",
   },
-  {
+   {
+    img: glowOfFaith,
+    group: "Galleries",
+    title: "Glow of Faith",
+    caption:
+      "A backlit painting of Jesus with His disciples, lit so the room itself feels like dusk. Faith recognises the presence beyond the seen.",
+    alt: "Coloured render of a gallery with a large backlit painting of Jesus among His disciples",
+  },
+
+ {
     img: emptyTombRender,
     group: "Experiences",
     title: "The empty tomb",
@@ -157,6 +166,14 @@ export const SLIDES: Slide[] = [
       "A life size sculpture of Jesus lies in the tomb, wrapped in linen and crowned with thorns, beneath the words of Luke 24:6: He is risen.",
     alt: "Coloured render of a glass case holding a life size sculpture of the buried Jesus in a white shroud with a crown of thorns, under the words He is risen",
   },
+ {
+    img: historyBright,
+    group: "Galleries",
+    title: "Church History, in daylight",
+    caption:
+      "A bright hall of manuscripts, portraits and stained glass, telling the story in four chapters: the early Church, the Reformation, the modern Church and global impact.",
+    alt: "Coloured render of the Church History gallery with display cases, portraits and a stained glass panel",
+  },
   {
     img: holyLand,
     group: "Galleries",
@@ -165,14 +182,7 @@ export const SLIDES: Slide[] = [
       "Models of Jerusalem, Bethlehem, Nazareth and Calvary in sand coloured stone, with ancient jars and the Ten Commandments in glass cases. For the things which were written aforetime were written for our learning (Romans 15:4).",
     alt: "Coloured render of a dark gallery with glass cases holding sand coloured models of Jerusalem, Bethlehem, Nazareth and Calvary, ancient clay jars and a stone tablet",
   },
-  {
-    img: historyBright,
-    group: "Galleries",
-    title: "Church History, in daylight",
-    caption:
-      "A bright hall of manuscripts, portraits and stained glass, telling the story in four chapters: the early Church, the Reformation, the modern Church and global impact.",
-    alt: "Coloured render of the Church History gallery with display cases, portraits and a stained glass panel",
-  },
+
   {
     img: iconsGallery,
     group: "Galleries",
@@ -189,7 +199,16 @@ export const SLIDES: Slide[] = [
       "A glass case holds the Torah scroll with the law, and the scrolls of Isaiah and Jeremiah, written on parchment and kept across the centuries.",
     alt: "Coloured render of a glass museum case holding three parchment scrolls labelled Torah Scroll, Isaiah Scroll and Jeremiah Scroll",
   },
-  {
+   {
+    img: catholicChurch,
+    group: "Galleries",
+    title: "The Catholic Church",
+    caption:
+      "An exhibition of Catholic tradition, with an altar, a crucifix and a view of St. Peter's Basilica, reflecting a global family rooted in the teachings of Christ and the Apostles.",
+    alt: "Concept rendering of a Catholic Church exhibition with an altar, crucifix, candles and a framed view of St. Peter's Basilica",
+  },
+
+ {
     img: missionaries,
     group: "Galleries",
     title: "The Missionaries in Nigeria",
@@ -229,15 +248,7 @@ export const SLIDES: Slide[] = [
       "The Cathedral Church of Christ in Lagos, Christ Apostolic Church, the Aladura movement and the great churches of today, shown in photographs, books and documents. Faith in action across generations.",
     alt: "Coloured render of the Churches and Movements exhibition with framed photographs of Nigerian churches on the wall and a glass case of open books",
   },
-  {
-    img: catholicChurch,
-    group: "Galleries",
-    title: "The Catholic Church",
-    caption:
-      "An exhibition of Catholic tradition, with an altar, a crucifix and a view of St. Peter's Basilica, reflecting a global family rooted in the teachings of Christ and the Apostles.",
-    alt: "Concept rendering of a Catholic Church exhibition with an altar, crucifix, candles and a framed view of St. Peter's Basilica",
-  },
-  {
+ {
     img: historySketch,
     group: "Galleries",
     title: "Church History",
@@ -253,15 +264,7 @@ export const SLIDES: Slide[] = [
       "A quiet room at the heart of the museum: an open Bible, a crown of thorns and a chalice beneath a single cross. Hope lives.",
     alt: "Pencil sketch of The Story of Faith gallery with a cross, an open Bible and artefacts in glass cases",
   },
-  {
-    img: glowOfFaith,
-    group: "Galleries",
-    title: "Glow of Faith",
-    caption:
-      "A backlit painting of Jesus with His disciples, lit so the room itself feels like dusk. Faith recognises the presence beyond the seen.",
-    alt: "Coloured render of a gallery with a large backlit painting of Jesus among His disciples",
-  },
-  {
+ {
     img: prayerWallSketch,
     group: "Experiences",
     title: "The Prayer Wall, concept sketch",
