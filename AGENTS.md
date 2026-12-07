@@ -36,5 +36,6 @@ use the editor.
 - Scroll animation is capped at three headings per page through `useScrollReveal`, after hydration, to keep motion restrained.
 - Background audio lives in the shared root layout with playback controls, so music continues during navigation and handles browser autoplay restrictions.
 - Import background audio directly from a committed file in `src/assets/audio/`, so the song travels with the website through Git sync rather than depending on a CDN pointer.
+- Keep the transparent favicon source in repository images and its square browser-sized PNG in `public/`, referenced by the shared root head, so every page uses the same icon.
 - Location budgets live in shared site facts, so pages and the combined total stay consistent.
 - Sponsorship tier data lives in shared site facts and is rendered by a shared SponsorshipTiers component on Home and Support, so amounts and email enquiries stay consistent.
